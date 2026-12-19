@@ -1,0 +1,122 @@
+#1 · Post · HTTP 200 · 2026-09-29T11:44:58.081Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-29",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "1000000000000",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Unregistered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "2710.1240",
+      "productDescription": "FED-in-ST Mode Goods",
+      "rate": "18% and Rs. 80 per Liter",
+      "uoM": "Liter",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 100,
+      "fixedNotifiedValueOrRetailPrice": 0,
+      "salesTaxApplicable": 118,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": 0,
+      "furtherTax": 0,
+      "sroScheduleNo": "",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Goods (FED in ST Mode)",
+      "sroItemSerialNo": ""
+    }
+  ],
+  "scenarioId": "SN017"
+}
+
+Response
+{
+  "invoiceNumber": "3520114625239DIMM07XH347340",
+  "dated": "2026-09-29 16:42:12",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "3520114625239DIMM07XH347340-1",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}
+
+---
+
+#1 · Validate · HTTP 200 · 2026-09-29T11:44:57.272Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-29",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "1000000000000",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Unregistered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "2710.1240",
+      "productDescription": "FED-in-ST Mode Goods",
+      "rate": "18% and Rs. 80 per Liter",
+      "uoM": "Liter",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 100,
+      "fixedNotifiedValueOrRetailPrice": 0,
+      "salesTaxApplicable": 118,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": 0,
+      "furtherTax": 0,
+      "sroScheduleNo": "",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Goods (FED in ST Mode)",
+      "sroItemSerialNo": ""
+    }
+  ],
+  "scenarioId": "SN017"
+}
+
+Response
+{
+  "dated": "2026-09-29 16:42:12",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}

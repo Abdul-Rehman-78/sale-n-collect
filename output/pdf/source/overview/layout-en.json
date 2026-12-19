@@ -1,0 +1,1318 @@
+[
+  {
+    "page": 1,
+    "id": "",
+    "text": "JadeedX ERP",
+    "bbox": [
+      44.350390625,
+      28.310640624999998,
+      58.67246093749999,
+      6.796679687499999
+    ],
+    "baseline": 35.004,
+    "rtl": false,
+    "font_size": 9.2
+  },
+  {
+    "page": 1,
+    "id": "running-header",
+    "text": "Product Overview",
+    "bbox": [
+      485.74111789493116,
+      27.924574218750003,
+      65.26787109375,
+      5.95283203125
+    ],
+    "baseline": 33.786,
+    "rtl": false,
+    "font_size": 7.8
+  },
+  {
+    "page": 1,
+    "id": "eyebrow",
+    "text": "The Product",
+    "bbox": [
+      44.6484375,
+      70.279375,
+      94.078125,
+      11.8203125
+    ],
+    "baseline": 81.92,
+    "rtl": false,
+    "font_size": 16
+  },
+  {
+    "page": 1,
+    "id": "title/0",
+    "text": "Your Daily Business,",
+    "bbox": [
+      44.76904296875,
+      102.395478515625,
+      309.878173828125,
+      30.561767578125
+    ],
+    "baseline": 126.405,
+    "rtl": false,
+    "font_size": 31.5
+  },
+  {
+    "page": 1,
+    "id": "title/1",
+    "text": "In One Workspace.",
+    "bbox": [
+      46.30712890625,
+      142.17990234375,
+      284.930419921875,
+      29.654296875
+    ],
+    "baseline": 165.405,
+    "rtl": false,
+    "font_size": 31.5
+  },
+  {
+    "page": 1,
+    "id": "definition/0",
+    "text": "JadeedX ERP helps Pakistani businesses manage sales, purchases",
+    "bbox": [
+      44.732421875,
+      200.77802734375,
+      472.939453125,
+      14.50927734375
+    ],
+    "baseline": 212.05,
+    "rtl": false,
+    "font_size": 15
+  },
+  {
+    "page": 1,
+    "id": "definition/1",
+    "text": "and FBR invoicing in one place.",
+    "bbox": [
+      44.6591796875,
+      223.77802734375,
+      219.84375,
+      14.50927734375
+    ],
+    "baseline": 235.05,
+    "rtl": false,
+    "font_size": 15
+  },
+  {
+    "page": 1,
+    "id": "audiences-heading",
+    "text": "Who Is It For?",
+    "bbox": [
+      44.5859375,
+      285.1846875,
+      156.421875,
+      17.96484375
+    ],
+    "baseline": 302.88,
+    "rtl": false,
+    "font_size": 24
+  },
+  {
+    "page": 1,
+    "id": "audience-title/0",
+    "text": "Business Owners",
+    "bbox": [
+      109.0400390625,
+      359.53066015625,
+      117.566015625,
+      10.982812499999998
+    ],
+    "baseline": 370.354,
+    "rtl": false,
+    "font_size": 14.2
+  },
+  {
+    "page": 1,
+    "id": "audience/0/0",
+    "text": "See sales, key customers and invoices waiting for FBR.",
+    "bbox": [
+      108.725,
+      379.386,
+      331.89375000000007,
+      12.5125
+    ],
+    "baseline": 389.136,
+    "rtl": false,
+    "font_size": 12.8
+  },
+  {
+    "page": 1,
+    "id": "audience-title/1",
+    "text": "Finance Teams",
+    "bbox": [
+      109.0400390625,
+      448.53066015625,
+      102.728125,
+      10.982812499999998
+    ],
+    "baseline": 459.354,
+    "rtl": false,
+    "font_size": 14.2
+  },
+  {
+    "page": 1,
+    "id": "audience/1/0",
+    "text": "Prepare invoices, check taxes and follow document status.",
+    "bbox": [
+      109.125,
+      468.386,
+      354.45000000000005,
+      12.3625
+    ],
+    "baseline": 478.136,
+    "rtl": false,
+    "font_size": 12.8
+  },
+  {
+    "page": 1,
+    "id": "audience-title/2",
+    "text": "Traders & Distributors",
+    "bbox": [
+      108.57548828125,
+      537.5306601562501,
+      150.0568359375,
+      10.982812499999998
+    ],
+    "baseline": 548.354,
+    "rtl": false,
+    "font_size": 14.2
+  },
+  {
+    "page": 1,
+    "id": "audience/2/0",
+    "text": "Keep customers, suppliers, items and purchasing records together.",
+    "bbox": [
+      109.125,
+      557.51725,
+      405.25000000000017,
+      12.381250000000001
+    ],
+    "baseline": 567.136,
+    "rtl": false,
+    "font_size": 12.8
+  },
+  {
+    "page": 1,
+    "id": "benefit-title",
+    "text": "Less Scattered Work. A Clearer Picture.",
+    "bbox": [
+      63.171875,
+      654.7246875,
+      304.484375,
+      12.375
+    ],
+    "baseline": 666.92,
+    "rtl": false,
+    "font_size": 16
+  },
+  {
+    "page": 1,
+    "id": "benefit-body/0",
+    "text": "Bring everyday records into a shared workspace, so your team can find",
+    "bbox": [
+      63.1513671875,
+      689.418484375,
+      440.9416503906249,
+      12.80576171875
+    ],
+    "baseline": 699.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 1,
+    "id": "benefit-body/1",
+    "text": "information and follow what needs attention.",
+    "bbox": [
+      62.7931640625,
+      708.418484375,
+      273.967822265625,
+      10.14482421875
+    ],
+    "baseline": 718.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 1,
+    "id": "access-strip",
+    "text": "Mobile + Desktop    |    English, Urdu, Roman Urdu",
+    "bbox": [
+      177.8774437130906,
+      776.0624765625,
+      239.63027343750002,
+      12.2021484375
+    ],
+    "baseline": 785.874,
+    "rtl": false,
+    "font_size": 10.2
+  },
+  {
+    "page": 1,
+    "id": "",
+    "text": "jadeedx.com",
+    "bbox": [
+      43.89462890625,
+      819.983841796875,
+      49.88916015625,
+      7.931201171875
+    ],
+    "baseline": 826.221,
+    "rtl": false,
+    "font_size": 8.3
+  },
+  {
+    "page": 1,
+    "id": "",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      447.56611789493115,
+      819.983841796875,
+      103.06914062500002,
+      7.931201171875
+    ],
+    "baseline": 826.221,
+    "rtl": false,
+    "font_size": 8.3
+  },
+  {
+    "page": 2,
+    "id": "",
+    "text": "JadeedX ERP",
+    "bbox": [
+      44.350390625,
+      28.310640624999998,
+      58.67246093749999,
+      6.796679687499999
+    ],
+    "baseline": 35.004,
+    "rtl": false,
+    "font_size": 9.2
+  },
+  {
+    "page": 2,
+    "id": "running-header",
+    "text": "Product Overview",
+    "bbox": [
+      485.74111789493116,
+      27.924574218750003,
+      65.26787109375,
+      5.95283203125
+    ],
+    "baseline": 33.786,
+    "rtl": false,
+    "font_size": 7.8
+  },
+  {
+    "page": 2,
+    "id": "eyebrow",
+    "text": "What You Can Do",
+    "bbox": [
+      44.390625,
+      70.123125,
+      134.9765625,
+      11.9765625
+    ],
+    "baseline": 81.92,
+    "rtl": false,
+    "font_size": 16
+  },
+  {
+    "page": 2,
+    "id": "title/0",
+    "text": "From Everyday Tasks",
+    "bbox": [
+      46.30712890625,
+      103.48751953125,
+      325.7666015625,
+      29.4697265625
+    ],
+    "baseline": 126.405,
+    "rtl": false,
+    "font_size": 31.5
+  },
+  {
+    "page": 2,
+    "id": "title/1",
+    "text": "To Organized Records.",
+    "bbox": [
+      45.276611328125,
+      141.395478515625,
+      346.361572265625,
+      30.807861328125
+    ],
+    "baseline": 165.405,
+    "rtl": false,
+    "font_size": 31.5
+  },
+  {
+    "page": 2,
+    "id": "capability-title/0/0",
+    "text": "Create Sales Documents",
+    "bbox": [
+      92.65380859375,
+      213.7250390625,
+      153.59423828125,
+      9.73095703125
+    ],
+    "baseline": 223.31,
+    "rtl": false,
+    "font_size": 13
+  },
+  {
+    "page": 2,
+    "id": "capability/0/0",
+    "text": "Prepare quotations, orders, delivery",
+    "bbox": [
+      61.072265625,
+      255.44612890624998,
+      205.63671875000006,
+      11.70556640625
+    ],
+    "baseline": 264.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/0/1",
+    "text": "challans and invoices without",
+    "bbox": [
+      60.61953125,
+      272.94612890624995,
+      168.87587890625002,
+      9.32275390625
+    ],
+    "baseline": 282.114,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/0/2",
+    "text": "switching tools.",
+    "bbox": [
+      60.643359375,
+      290.44612890624995,
+      88.56318359375001,
+      11.800878906249999
+    ],
+    "baseline": 299.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability-title/1/0",
+    "text": "Manage FBR Invoicing",
+    "bbox": [
+      353.5899437130906,
+      213.40130859375,
+      137.66796875,
+      12.71435546875
+    ],
+    "baseline": 223.31,
+    "rtl": false,
+    "font_size": 13
+  },
+  {
+    "page": 2,
+    "id": "capability/1/0",
+    "text": "Review and submit invoices.",
+    "bbox": [
+      321.7100609005906,
+      255.44612890624998,
+      161.75126953125002,
+      9.32275390625
+    ],
+    "baseline": 264.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/1/1",
+    "text": "Successful submissions receive an",
+    "bbox": [
+      321.32881090059055,
+      272.82103125,
+      200.65068359375005,
+      9.4478515625
+    ],
+    "baseline": 282.114,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/1/2",
+    "text": "FBR invoice number and QR code.",
+    "bbox": [
+      321.7100609005906,
+      290.44612890624995,
+      194.91406249999997,
+      10.00185546875
+    ],
+    "baseline": 299.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability-title/2/0",
+    "text": "Connect Purchasing",
+    "bbox": [
+      92.65380859375,
+      359.40130859375,
+      126.1279296875,
+      12.71435546875
+    ],
+    "baseline": 369.31,
+    "rtl": false,
+    "font_size": 13
+  },
+  {
+    "page": 2,
+    "id": "capability/2/0",
+    "text": "Link purchase orders, goods",
+    "bbox": [
+      61.072265625,
+      401.44612890624995,
+      163.29414062499998,
+      11.800878906249999
+    ],
+    "baseline": 410.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/2/1",
+    "text": "receipts and purchase invoices to",
+    "bbox": [
+      60.9412109375,
+      418.94612890624995,
+      193.31757812500004,
+      11.657910156249999
+    ],
+    "baseline": 428.114,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/2/2",
+    "text": "follow each order.",
+    "bbox": [
+      60.119140625,
+      436.32103125,
+      103.57490234375001,
+      9.4478515625
+    ],
+    "baseline": 445.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability-title/3/0",
+    "text": "Use Incoming Paperwork",
+    "bbox": [
+      353.5899437130906,
+      359.40130859375,
+      156.330078125,
+      12.71435546875
+    ],
+    "baseline": 369.31,
+    "rtl": false,
+    "font_size": 13
+  },
+  {
+    "page": 2,
+    "id": "capability/3/0",
+    "text": "Extract purchase details from PDFs,",
+    "bbox": [
+      321.7100609005906,
+      401.32103125,
+      204.54062499999998,
+      11.7830078125
+    ],
+    "baseline": 410.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/3/1",
+    "text": "scans or images, then check and",
+    "bbox": [
+      321.28115465059057,
+      418.94612890624995,
+      188.44472656250002,
+      11.800878906249999
+    ],
+    "baseline": 428.114,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/3/2",
+    "text": "edit before creating a draft.",
+    "bbox": [
+      321.2573265255906,
+      436.32103125,
+      156.74736328125002,
+      11.9259765625
+    ],
+    "baseline": 445.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability-title/4/0",
+    "text": "Keep Your Records Together",
+    "bbox": [
+      92.9521484375,
+      505.85199218749995,
+      181.33984375,
+      12.263671875
+    ],
+    "baseline": 515.31,
+    "rtl": false,
+    "font_size": 13
+  },
+  {
+    "page": 2,
+    "id": "capability/4/0",
+    "text": "Maintain customers, suppliers and",
+    "bbox": [
+      61.072265625,
+      547.44612890625,
+      195.77187500000002,
+      11.657910156249999
+    ],
+    "baseline": 556.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/4/1",
+    "text": "items; import existing",
+    "bbox": [
+      60.738671875,
+      564.94612890625,
+      121.86298828125004,
+      11.800878906249999
+    ],
+    "baseline": 574.114,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/4/2",
+    "text": "records using CSV.",
+    "bbox": [
+      60.9412109375,
+      582.44612890625,
+      109.43066406250001,
+      11.800878906249999
+    ],
+    "baseline": 591.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability-title/5/0",
+    "text": "Understand Performance",
+    "bbox": [
+      353.5899437130906,
+      505.40765624999995,
+      157.26953125,
+      10.04833984375
+    ],
+    "baseline": 515.31,
+    "rtl": false,
+    "font_size": 13
+  },
+  {
+    "page": 2,
+    "id": "capability/5/0",
+    "text": "See sales, purchases and pending",
+    "bbox": [
+      321.32881090059055,
+      547.44612890625,
+      196.19482421874997,
+      11.800878906249999
+    ],
+    "baseline": 556.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/5/1",
+    "text": "FBR invoices. Export business",
+    "bbox": [
+      321.7100609005906,
+      564.94612890625,
+      171.61611328125002,
+      11.657910156249999
+    ],
+    "baseline": 574.114,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "capability/5/2",
+    "text": "reports as PDF or Excel.",
+    "bbox": [
+      321.57900621309057,
+      582.7380234375,
+      136.88662109375005,
+      11.366015625
+    ],
+    "baseline": 591.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 2,
+    "id": "workflow-heading",
+    "text": "A Simple Invoice Workflow",
+    "bbox": [
+      44.3564453125,
+      651.57377734375,
+      188.93740234375,
+      14.108105468749999
+    ],
+    "baseline": 662.702,
+    "rtl": false,
+    "font_size": 14.6
+  },
+  {
+    "page": 2,
+    "id": "workflow-number/0",
+    "text": "1",
+    "bbox": [
+      72.427490234375,
+      709.35337890625,
+      2.889892578125,
+      6.91162109375
+    ],
+    "baseline": 716.265,
+    "rtl": false,
+    "font_size": 9.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-title/0",
+    "text": "Create",
+    "bbox": [
+      92.603515625,
+      706.59234375,
+      37.822265625,
+      8.982421875
+    ],
+    "baseline": 715.44,
+    "rtl": false,
+    "font_size": 12
+  },
+  {
+    "page": 2,
+    "id": "workflow-body/0/0",
+    "text": "Add customer and items.",
+    "bbox": [
+      64.2919921875,
+      736.363154296875,
+      134.737548828125,
+      8.787841796875
+    ],
+    "baseline": 745.005,
+    "rtl": false,
+    "font_size": 11.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-number/1",
+    "text": "2",
+    "bbox": [
+      234.05019685039372,
+      709.26060546875,
+      4.763916015625,
+      7.00439453125
+    ],
+    "baseline": 716.265,
+    "rtl": false,
+    "font_size": 9.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-title/1",
+    "text": "Review",
+    "bbox": [
+      255.30410310039372,
+      706.293515625,
+      41.138671875,
+      9.28125
+    ],
+    "baseline": 715.44,
+    "rtl": false,
+    "font_size": 12
+  },
+  {
+    "page": 2,
+    "id": "workflow-body/1/0",
+    "text": "Check prices, taxes and",
+    "bbox": [
+      227.11025544414372,
+      736.363154296875,
+      129.29638671875,
+      10.989013671875
+    ],
+    "baseline": 745.005,
+    "rtl": false,
+    "font_size": 11.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-body/1/1",
+    "text": "HS codes.",
+    "bbox": [
+      227.43593903789372,
+      751.52599609375,
+      53.844482421875,
+      8.625
+    ],
+    "baseline": 760.005,
+    "rtl": false,
+    "font_size": 11.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-number/2",
+    "text": "3",
+    "bbox": [
+      396.32463686484994,
+      709.26060546875,
+      5.070068359375,
+      7.09716796875
+    ],
+    "baseline": 716.265,
+    "rtl": false,
+    "font_size": 9.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-title/2",
+    "text": "Finalize & Submit",
+    "bbox": [
+      417.72929995078744,
+      706.293515625,
+      98.3203125,
+      9.28125
+    ],
+    "baseline": 715.44,
+    "rtl": false,
+    "font_size": 12
+  },
+  {
+    "page": 2,
+    "id": "workflow-body/2/0",
+    "text": "Send to FBR and track the",
+    "bbox": [
+      389.50176088828744,
+      736.52599609375,
+      140.240478515625,
+      8.625
+    ],
+    "baseline": 745.005,
+    "rtl": false,
+    "font_size": 11.5
+  },
+  {
+    "page": 2,
+    "id": "workflow-body/2/1",
+    "text": "result.",
+    "bbox": [
+      389.73760073203744,
+      751.63830078125,
+      31.978759765625,
+      8.50146484375
+    ],
+    "baseline": 760.005,
+    "rtl": false,
+    "font_size": 11.5
+  },
+  {
+    "page": 2,
+    "id": "setup-note",
+    "text": "FBR submission requires your company connection to be set up.",
+    "bbox": [
+      44.7294921875,
+      790.983841796875,
+      251.532958984375,
+      7.963623046875
+    ],
+    "baseline": 797.221,
+    "rtl": false,
+    "font_size": 8.3
+  },
+  {
+    "page": 2,
+    "id": "",
+    "text": "jadeedx.com",
+    "bbox": [
+      43.89462890625,
+      819.983841796875,
+      49.88916015625,
+      7.931201171875
+    ],
+    "baseline": 826.221,
+    "rtl": false,
+    "font_size": 8.3
+  },
+  {
+    "page": 2,
+    "id": "",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      447.56611789493115,
+      819.983841796875,
+      103.06914062500002,
+      7.931201171875
+    ],
+    "baseline": 826.221,
+    "rtl": false,
+    "font_size": 8.3
+  },
+  {
+    "page": 3,
+    "id": "",
+    "text": "JadeedX ERP",
+    "bbox": [
+      44.350390625,
+      28.310640624999998,
+      58.67246093749999,
+      6.796679687499999
+    ],
+    "baseline": 35.004,
+    "rtl": false,
+    "font_size": 9.2
+  },
+  {
+    "page": 3,
+    "id": "running-header",
+    "text": "Product Overview",
+    "bbox": [
+      485.74111789493116,
+      27.924574218750003,
+      65.26787109375,
+      5.95283203125
+    ],
+    "baseline": 33.786,
+    "rtl": false,
+    "font_size": 7.8
+  },
+  {
+    "page": 3,
+    "id": "eyebrow",
+    "text": "Why JadeedX",
+    "bbox": [
+      44.390625,
+      70.279375,
+      107.625,
+      14.96875
+    ],
+    "baseline": 81.92,
+    "rtl": false,
+    "font_size": 16
+  },
+  {
+    "page": 3,
+    "id": "title/0",
+    "text": "Practical Tools.",
+    "bbox": [
+      46.30712890625,
+      102.395478515625,
+      231.128173828125,
+      24.36328125
+    ],
+    "baseline": 126.405,
+    "rtl": false,
+    "font_size": 31.5
+  },
+  {
+    "page": 3,
+    "id": "title/1",
+    "text": "Clear Business Value.",
+    "bbox": [
+      45.584228515625,
+      141.395478515625,
+      327.719970703125,
+      24.36328125
+    ],
+    "baseline": 165.405,
+    "rtl": false,
+    "font_size": 31.5
+  },
+  {
+    "page": 3,
+    "id": "reason-number/0",
+    "text": "1",
+    "bbox": [
+      56.513671875,
+      217.70953125,
+      3.650390625,
+      8.73046875
+    ],
+    "baseline": 226.44,
+    "rtl": false,
+    "font_size": 12
+  },
+  {
+    "page": 3,
+    "id": "reason-title/0",
+    "text": "Less Repeated Entry",
+    "bbox": [
+      90.0986328125,
+      210.1369140625,
+      147.36328125,
+      14.033203125
+    ],
+    "baseline": 221.05,
+    "rtl": false,
+    "font_size": 15
+  },
+  {
+    "page": 3,
+    "id": "reason/0/0",
+    "text": "Reuse customer and item records. Start purchase drafts from existing",
+    "bbox": [
+      90.1513671875,
+      239.418484375,
+      429.60708007812497,
+      12.80576171875
+    ],
+    "baseline": 249.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "reason/0/1",
+    "text": "paperwork.",
+    "bbox": [
+      90.01064453125,
+      258.86623828125,
+      68.40400390625001,
+      12.2044921875
+    ],
+    "baseline": 268.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "reason-number/1",
+    "text": "2",
+    "bbox": [
+      55.5,
+      308.59234375,
+      6.017578125,
+      8.84765625
+    ],
+    "baseline": 317.44,
+    "rtl": false,
+    "font_size": 12
+  },
+  {
+    "page": 3,
+    "id": "reason-title/1",
+    "text": "Know What Needs Attention",
+    "bbox": [
+      90.0986328125,
+      300.61689453125,
+      202.880859375,
+      11.6015625
+    ],
+    "baseline": 312.05,
+    "rtl": false,
+    "font_size": 15
+  },
+  {
+    "page": 3,
+    "id": "reason/1/0",
+    "text": "Check business activity, pending invoices and FBR responses from one",
+    "bbox": [
+      89.78037109375,
+      330.418484375,
+      441.14633789062503,
+      12.80576171875
+    ],
+    "baseline": 340.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "reason/1/1",
+    "text": "workspace.",
+    "bbox": [
+      89.44775390625,
+      349.86623828125,
+      70.4125,
+      12.2044921875
+    ],
+    "baseline": 359.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "reason-number/2",
+    "text": "3",
+    "bbox": [
+      55.3095703125,
+      399.59234375,
+      6.404296875,
+      8.96484375
+    ],
+    "baseline": 408.44,
+    "rtl": false,
+    "font_size": 12
+  },
+  {
+    "page": 3,
+    "id": "reason-title/2",
+    "text": "Documents That Fit Your Business",
+    "bbox": [
+      90.0986328125,
+      391.61689453125,
+      248.15185546875,
+      11.6015625
+    ],
+    "baseline": 403.05,
+    "rtl": false,
+    "font_size": 15
+  },
+  {
+    "page": 3,
+    "id": "reason/2/0",
+    "text": "Add your logo, choose invoice layouts and keep downloadable submission",
+    "bbox": [
+      89.3326171875,
+      421.552810546875,
+      460.54687499999994,
+      12.671435546875
+    ],
+    "baseline": 431.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "reason/2/1",
+    "text": "records.",
+    "bbox": [
+      90.01064453125,
+      440.86623828125,
+      49.51518554687501,
+      9.68427734375
+    ],
+    "baseline": 450.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "assistant-title",
+    "text": "Help When You Need It",
+    "bbox": [
+      96.171875,
+      515.279375,
+      177.6796875,
+      14.90625
+    ],
+    "baseline": 526.92,
+    "rtl": false,
+    "font_size": 16
+  },
+  {
+    "page": 3,
+    "id": "assistant-body/0",
+    "text": "Ask the assistant about company data, or draft invoice emails with AI. Email",
+    "bbox": [
+      62.3326171875,
+      550.418484375,
+      465.65766601562495,
+      12.70341796875
+    ],
+    "baseline": 560.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "assistant-body/1",
+    "text": "and WhatsApp delivery use configured services.",
+    "bbox": [
+      62.57568359375,
+      569.418484375,
+      299.12519531249984,
+      12.80576171875
+    ],
+    "baseline": 579.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "custom-title",
+    "text": "Need Something Specific?",
+    "bbox": [
+      45.0986328125,
+      629.61689453125,
+      189.74853515625,
+      14.67041015625
+    ],
+    "baseline": 641.05,
+    "rtl": false,
+    "font_size": 15
+  },
+  {
+    "page": 3,
+    "id": "custom-body/0",
+    "text": "Custom workflows, integrations and reports can be developed for your",
+    "bbox": [
+      44.78037109375,
+      661.418484375,
+      437.86494140625,
+      12.80576171875
+    ],
+    "baseline": 671.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "custom-body/1",
+    "text": "requirements.",
+    "bbox": [
+      45.01064453125,
+      680.5528105468751,
+      83.870703125,
+      12.517919921874999
+    ],
+    "baseline": 690.397,
+    "rtl": false,
+    "font_size": 13.1
+  },
+  {
+    "page": 3,
+    "id": "price-label",
+    "text": "Starting From Just",
+    "bbox": [
+      62.54375,
+      733.1379375,
+      82.8046875,
+      9.2859375
+    ],
+    "baseline": 740.352,
+    "rtl": false,
+    "font_size": 9.6
+  },
+  {
+    "page": 3,
+    "id": "price",
+    "text": "Rs 34,999",
+    "bbox": [
+      63.9775390625,
+      757.54322265625,
+      131.4931640625,
+      24.99609375
+    ],
+    "baseline": 777.49,
+    "rtl": false,
+    "font_size": 27
+  },
+  {
+    "page": 3,
+    "id": "price-period",
+    "text": "/year",
+    "bbox": [
+      219.242578125,
+      768.1694375,
+      25.903125,
+      10.473046875
+    ],
+    "baseline": 776.396,
+    "rtl": false,
+    "font_size": 10.8
+  },
+  {
+    "page": 3,
+    "id": "next-page/0",
+    "text": "See the demo and contact us on the next",
+    "bbox": [
+      293.691015625,
+      745.6188828125,
+      235.76142578124998,
+      9.15
+    ],
+    "baseline": 754.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 3,
+    "id": "next-page/1",
+    "text": "page.",
+    "bbox": [
+      293.9412109375,
+      765.8706406250001,
+      30.535742187500002,
+      9.3763671875
+    ],
+    "baseline": 772.614,
+    "rtl": false,
+    "font_size": 12.2
+  },
+  {
+    "page": 3,
+    "id": "",
+    "text": "jadeedx.com",
+    "bbox": [
+      43.89462890625,
+      819.983841796875,
+      49.88916015625,
+      7.931201171875
+    ],
+    "baseline": 826.221,
+    "rtl": false,
+    "font_size": 8.3
+  },
+  {
+    "page": 3,
+    "id": "",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      447.56611789493115,
+      819.983841796875,
+      103.06914062500002,
+      7.931201171875
+    ],
+    "baseline": 826.221,
+    "rtl": false,
+    "font_size": 8.3
+  }
+]

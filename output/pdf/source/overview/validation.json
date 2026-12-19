@@ -1,0 +1,44 @@
+[
+  {
+    "edition": "en",
+    "pages": 4,
+    "content_words": 336,
+    "size_kb": 490,
+    "fonts_embedded": [
+      "/AAAAAA+Inter-Medium",
+      "/AAAAAA+Inter-Regular",
+      "/AAAAAA+Inter-SemiBold",
+      "/AAAAAA+NotoNaskhArabic-Regular"
+    ],
+    "text_bounds": "pass",
+    "text_overlap": "none",
+    "feature_grid_and_workflow_alignment": "pass",
+    "original_showcase_unchanged": true,
+    "last_page_pixel_identical": true,
+    "last_page_sha256": "b58dbca97bb1d24c009aec300c10a8b16ac183ef627631a1d605a6c5769deada",
+    "last_page_links_and_hit_areas_unchanged": true,
+    "last_page_content_stream_unchanged": true,
+    "visual_review": "reviewed"
+  },
+  {
+    "edition": "urdu",
+    "pages": 4,
+    "content_words": 417,
+    "size_kb": 481,
+    "fonts_embedded": [
+      "/AAAAAA+Inter-Medium",
+      "/AAAAAA+Inter-Regular",
+      "/AAAAAA+Inter-SemiBold",
+      "/AAAAAA+NotoNaskhArabic-Regular"
+    ],
+    "text_bounds": "pass",
+    "text_overlap": "none",
+    "feature_grid_and_workflow_alignment": "pass",
+    "original_showcase_unchanged": true,
+    "last_page_pixel_identical": true,
+    "last_page_sha256": "e1f611b69b3a4bf3e175a2655886833eea1dc97626e5dee479b51bd9ac996a2e",
+    "last_page_links_and_hit_areas_unchanged": true,
+    "last_page_content_stream_unchanged": true,
+    "visual_review": "reviewed"
+  }
+]

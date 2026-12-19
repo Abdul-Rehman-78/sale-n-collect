@@ -1,0 +1,22 @@
+# Purchases: browser test plan
+
+Target: local development server, signed in only as the requested account. Tests must identify their own data, never modify unrelated records, and record persistent fixtures and side effects. No real emails or WhatsApp messages should be sent. Existing 382 detailed purchase-document scenarios are in `JadeedX_Purchase_Documents_SQA_Package.zip`; this plan adds browser-specific coverage and records actual execution separately.
+
+## Functional coverage and expected results
+
+1. **Access and navigation:** sign in; expand Purchases on desktop and mobile; visit Import document, CSV import, purchase orders, goods receipts, purchase invoices and returns. Verify direct URLs, breadcrumbs, back navigation, current navigation state, permissions, and forbidden/disabled types. Test available non-tax and import-purchase routes according to this account's plan.
+2. **Lists:** for every permitted type check KPI totals, draft/posted/other statuses, search by number and vendor, empty search, filter combinations and reset, pagination, sort, row actions, new and detail navigation. Check CSV import validation and template, export column selection, filtering and download contents, and empty datasets.
+3. **Editor for every permitted type:** defaults, date picker bounds, vendor and location lookup/loading/empty state, inline vendor validation and creation, reference fields where applicable, notes, discount, tax inclusion, totals, and responsive controls. Exercise draft save with missing data, strict review/post validation, cancel/unsaved guard, reload and persistence.
+4. **Lines and arithmetic:** typed and selected items, purchase price vs sale price, descriptions, SKU/HS/UOM, add/duplicate/remove, quantity stepper and keyboard input. Verify independently calculated subtotal, tax, discount and grand total for multiple lines, fractional quantities, 0, high values, rounding, negative/invalid input, discount exceeding subtotal, duplicate catalog items and XSS-like text. Verify non-tax types keep tax at zero.
+5. **Lifecycle and linkage:** create clearly marked test drafts; review, post, edit/discard, cancel/delete only own fixtures; PO → GRN → invoice conversion and duplicate conversion warning, source links and preserved vendor/lines/discount. Verify posted stock and accounting effects and reversal through a controlled disposable fixture only; do not infer financial correctness from a UI status alone.
+6. **Purchase import:** each supported type, PDF and image, bad extension/MIME, empty and >6 MB file, corrupted file, retry/failure, extraction, review edits, vendor match/new vendor, line corrections, create draft, repeat confirmation, source view, search/status and download. External AI availability and cost must be recorded.
+7. **Outputs and integrations:** print preview and actual PDF content/filename and pagination; compare document fields and totals with editor; mobile preview; email compose, recipients, subject, AI draft, validation and cancellation without sending; CSV download and escaping.
+8. **Supporting pages:** vendor list/search/detail and inline creation; purchase Insights metrics and date filters; shared assistant open/expand/close; permission-dependent routes and plan restrictions.
+
+## Non-functional and edge coverage
+
+- Desktop 1440×900, tablet 768×1024 and phones 320/375/390×844: document lists/cards, editor, detail, dialogs, preview, import, dropdown clamping, scrolling, touch targets and no document-level horizontal overflow. Check desktop remains unchanged at md+.
+- Keyboard-only navigation, focus visibility and focus return/trap, labels, roles, validation announcements, zoom/reflow and contrast in light/dark modes; automated checks do not constitute a complete accessibility audit.
+- English, Roman Urdu and Arabic Urdu including RTL, digit formatting and field direction; restore any user preferences changed by tests.
+- Console errors, unhandled exceptions, failed/5xx requests, slow or empty loading and failures; double submit and reload. Capture trace/screenshot for reproducible failures and distinguish broken tests, environmental failures and product defects.
+- Isolation: test account only; do not assume the hard-coded tenant in an old seed script belongs to this user. Never post invented stock/payable records without tracking and cleanup; do not touch pre-existing records. Cross-tenant, multi-role, concurrency, real outbound delivery and backend ledger checks require additional controlled setup and are recorded as not run when unavailable.

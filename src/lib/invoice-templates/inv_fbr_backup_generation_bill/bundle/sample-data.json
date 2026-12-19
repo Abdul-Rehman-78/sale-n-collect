@@ -1,0 +1,99 @@
+{
+  "seller": {
+    "name": "Lake City Mall Islamic Rental REIT",
+    "ntn": "1234567",
+    "strn": "",
+    "address": "Lake City, Lahore",
+    "province": "Punjab",
+    "logoUrl": "assets/logo-lake-city.png",
+    "customerServicePhones": [
+      "0308-4449696 · 0317-4215794"
+    ],
+    "complaintEmails": [
+      "qazal@thelakecity.com.pk",
+      "faizan@thelakecity.com.pk"
+    ]
+  },
+  "buyer": {
+    "name": "MALIK & AZ LLP",
+    "cnicOrNtn": "",
+    "address": "Shop # 4 MALIK & AZ LLP, Lake City Mall",
+    "houseNo": "4 (Phase 1)",
+    "tariffCategory": "Commercial"
+  },
+  "doc": {
+    "number": "REIT-11226",
+    "date": "7-Dec-26",
+    "dueDate": "15-Dec-26",
+    "billingPeriod": "Dec-26",
+    "readingDate": "26-Nov-26",
+    "fbrInvoiceNumber": "7234288DIXSNND4710637",
+    "fbrQrDataUrl": ""
+  },
+  "meter": {
+    "number": "201803163405",
+    "type": "3/P",
+    "previousReading": "243654",
+    "currentReading": "247423",
+    "consumedUnits": "3769",
+    "ratePerUnit": "0"
+  },
+  "advance": {
+    "bf": "–",
+    "cf": "–",
+    "unitsBf": "–"
+  },
+  "history": [
+    { "month": "Nov-26", "pending": "450,000", "units": "6,500" },
+    { "month": "Oct-26", "pending": "410,250", "units": "6,120" },
+    { "month": "Sep-26", "pending": "389,700", "units": "5,880" }
+  ],
+  "totals": {
+    "energyCharges": "178,059",
+    "others": "122,115",
+    "gstAmount": "7,565",
+    "extraTax": "0",
+    "furtherTax": "0",
+    "incomeTax": "0",
+    "currentBill": "300,174",
+    "arrearsBalance": "–",
+    "adjustment": "–",
+    "totalPayable": "300,174",
+    "adminFee": "5,000",
+    "lateSurcharge": "0",
+    "payableAfterDueDate": "305,174",
+    "amountInWords": ""
+  },
+  "bank": {
+    "accounts": [
+      {
+        "bankName": "Bank Al Habib",
+        "accountTitle": "CDC - Trustee Lake City Mall Islamic Rental REIT",
+        "branchCode": "5001",
+        "accountNo": "5001-1865-0308-8401-7",
+        "iban": "PK19BAHL5001186503088401"
+      }
+    ],
+    "first": {
+      "bankName": "Bank Al Habib",
+      "accountTitle": "CDC - Trustee Lake City Mall Islamic Rental REIT",
+      "branchCode": "5001",
+      "accountNo": "5001-1865-0308-8401-7",
+      "iban": "PK19BAHL5001186503088401"
+    }
+  },
+  "card": {
+    "securityTitle": "Security Emergency",
+    "securityPhones": "0323-4256147 · 0423-5139711",
+    "securityHours": "(9:00 AM to 5:00 PM, except Sundays)",
+    "securityEmail": "Ateeq.aslam@thelakecity.com.pk",
+    "customerTitle": "Customer Services",
+    "billingLine": "For Billing · Phone: 111-000-096 · Ext-157"
+  },
+  "payment": {
+    "note": "Please share deposit slip / ATM slip / Internet banking screen shot on Emails mentioned above",
+    "disclaimer": "Lake City Mall Islamic Rental REIT and its Management has no nexus whatsoever with the attach advertisement (if any), hence can not be held responsible for any claim",
+    "urduHeading": "ضروری ہدایات",
+    "urduNotice": "- ہر ماہ کی 15 تاریخ تک چالان جمع نہ ہونے کی صورت میں کنکشن منقطع کر دیا جائے گا۔ اور بحالی کے لیے ری کنکشن (RCC) ادا کرنا پڑے گا۔ اگر آپ کو چالان پانچ (5) تاریخ تک موصول نہ ہو تو کسٹمر سروس سے رابطہ کریں۔"
+  }
+}

@@ -1,0 +1,978 @@
+.mailbox {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 24px;
+  box-shadow: 0 1px 3px #00000005;
+}
+.mail-top {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.mail-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--muted);
+  border-radius: 12px;
+  padding: 0 14px;
+  max-width: 650px;
+  flex: 1;
+  color: var(--muted-foreground);
+  height: 42px;
+  min-width: 0;
+}
+.mail-search input {
+  background: transparent;
+  outline: none;
+  min-width: 0;
+  flex: 1;
+  color: var(--foreground);
+  font-size: 13px;
+}
+.mail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.mail-icon:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.mail-icon:active {
+  transform: scale(0.96);
+}
+.mail-icon:disabled,
+.mailbox button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.mailbox button:focus-visible,
+.mailbox a:focus-visible,
+.mailbox input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mail-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.mail-compose,
+.mail-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--color-forest, #174d38);
+  color: white;
+  border-radius: 11px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.mail-list-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 0 0 340px;
+  border-inline-end: 1px solid var(--border);
+}
+.mail-list-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 22px 20px 16px;
+}
+.mailbox input[type="checkbox"] {
+  accent-color: var(--color-forest, #174d38);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mail-message-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.mail-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.mail-row:hover {
+  background: var(--muted);
+}
+.mail-row--selected {
+  background: color-mix(
+    in srgb,
+    var(--sidebar-accent, #e5ddfb) 60%,
+    transparent
+  ) !important;
+}
+.mail-open-row {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+  cursor: pointer;
+}
+.mail-row-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+.mail-row-heading strong {
+  font-size: 12px;
+  font-weight: 450;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mail-row-heading time {
+  font-size: 10px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.mail-row-subject {
+  display: block;
+  font-size: 12px;
+  margin-top: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mail-row--unread .mail-row-heading strong,
+.mail-row--unread .mail-row-subject {
+  font-weight: 650;
+}
+.mail-row--unread:before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 25px;
+  width: 3px;
+  height: 22px;
+  background: var(--color-forest, #174d38);
+  border-radius: 4px;
+}
+.mail-row-preview {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mail-row > div strong {
+  font-size: 12px;
+}
+.mail-row > div p {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.mail-load-older {
+  padding: 13px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid var(--border);
+}
+.mail-reader {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+.mail-reader-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 60px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.mail-reader-scroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  padding: 28px 32px;
+}
+.mail-subject {
+  font-size: 22px;
+  font-weight: 550;
+  letter-spacing: -0.025em;
+  margin-bottom: 24px;
+  overflow-wrap: anywhere;
+}
+.mail-message {
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 20px;
+}
+/* Sender row: avatar, name and address, then date and chevron. The whole row toggles the message. */
+.mail-message-trigger {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 2px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  text-align: start;
+}
+.mail-message-trigger:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mail-message-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-top: 2px;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+}
+.mail-message-chevron {
+  transition: transform 0.2s ease;
+}
+/* Recipient line under the sender name, in the same text column so both align with the avatar. */
+.mail-recipients {
+  display: block;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+.mail-recipients-label {
+  font-weight: 500;
+  color: var(--foreground);
+}
+.mail-recipients-cc {
+  display: block;
+}
+/* Actions: pill buttons in one row, separated from the body. */
+.mail-body-tools {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0 12px;
+  padding: 10px 0;
+  border-top: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+.mail-tool {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground);
+  cursor: pointer;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.mail-tool:hover {
+  background: var(--muted);
+}
+.mail-tool[aria-pressed="true"] {
+  background: var(--foreground);
+  border-color: var(--foreground);
+  color: var(--background);
+}
+.mail-tool:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.mail-html {
+  border: 0;
+  width: 100%;
+  height: clamp(300px, 50vh, 700px);
+  background: white;
+  border-radius: 10px;
+}
+.mail-plain {
+  white-space: pre-wrap;
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+  padding: 14px 0;
+}
+.mail-attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.mail-attachments a {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  max-width: 260px;
+  background: var(--muted);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 11px;
+}
+.mail-headers {
+  font-size: 10px;
+  color: var(--muted-foreground);
+  margin-top: 14px;
+}
+.mail-headers pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 10px;
+}
+.mail-reply-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.mail-reply-actions button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.mail-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  min-height: 320px;
+  padding: 28px;
+  text-align: center;
+}
+.mail-reader-empty {
+  height: 100%;
+}
+.mail-empty-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  border-radius: 24px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  margin-bottom: 20px;
+}
+.mail-empty h2 {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.mail-empty p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted-foreground);
+  margin-top: 8px;
+  max-width: 240px;
+}
+.mail-alert {
+  padding: 10px 18px;
+  font-size: 12px;
+  background: color-mix(in srgb, #d99229 12%, var(--card));
+  color: var(--foreground);
+  flex-shrink: 0;
+}
+.mail-toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--foreground);
+  color: var(--card);
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 12px;
+  box-shadow: 0 6px 24px #0002;
+  white-space: nowrap;
+}
+.mail-toast > button {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.mail-composer {
+  position: absolute;
+  inset-inline-end: 20px;
+  bottom: 0;
+  width: min(580px, calc(100% - 40px));
+  height: min(650px, 90%);
+  z-index: 30;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px 18px 0 0;
+  box-shadow:
+    0 0 2px #0001,
+    0 12px 60px #0003;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.mail-composer > header {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--muted);
+  gap: 12px;
+  flex-shrink: 0;
+  height: 52px;
+}
+.mail-composer > header strong {
+  font-size: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mail-composer-body {
+  flex: 1;
+  overflow: auto;
+  min-height: 0;
+}
+.mail-from {
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+.mail-compose-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.mail-compose-field > span {
+  min-width: 40px;
+  color: var(--muted-foreground);
+}
+.mail-compose-field input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  outline: none;
+}
+.mail-compose-field button,
+.mail-compose-field small {
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+.mail-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 14px;
+}
+.mail-editor {
+  padding: 16px 22px;
+  min-height: 200px;
+  outline: none;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.mail-editor p {
+  margin-bottom: 8px;
+}
+.mail-editor ul {
+  list-style: disc;
+  padding-inline-start: 24px;
+}
+.mail-composer > footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.mail-composer > footer > .mail-icon:last-child {
+  margin-inline-start: auto;
+}
+.mail-composer--min {
+  height: 52px;
+}
+.mail-composer--min .mail-composer-body,
+.mail-composer--min footer {
+  display: none;
+}
+.mail-composer--max {
+  inset: 12px;
+  width: auto;
+  height: auto;
+  border-radius: 18px;
+}
+@container (min-width:1040px) {
+  .mail-list-pane {
+    flex-basis: 340px;
+  }
+}
+@container (max-width:759px) {
+  .mail-list-pane {
+    flex: 1;
+    border: 0;
+  }
+  .mail-reader {
+    display: none;
+  }
+  .mailbox--reading .mail-list-pane {
+    display: none;
+  }
+  .mailbox--reading .mail-reader {
+    display: flex;
+  }
+  .mail-reader-scroll {
+    padding: 20px;
+  }
+  .mail-search {
+    height: 40px;
+  }
+  .mail-top {
+    gap: 4px;
+    padding: 10px;
+  }
+  .mail-subject {
+    font-size: 20px;
+  }
+  .mail-row {
+    padding: 18px;
+  }
+  .mail-row-heading strong {
+    font-size: 14px;
+  }
+  .mail-row-subject {
+    font-size: 13px;
+  }
+  .mail-row-preview {
+    font-size: 12px;
+  }
+  .mail-list-title {
+    padding-top: 18px;
+  }
+}
+@media (max-width: 767px) {
+  .mailbox {
+    border-radius: 16px;
+    height: 100%;
+  }
+  .mail-icon {
+    width: 44px;
+    height: 44px;
+  }
+  .mailbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+  }
+  .mail-top {
+    height: 62px;
+  }
+  .mail-composer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    z-index: 80;
+  }
+  .mail-composer--min {
+    inset: auto 8px max(8px, env(safe-area-inset-bottom)) 8px;
+    width: auto;
+    height: 52px;
+    padding: 0;
+    border-radius: 12px;
+  }
+  .mail-composer > footer {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+  .mail-compose-field input {
+    font-size: 16px;
+  }
+  .mail-toast {
+    max-width: calc(100% - 16px);
+    font-size: 11px;
+    gap: 8px;
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mailbox * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@container (min-width:1040px) {
+  .mail-list-pane {
+    flex-basis: 380px;
+  }
+}
+@container (max-width:759px) {
+  .mail-compose {
+    padding: 12px;
+  }
+  .mail-compose > span {
+    display: none;
+  }
+}
+/* Match the established WhatsApp inbox: independent rounded panes on the ERP canvas. */
+.mailbox {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  isolation: isolate;
+}
+.mail-layout {
+  gap: 16px;
+  overflow: hidden;
+}
+.mail-list-pane {
+  flex: 0 0 min(34%, 360px);
+  background: var(--card);
+  border: 0;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.mail-reader {
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+}
+.mail-list-title {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.mail-search {
+  height: 44px;
+  max-width: none;
+  flex: none;
+  border: 1px solid var(--border);
+  background: var(--background);
+  border-radius: 999px;
+  gap: 8px;
+  padding: 0 12px;
+}
+.mail-search input {
+  font-size: 14px;
+}
+.mail-filter-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  gap: 4px;
+  border-radius: 999px;
+  background: var(--muted);
+}
+.mail-filter-pills button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 4px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    box-shadow 0.18s;
+}
+.mail-filter-pills button[aria-pressed="true"] {
+  background: var(--card);
+  box-shadow: 0 1px 3px #0000000d;
+}
+.mail-unread-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-forest);
+  color: white;
+  font-size: 10px;
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+.mail-message-list {
+  padding: 6px 0;
+}
+.mail-row {
+  border: 0;
+  margin: 2px 8px;
+  padding: 12px;
+  border-radius: 16px;
+  min-height: 72px;
+  transition: background-color 0.15s;
+}
+/* Inset divider under the text, as in the WhatsApp inbox list. Hidden next to the selected row and on the last. */
+.mail-row::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 72px;
+  inset-inline-end: 12px;
+  bottom: -1px;
+  height: 1px;
+  background: color-mix(in srgb, var(--border) 65%, transparent);
+  pointer-events: none;
+}
+.mail-row--selected::after,
+.mail-row:has(+ .mail-row--selected)::after,
+.mail-row:last-child::after {
+  display: none;
+}
+.mail-row:hover {
+  background: color-mix(in srgb, var(--muted) 70%, transparent);
+}
+.mail-row--selected {
+  background: var(--color-lime) !important;
+}
+.dark .mail-row--selected {
+  background: color-mix(
+    in oklab,
+    var(--color-lime) 30%,
+    var(--card)
+  ) !important;
+}
+.mail-row--unread:before {
+  display: none;
+}
+.mail-open-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.mail-row-copy {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.mail-row-heading strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.mail-row-heading time {
+  font-size: 11px;
+}
+.mail-row--unread .mail-row-heading time {
+  color: #047857;
+}
+.dark .mail-row--unread .mail-row-heading time {
+  color: #6ee7b7;
+}
+.mail-row-subject {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.mail-row-preview {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.mail-unread-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--color-forest);
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.mail-reader-toolbar {
+  min-height: 64px;
+  height: auto;
+  padding: 12px;
+  gap: 10px;
+}
+.mail-reader-toolbar > .mail-icon:first-child {
+  border-radius: 999px;
+}
+.mail-reader-scroll,
+.mail-reader-footer {
+  background: color-mix(in srgb, var(--muted) 22%, var(--card));
+}
+.mail-reader-scroll {
+  padding: 24px;
+}
+.mail-reader-footer {
+  flex-shrink: 0;
+  padding: 0 24px 24px;
+}
+.mail-message {
+  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.mail-subject {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.mail-reply-actions {
+  padding: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 2px 12px #00000005;
+}
+.mail-reply-actions button {
+  border: 0;
+  background: var(--muted);
+  border-radius: 12px;
+  min-height: 40px;
+}
+.mail-reply-actions button:first-child {
+  background: var(--color-forest);
+  color: white;
+}
+.mail-empty-mark {
+  background: var(--muted);
+  border-radius: 999px;
+  width: 80px;
+  height: 80px;
+}
+.mail-reader-empty {
+  background: var(--card);
+}
+.mail-load-older {
+  min-height: 44px;
+  border-color: var(--border);
+}
+@container (max-width:639.98px) {
+  .mail-list-pane {
+    flex: 1;
+    border-radius: 0;
+  }
+  .mail-reader {
+    display: none;
+    border-radius: 0;
+  }
+  .mailbox--reading .mail-list-pane {
+    display: none;
+  }
+  .mailbox--reading .mail-reader {
+    display: flex;
+  }
+  .mail-layout {
+    gap: 0;
+  }
+  .mail-filter-pills button {
+    min-height: 36px;
+  }
+}
+@container (min-width:640px) {
+  .mail-list-pane {
+    display: flex;
+    flex: 0 0 min(34%, 360px);
+  }
+  .mail-reader {
+    display: flex;
+  }
+  .mailbox--reading .mail-list-pane {
+    display: flex;
+  }
+}
+@media (max-width: 767px) {
+  .mailbox {
+    border-radius: 0;
+  }
+  .mail-layout {
+    gap: 0;
+  }
+  .mail-list-pane,
+  .mail-reader {
+    border-radius: 0;
+  }
+  .mail-reader-scroll {
+    padding: 16px 12px;
+  }
+  .mail-message {
+    padding: 12px;
+    border-radius: 16px;
+  }
+  .mail-filter-pills button {
+    min-height: 40px;
+  }
+  .mail-list-title {
+    padding: 16px;
+  }
+  .mail-row {
+    padding: 12px;
+  }
+  .mail-row-heading strong {
+    font-size: 14px;
+  }
+  .mail-row-subject {
+    font-size: 13px;
+  }
+  .mail-reader-footer {
+    padding: 0 12px max(16px, env(safe-area-inset-bottom));
+  }
+}

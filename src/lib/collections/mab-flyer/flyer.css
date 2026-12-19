@@ -1,0 +1,378 @@
+/* Paste these rules into the invoice's existing style block. */
+/* All layout rules are scoped to this flyer; no external dependencies. */
+@page mab-consultancy-flyer {
+  size: 210mm 297mm;
+  margin: 0;
+}
+
+.sheet.sheet-mkt[data-invoice-services] {
+  --mab-forest: #134b38;
+  --mab-ink: #111820;
+  --mab-muted: #565c65;
+  --mab-rule: #c7dcd1;
+  --mab-sage: #eef7f1;
+  box-sizing: border-box;
+  width: 210mm;
+  min-width: 210mm;
+  max-width: 210mm;
+  height: 297mm;
+  min-height: 297mm;
+  max-height: 297mm;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  display: grid;
+  grid-template-rows: 179mm 86mm 32mm;
+  flex: none;
+  overflow: hidden;
+  background: #fff;
+  color: var(--mab-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 1.25;
+  direction: ltr;
+  text-align: left;
+  page: mab-consultancy-flyer;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.sheet + .sheet.sheet-mkt[data-invoice-services] {
+  break-before: page;
+  page-break-before: always;
+}
+.sheet-mkt[data-invoice-services] *,
+.sheet-mkt[data-invoice-services] *::before,
+.sheet-mkt[data-invoice-services] *::after {
+  box-sizing: border-box;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-tax {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 8mm 9mm 3mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-masthead {
+  display: grid;
+  grid-template-columns: 64mm minmax(0, 1fr);
+  align-items: center;
+  gap: 5mm;
+  height: 34mm;
+  flex: none;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-brand {
+  display: block;
+  width: 61mm;
+  height: 31.5mm;
+  max-width: 100%;
+  object-fit: contain;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-memberships {
+  min-width: 0;
+  padding-left: 6mm;
+  border-left: 0.25mm solid #d7dbd8;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-membership-label {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  margin: 0 0 2mm;
+  color: var(--mab-muted);
+  font-size: 8pt;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-membership-label::before,
+.sheet-mkt[data-invoice-services] .mab-flyer-membership-label::after {
+  content: '';
+  flex: 1;
+  height: 0;
+  border-top: 0.25mm solid #a9adb3;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 3mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest {
+  display: grid;
+  grid-template-rows: 24mm auto;
+  align-items: center;
+  justify-items: center;
+  gap: 1mm;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest img {
+  display: block;
+  width: auto;
+  height: 23.5mm;
+  max-width: none;
+  object-fit: contain;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest--ltba img {
+  transform: translateY(-0.3mm);
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest--pipfa img {
+  height: 23mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest--icma img {
+  height: 24mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-crest figcaption {
+  margin: 0;
+  color: var(--mab-ink);
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-intro {
+  flex: none;
+  margin: 6mm 0 5mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-title {
+  margin: 0;
+  color: var(--mab-forest);
+  font-size: 24pt;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.35mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-lead {
+  margin: 1.5mm 0 0;
+  color: var(--mab-muted);
+  font-size: 15pt;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.1mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-services {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: 1fr 1.25fr 1fr;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 2.5mm;
+  padding: 3mm 2.5mm 3mm 0;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service:nth-child(3n + 2),
+.sheet-mkt[data-invoice-services] .mab-flyer-service:nth-child(3n + 3) {
+  padding-left: 4mm;
+  border-left: 0.25mm solid var(--mab-rule);
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service:nth-child(n + 4) {
+  border-top: 0.25mm solid var(--mab-rule);
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-icon {
+  display: block;
+  width: 10.5mm;
+  height: 12mm;
+  flex: none;
+  color: var(--mab-forest);
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service-copy {
+  flex: 1;
+  min-width: 0;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service-title {
+  margin: 0;
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.12mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service-detail {
+  display: block;
+  margin: 1.1mm 0 0;
+  color: var(--mab-muted);
+  font-size: 10.5pt;
+  font-weight: 400;
+  line-height: 1.25;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service--registration {
+  display: grid;
+  grid-template-columns: 10.5mm minmax(0, 1fr);
+  align-content: center;
+  column-gap: 2.5mm;
+  row-gap: 1.5mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service--registration .mab-flyer-service-copy {
+  display: contents;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service--registration .mab-flyer-service-title {
+  grid-column: 2;
+  grid-row: 1;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-service--registration .mab-flyer-service-detail {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-digital {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 5mm 9mm 3.5mm;
+  background: var(--mab-sage);
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-digital-title {
+  flex: none;
+  margin: 0 0 4mm;
+  color: var(--mab-forest);
+  font-size: 25pt;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.35mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offers {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 3.5mm;
+  padding: 3.5mm 5mm 3.5mm 0;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer:nth-child(2n) {
+  border-left: 0.25mm solid var(--mab-rule);
+  padding: 3.5mm 0 3.5mm 5mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer:nth-child(n + 3) {
+  border-top: 0.25mm solid var(--mab-rule);
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer-mark {
+  display: flex;
+  flex: 0 0 22mm;
+  align-items: center;
+  justify-content: center;
+  width: 22mm;
+  height: 23mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer-mark .mab-flyer-icon {
+  width: 18mm;
+  height: 20mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-fbr {
+  display: block;
+  width: 21mm;
+  height: 21mm;
+  object-fit: contain;
+  flex: none;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer-copy {
+  min-width: 0;
+  flex: 1;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer-title {
+  margin: 0;
+  color: var(--mab-ink);
+  font-size: 16pt;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.15mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-offer-detail {
+  margin: 1.2mm 0 0;
+  color: var(--mab-muted);
+  font-size: 12pt;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.05mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-footer {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4mm 9mm 3mm;
+  background: #164d3a;
+  color: #fff;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-contacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-contact {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-contact + .mab-flyer-contact {
+  border-left: 0.25mm solid #7a9b8c;
+  padding-left: 8mm;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-phone-disc {
+  display: flex;
+  flex: none;
+  width: 9mm;
+  height: 9mm;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-phone-disc .mab-flyer-icon {
+  width: 5.5mm;
+  height: 5.5mm;
+  color: #164d3a;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-name {
+  margin: 0;
+  color: #fff;
+  font-size: 11pt;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-phone-number {
+  margin: 0.7mm 0 0;
+  color: #fff;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-address {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2mm;
+  margin: 3mm 0 0;
+  padding: 2.5mm 0 0;
+  border-top: 0.25mm solid #7a9b8c;
+  color: #fff;
+  font-style: normal;
+  font-size: 10pt;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.sheet-mkt[data-invoice-services] .mab-flyer-address .mab-flyer-icon {
+  width: 4.5mm;
+  height: 4.5mm;
+  color: #fff;
+}

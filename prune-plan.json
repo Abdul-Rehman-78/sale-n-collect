@@ -1,0 +1,18 @@
+{
+ "team": "team_fswKZPjkZK2nWF8klekrv5rs",
+ "keep": [
+  {
+   "id": "dpl_2nnoDxdfUQyLMTnaP2pjLo865BSy",
+   "project": "erp",
+   "url": "erp-ne7zci9oy-jadeedxs-projects.vercel.app",
+   "state": "READY"
+  },
+  {
+   "id": "dpl_F9erdWqB21BRhovZSUuZ8JTWVKxA",
+   "project": "erp",
+   "url": "erp-gtrifqvgg-jadeedxs-projects.vercel.app",
+   "state": "READY"
+  }
+ ],
+ "delete": []
+}

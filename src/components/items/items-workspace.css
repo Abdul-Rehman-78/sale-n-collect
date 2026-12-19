@@ -1,0 +1,6 @@
+/* Catalog panels own the screen while open; keep the assistant clear of their actions. */
+body:has([data-items-panel][data-open]) .jadeedx-assistant-launcher,
+body:has([data-items-panel][data-open]) .jadeedx-assistant-panel,
+body:has([data-items-panel][data-open]) .jadeedx-assistant-backdrop {
+  visibility: hidden;
+}

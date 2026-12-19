@@ -1,0 +1,1094 @@
+[
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "JadeedX ERP",
+    "bbox": [
+      42.51968503937008,
+      24,
+      54.51953125000001,
+      10.2
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "PRODUCT SHOWCASE",
+    "bbox": [
+      469.1099094180611,
+      25,
+      83.64599609375,
+      7.8
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Smarter Invoicing.",
+    "bbox": [
+      42.51968503937008,
+      62.0,
+      262.182861328125,
+      37.8
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Connected Operations.",
+    "bbox": [
+      42.51968503937008,
+      97.5,
+      334.1455078125,
+      37.8
+    ]
+  },
+  {
+    "page": 1,
+    "id": "p1-intro",
+    "type": "paragraph",
+    "text": "Run sales, purchasing and stock-related documents in one workspace. JadeedX ERP helps SME owners, finance teams, traders and distributors follow the work from entry to FBR status.",
+    "bbox": [
+      42.51968503937008,
+      150,
+      510.236220472441,
+      29.6
+    ]
+  },
+  {
+    "page": 1,
+    "id": "p1-screen-caption",
+    "type": "paragraph",
+    "text": "Sales, purchases and FBR activity in one view. Actual product interface with fictional demo data.",
+    "bbox": [
+      43.51968503937008,
+      594,
+      510.236220472441,
+      11.5
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Business insights",
+    "bbox": [
+      76.51968503937007,
+      630,
+      79.92656249999999,
+      11.52
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "PDF + Excel reports",
+    "bbox": [
+      250.26509186351709,
+      630,
+      90.80156249999999,
+      11.52
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Mobile + desktop",
+    "bbox": [
+      424.0104986876641,
+      630,
+      79.6078125,
+      11.52
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Business owners",
+    "bbox": [
+      56.51968503937008,
+      711,
+      90.23085937500001,
+      13.319999999999999
+    ]
+  },
+  {
+    "page": 1,
+    "id": "p1-benefit-0",
+    "type": "paragraph",
+    "text": "See sales, key customers and invoices waiting for FBR.",
+    "bbox": [
+      56.51968503937008,
+      733,
+      134.745406824147,
+      40.5
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Finance teams",
+    "bbox": [
+      230.26509186351709,
+      711,
+      77.32060546875,
+      13.319999999999999
+    ]
+  },
+  {
+    "page": 1,
+    "id": "p1-benefit-1",
+    "type": "paragraph",
+    "text": "Check totals, taxes and document status before the next step.",
+    "bbox": [
+      230.26509186351709,
+      733,
+      134.745406824147,
+      40.5
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "Stock businesses",
+    "bbox": [
+      404.0104986876641,
+      711,
+      93.19013671875,
+      13.319999999999999
+    ]
+  },
+  {
+    "page": 1,
+    "id": "p1-benefit-2",
+    "type": "paragraph",
+    "text": "Follow purchase orders, goods receipts, invoices and stock movements.",
+    "bbox": [
+      404.0104986876641,
+      733,
+      134.745406824147,
+      40.5
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "jadeedx.com",
+    "bbox": [
+      42.51968503937008,
+      816,
+      52.36547851562501,
+      10.2
+    ]
+  },
+  {
+    "page": 1,
+    "id": "",
+    "type": "text",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      444.4141086368111,
+      816,
+      108.34179687500001,
+      10.2
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "JadeedX ERP",
+    "bbox": [
+      42.51968503937008,
+      24,
+      54.51953125000001,
+      10.2
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "PRODUCT SHOWCASE",
+    "bbox": [
+      469.1099094180611,
+      25,
+      83.64599609375,
+      7.8
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Less Retyping.",
+    "bbox": [
+      42.51968503937008,
+      62.0,
+      212.07275390625,
+      37.8
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "A Clearer Document Trail.",
+    "bbox": [
+      42.51968503937008,
+      97.5,
+      370.92041015625,
+      37.8
+    ]
+  },
+  {
+    "page": 2,
+    "id": "p2-intro",
+    "type": "paragraph",
+    "text": "Turn incoming purchase paperwork into drafts your team can check. Keep the records connected as each order moves forward.",
+    "bbox": [
+      42.51968503937008,
+      150,
+      510.236220472441,
+      29.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "AI extraction, with a review step",
+    "bbox": [
+      58.51968503937008,
+      208,
+      229.87060546875,
+      18.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "p2-extraction",
+    "type": "paragraph",
+    "text": "Read purchase orders, goods receipts and purchase invoices from digital PDFs, scans and images.",
+    "bbox": [
+      58.51968503937008,
+      234,
+      478.236220472441,
+      28
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Vendor suggestions",
+    "bbox": [
+      75.51968503937007,
+      285,
+      100.9599609375,
+      12.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Catalog matching",
+    "bbox": [
+      320.5196850393701,
+      285,
+      88.198974609375,
+      12.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Editable fields and line items",
+    "bbox": [
+      75.51968503937007,
+      308,
+      143.006103515625,
+      12.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Duplicate handling",
+    "bbox": [
+      320.5196850393701,
+      308,
+      93.438720703125,
+      12.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Keep each purchasing step linked.",
+    "bbox": [
+      42.51968503937008,
+      355,
+      231.0478515625,
+      16.8
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Purchase Order",
+    "bbox": [
+      78.51968503937007,
+      396,
+      75.146484375,
+      12.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Goods Receipt",
+    "bbox": [
+      256.2650918635171,
+      396,
+      69.892578125,
+      12.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Purchase Invoice",
+    "bbox": [
+      434.0104986876641,
+      396,
+      82.3828125,
+      12.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "p2-chain-note",
+    "type": "paragraph",
+    "text": "Create or link a draft, then follow its source through the document chain.",
+    "bbox": [
+      42.51968503937008,
+      431,
+      510.236220472441,
+      14
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "DASHBOARD",
+    "bbox": [
+      84.32368894562008,
+      469,
+      50.3919921875,
+      8.88
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "9:41",
+    "bbox": [
+      69.01968503937007,
+      489.7,
+      8.394189453125001,
+      4.920000000000001
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "SALES + FBR",
+    "bbox": [
+      199.09229246124508,
+      469,
+      50.85478515625,
+      8.88
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "9:41",
+    "bbox": [
+      184.01968503937007,
+      489.7,
+      8.394189453125001,
+      4.920000000000001
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Actual mobile UI / fictional demo data",
+    "bbox": [
+      100.22085691437007,
+      721,
+      132.59765625,
+      9.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Ask your AI smart assistant.",
+    "bbox": [
+      314.5196850393701,
+      463,
+      178.58876953125002,
+      16.56
+    ]
+  },
+  {
+    "page": 2,
+    "id": "p2-assistant",
+    "type": "paragraph",
+    "text": "Ask about sales, purchases, documents and FBR status using your company data.",
+    "bbox": [
+      314.5196850393701,
+      490,
+      238.236220472441,
+      28
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Which invoices are pending FBR?",
+    "bbox": [
+      324.5196850393701,
+      548,
+      167.482177734375,
+      12.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Which purchase orders are still open?",
+    "bbox": [
+      324.5196850393701,
+      585,
+      189.8818359375,
+      12.6
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Work in your language.",
+    "bbox": [
+      328.5196850393701,
+      639,
+      138.677978515625,
+      15.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "English",
+    "bbox": [
+      344.2177465243602,
+      673,
+      34.6826171875,
+      12.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Roman Urdu",
+    "bbox": [
+      404.0235374630906,
+      673,
+      59.228515625,
+      12.0
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "ودرا",
+    "bbox": [
+      492.91553543307094,
+      667,
+      25.602,
+      20.4
+    ]
+  },
+  {
+    "page": 2,
+    "id": "p2-language",
+    "type": "paragraph",
+    "text": "Urdu uses an RTL layout.",
+    "bbox": [
+      328.5196850393701,
+      708,
+      210.236220472441,
+      12.5
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "Available through custom development",
+    "bbox": [
+      56.51968503937008,
+      763,
+      206.1962890625,
+      13.2
+    ]
+  },
+  {
+    "page": 2,
+    "id": "p2-custom",
+    "type": "paragraph",
+    "text": "Automatic mixed-document sorting and splitting.",
+    "bbox": [
+      56.51968503937008,
+      783,
+      482.236220472441,
+      14
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "jadeedx.com",
+    "bbox": [
+      42.51968503937008,
+      816,
+      52.36547851562501,
+      10.2
+    ]
+  },
+  {
+    "page": 2,
+    "id": "",
+    "type": "text",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      444.4141086368111,
+      816,
+      108.34179687500001,
+      10.2
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "JadeedX ERP",
+    "bbox": [
+      42.51968503937008,
+      24,
+      54.51953125000001,
+      10.2
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "PRODUCT SHOWCASE",
+    "bbox": [
+      469.1099094180611,
+      25,
+      83.64599609375,
+      7.8
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "From Invoice To FBR",
+    "bbox": [
+      42.51968503937008,
+      62.0,
+      297.977783203125,
+      37.8
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "In Three Clear Steps.",
+    "bbox": [
+      42.51968503937008,
+      97.5,
+      301.599609375,
+      37.8
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-intro",
+    "type": "paragraph",
+    "text": "Once your company and FBR connection are set up, the daily invoicing workflow is simple.",
+    "bbox": [
+      42.51968503937008,
+      150,
+      510.236220472441,
+      14.8
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "1",
+    "bbox": [
+      65.63321042999507,
+      221,
+      4.77294921875,
+      13.799999999999999
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Create",
+    "bbox": [
+      56.51968503937008,
+      249,
+      43.8828125,
+      16.439999999999998
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-step-0",
+    "type": "paragraph",
+    "text": "Select a customer, add items or import CSV lines, and enter quantities and prices. Save a draft as you go.",
+    "bbox": [
+      56.51968503937008,
+      274,
+      134.745406824147,
+      68.5
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "2",
+    "bbox": [
+      238.22187897289209,
+      221,
+      7.08642578125,
+      13.799999999999999
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Review",
+    "bbox": [
+      230.26509186351709,
+      249,
+      47.6556640625,
+      16.439999999999998
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-step-1",
+    "type": "paragraph",
+    "text": "Check totals, taxes and HS codes. Open the print preview and confirm the invoice layout.",
+    "bbox": [
+      230.26509186351709,
+      274,
+      134.745406824147,
+      54.8
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "3",
+    "bbox": [
+      411.9055182189141,
+      221,
+      7.2099609375,
+      13.799999999999999
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Post & submit",
+    "bbox": [
+      404.0104986876641,
+      249,
+      89.73232421875001,
+      16.439999999999998
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-step-2",
+    "type": "paragraph",
+    "text": "Post the invoice, then submit for FBR validation. Successful submission returns an FBR invoice number and QR code.",
+    "bbox": [
+      404.0104986876641,
+      274,
+      134.745406824147,
+      68.5
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Automatic HS-code detection",
+    "bbox": [
+      359.5196850393701,
+      392,
+      174.652587890625,
+      15.239999999999998
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-hs",
+    "type": "paragraph",
+    "text": "Item-name lookup fills the HS code from the FBR reference. Review or manually adjust the match before posting.",
+    "bbox": [
+      332.5196850393701,
+      423,
+      206.236220472441,
+      42
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Keep an invoice audit snapshot.",
+    "bbox": [
+      332.5196850393701,
+      514,
+      175.47607421875,
+      13.799999999999999
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-audit",
+    "type": "paragraph",
+    "text": "Download the PDF, on-screen image and FBR audit trail. Follow FBR status and validation history.",
+    "bbox": [
+      332.5196850393701,
+      539,
+      206.236220472441,
+      42
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Print it your way.",
+    "bbox": [
+      42.51968503937008,
+      617,
+      104.74267578125001,
+      15.6
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-print",
+    "type": "paragraph",
+    "text": "Use configurable print templates with your logo and the fields you need. Save named layouts and choose a template for each invoice.",
+    "bbox": [
+      42.51968503937008,
+      640,
+      243.1181102362205,
+      40.5
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Send it to customers.",
+    "bbox": [
+      309.6377952755906,
+      617,
+      132.0185546875,
+      15.6
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-comms",
+    "type": "paragraph",
+    "text": "Send branded email with editable templates and AI-assisted drafting. Share PDFs through WhatsApp using configured, approved templates.",
+    "bbox": [
+      309.6377952755906,
+      640,
+      243.1181102362205,
+      54.0
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-pricing-label",
+    "type": "text",
+    "text": "Starting from just",
+    "bbox": [
+      58.51968503937008,
+      720,
+      86.92236328125,
+      12.6
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-pricing-amount",
+    "type": "text",
+    "text": "Rs 34,999",
+    "bbox": [
+      58.51968503937008,
+      743,
+      150.00322265625,
+      37.199999999999996
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-pricing-period",
+    "type": "text",
+    "text": "/year",
+    "bbox": [
+      213.52290769562006,
+      758.58,
+      29.841796875,
+      14.399999999999999
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "Discuss a custom solution",
+    "bbox": [
+      291.5196850393701,
+      720,
+      162.4251953125,
+      16.08
+    ]
+  },
+  {
+    "page": 3,
+    "id": "p3-custom",
+    "type": "paragraph",
+    "text": "Tailored workflows, document processing, integrations, reports and interface changes to suit your requirements.",
+    "bbox": [
+      291.5196850393701,
+      746,
+      245.236220472441,
+      40.5
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "jadeedx.com",
+    "bbox": [
+      42.51968503937008,
+      816,
+      52.36547851562501,
+      10.2
+    ]
+  },
+  {
+    "page": 3,
+    "id": "",
+    "type": "text",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      444.4141086368111,
+      816,
+      108.34179687500001,
+      10.2
+    ]
+  },
+  {
+    "page": 4,
+    "id": "",
+    "type": "text",
+    "text": "JadeedX ERP",
+    "bbox": [
+      42.51968503937008,
+      24,
+      54.51953125000001,
+      10.2
+    ]
+  },
+  {
+    "page": 4,
+    "id": "",
+    "type": "text",
+    "text": "PRODUCT SHOWCASE",
+    "bbox": [
+      469.1099094180611,
+      25,
+      83.64599609375,
+      7.8
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-title",
+    "type": "text",
+    "text": "See JadeedX ERP in action.",
+    "bbox": [
+      134.77275621309056,
+      149.94488188976385,
+      325.73007812500003,
+      29.759999999999998
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-intro",
+    "type": "text",
+    "text": "Watch the demo, then talk to us about your business.",
+    "bbox": [
+      165.38564683809057,
+      190.94488188976385,
+      264.504296875,
+      12.48
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-watch",
+    "type": "text",
+    "text": "Watch demo video",
+    "bbox": [
+      243.13393785371557,
+      491.48311821788883,
+      109.27578125,
+      14.639999999999999
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-demo-status",
+    "type": "text",
+    "text": "Opens the demo in your browser",
+    "bbox": [
+      227.23960191621558,
+      530.9448818897638,
+      140.79638671875003,
+      10.799999999999999
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-contact-label-0",
+    "type": "text",
+    "text": "WhatsApp",
+    "bbox": [
+      274.65351793184055,
+      574.9448818897638,
+      45.968554687499996,
+      11.04
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-contact-value-0",
+    "type": "text",
+    "text": "+92 339 2003691",
+    "bbox": [
+      233.59116441621558,
+      596.9448818897638,
+      128.09326171875,
+      18.0
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-contact-label-1",
+    "type": "text",
+    "text": "Email",
+    "bbox": [
+      285.84804918184057,
+      648.9448818897638,
+      23.579492187499998,
+      11.04
+    ]
+  },
+  {
+    "page": 4,
+    "id": "p4-contact-value-1",
+    "type": "text",
+    "text": "support@erp.jadeedx.com",
+    "bbox": [
+      202.04209215059058,
+      670.9448818897638,
+      191.19140625,
+      18.0
+    ]
+  },
+  {
+    "page": 4,
+    "id": "",
+    "type": "text",
+    "text": "jadeedx.com",
+    "bbox": [
+      42.51968503937008,
+      816,
+      52.36547851562501,
+      10.2
+    ]
+  }
+]

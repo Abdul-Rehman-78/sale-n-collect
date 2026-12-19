@@ -1,0 +1,601 @@
+{
+  "key": "inv_fbr_rental_bill",
+  "label": "Monthly rental bill",
+  "version": "1.0.0",
+  "variables": [
+    {
+      "path": "seller.name",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.name"
+    },
+    {
+      "path": "seller.ntn",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.ntn"
+    },
+    {
+      "path": "seller.strn",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.strn"
+    },
+    {
+      "path": "seller.address",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.address"
+    },
+    {
+      "path": "seller.province",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.province"
+    },
+    {
+      "path": "seller.logoUrl",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.logoUrl"
+    },
+    {
+      "path": "seller.customerServicePhones",
+      "type": "array",
+      "itemType": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.customerServicePhones"
+    },
+    {
+      "path": "seller.complaintEmails",
+      "type": "array",
+      "itemType": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.complaintEmails"
+    },
+    {
+      "path": "buyer.name",
+      "type": "string",
+      "required": true,
+      "source": "party",
+      "from": "party.name"
+    },
+    {
+      "path": "buyer.cnicOrNtn",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.cnicOrNtn"
+    },
+    {
+      "path": "buyer.address",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.address"
+    },
+    {
+      "path": "buyer.tariffCategory",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.tariffCategory"
+    },
+    {
+      "path": "doc.number",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "Assigned by the document numbering service; SI-0024 is the supplied example."
+    },
+    {
+      "path": "doc.date",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "Invoice creation date; editable by the invoice creator."
+    },
+    {
+      "path": "doc.dueDate",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "doc.date plus company.dueDays; fallback 11 days; editable."
+    },
+    {
+      "path": "doc.billingPeriod",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "Chosen billing month, formatted MMM-YY before rendering."
+    },
+    {
+      "path": "doc.fbrInvoiceNumber",
+      "type": "string",
+      "required": false,
+      "source": "fbr",
+      "from": "doc.fbrResponse.invoiceNumber"
+    },
+    {
+      "path": "doc.fbrQrDataUrl",
+      "type": "string",
+      "required": false,
+      "source": "calculated",
+      "calculation": "Generate a version-2 PNG QR encoding the exact doc.fbrInvoiceNumber, then supply its PNG data URL.",
+      "constraints": {
+        "format": "png-data-url",
+        "qrVersion": 2,
+        "matrixModules": 25,
+        "quietZoneModules": 4,
+        "payloadFrom": "doc.fbrInvoiceNumber",
+        "printWidthMm": 25.4,
+        "printHeightMm": 25.4
+      }
+    },
+    {
+      "path": "lines",
+      "type": "array",
+      "required": true,
+      "source": "document"
+    },
+    {
+      "path": "lines.description",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.electricity.description"
+    },
+    {
+      "path": "lines.hsCode",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.electricity.hsCode"
+    },
+    {
+      "path": "lines.uom",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.electricity.uom"
+    },
+    {
+      "path": "lines.qty",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Always 1 for a monthly rent line."
+    },
+    {
+      "path": "lines.rate",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.electricity.rate"
+    },
+    {
+      "path": "lines.valueExSt",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Quantity times rate using the company rounding policy, or an authoritative imported value."
+    },
+    {
+      "path": "lines.taxRate",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.electricity.taxRate",
+      "calculation": "Rent is not subject to sales tax: 0 by default."
+    },
+    {
+      "path": "lines.salesTax",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Apply the company tax configuration to valueExSt, or use an authoritative imported amount."
+    },
+    {
+      "path": "lines.total",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "valueExSt plus salesTax using the company rounding policy."
+    },
+    {
+      "path": "totals.energyCharges",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Sum lines.valueExSt."
+    },
+    {
+      "path": "totals.gstAmount",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Sum lines.salesTax."
+    },
+    {
+      "path": "totals.incomeTax",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.currentBill",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "energyCharges + gstAmount + incomeTax."
+    },
+    {
+      "path": "totals.arrears",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.adjustment",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.totalPayable",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "currentBill + arrears + adjustment. A negative adjustment reduces the balance."
+    },
+    {
+      "path": "totals.lateSurcharge",
+      "type": "string",
+      "required": false,
+      "source": "document",
+      "calculation": "Administrative fee in PKR (doc.calculatedLateSurcharge): the typed figure, else the company default. Charged after the due date."
+    },
+    {
+      "path": "totals.payableAfterDueDate",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "totalPayable + lateSurcharge."
+    },
+    {
+      "path": "totals.amountInWords",
+      "type": "string",
+      "required": false,
+      "source": "calculated",
+      "calculation": "Convert totalPayable using the company locale, or leave empty when unavailable."
+    },
+    {
+      "path": "bank.accounts",
+      "type": "array",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts",
+      "fallback": "defaults.bank.accounts"
+    },
+    {
+      "path": "bank.accounts.bankName",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.bankName"
+    },
+    {
+      "path": "bank.accounts.accountTitle",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.accountTitle"
+    },
+    {
+      "path": "bank.accounts.branchCode",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.branchCode"
+    },
+    {
+      "path": "bank.accounts.accountNo",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.bank.accounts.accountNo"
+    },
+    {
+      "path": "bank.accounts.iban",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.iban"
+    },
+    {
+      "path": "payment.note",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.payment.note",
+      "fallback": "defaults.payment.note"
+    },
+    {
+      "path": "payment.disclaimer",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.payment.disclaimer",
+      "fallback": "defaults.payment.disclaimer"
+    }
+  ],
+  "lists": [
+    {
+      "path": "lines",
+      "fields": [
+        "description",
+        "hsCode",
+        "uom",
+        "qty",
+        "rate",
+        "valueExSt",
+        "taxRate",
+        "salesTax",
+        "total"
+      ]
+    },
+    {
+      "path": "bank.accounts",
+      "fields": [
+        "bankName",
+        "accountTitle",
+        "branchCode",
+        "accountNo",
+        "iban"
+      ]
+    },
+    {
+      "path": "seller.customerServicePhones",
+      "itemType": "string",
+      "fields": []
+    },
+    {
+      "path": "seller.complaintEmails",
+      "itemType": "string",
+      "fields": []
+    }
+  ],
+  "inputs": [
+    {
+      "key": "doc.billingPeriod",
+      "label": "Billing period",
+      "control": "month",
+      "required": true,
+      "section": "bill",
+      "auto": {
+        "from": "doc.billingMonth"
+      },
+      "alwaysVisible": true
+    },
+    {
+      "key": "doc.date",
+      "label": "Issue date",
+      "control": "date",
+      "required": true,
+      "section": "bill",
+      "auto": {
+        "from": "doc.creationDate"
+      },
+      "alwaysVisible": true
+    },
+    {
+      "key": "doc.dueDate",
+      "label": "Due date",
+      "control": "date",
+      "required": true,
+      "section": "bill",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "doc.date",
+        "addDays": 11,
+        "companySetting": "dueDays"
+      }
+    },
+    {
+      "key": "meter.type",
+      "label": "Category",
+      "control": "select",
+      "optionsFrom": "invoiceCategories",
+      "required": false,
+      "section": "bill",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "party.tariffCategory"
+      }
+    },
+    {
+      "key": "doc.number",
+      "label": "Invoice number",
+      "control": "text",
+      "required": false,
+      "section": "bill"
+    },
+    {
+      "key": "buyer.houseNo",
+      "label": "Property number",
+      "control": "text",
+      "required": false,
+      "section": "bill",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "party.houseNo"
+      }
+    },
+    {
+      "key": "lines.qty",
+      "label": "Quantity",
+      "control": "number",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "doc.calculatedLine.qty"
+      }
+    },
+    {
+      "key": "lines.description",
+      "label": "Description",
+      "control": "text",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.description"
+      }
+    },
+    {
+      "key": "lines.hsCode",
+      "label": "HS code",
+      "control": "text",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.hsCode"
+      }
+    },
+    {
+      "key": "lines.uom",
+      "label": "Unit",
+      "control": "text",
+      "required": false,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.uom"
+      }
+    },
+    {
+      "key": "lines.rate",
+      "label": "Monthly rent",
+      "control": "money",
+      "required": true,
+      "section": "bill",
+      "alwaysVisible": true,
+      "repeatFor": "lines",
+      "auto": {
+        "from": "party.monthlyRent"
+      }
+    },
+    {
+      "key": "lines.taxRate",
+      "label": "Sales tax rate",
+      "control": "number",
+      "required": false,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.taxRate"
+      }
+    },
+    {
+      "key": "lines.valueExSt",
+      "label": "Value excluding sales tax",
+      "control": "money",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "doc.calculatedLine.valueExSt"
+      }
+    },
+    {
+      "key": "lines.salesTax",
+      "label": "Sales tax",
+      "control": "money",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "doc.calculatedLine.salesTax"
+      }
+    },
+    {
+      "key": "totals.lateSurcharge",
+      "label": "Administrative fee",
+      "control": "money",
+      "required": false,
+      "section": "charges",
+      "computed": true,
+      "auto": {
+        "from": "doc.calculatedLateSurcharge"
+      }
+    },
+    {
+      "key": "totals.furtherTax",
+      "label": "Further tax",
+      "control": "money",
+      "required": false,
+      "section": "amounts",
+      "auto": {
+        "from": "company.furtherTax"
+      }
+    },
+    {
+      "key": "totals.adminFee",
+      "label": "Administrative fee (PKR)",
+      "control": "money",
+      "required": false,
+      "section": "amounts",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "company.adminFee"
+      }
+    },
+    {
+      "key": "doc.dueDays",
+      "label": "Due days",
+      "control": "number",
+      "required": false,
+      "section": "bill",
+      "auto": {
+        "from": "company.dueDays"
+      }
+    }
+  ],
+  "editableByCompany": [
+    "bank.accounts",
+    "seller.customerServicePhones",
+    "seller.complaintEmails",
+    "payment.note",
+    "payment.disclaimer"
+  ],
+  "defaults": {
+    "bank.accounts": [
+      {
+        "bankName": "Bank Al Habib Limited",
+        "accountTitle": "CDC - Trustee Lake City Mall Islamic Rental REIT",
+        "branchCode": "5001",
+        "accountNo": "5001-1865-0308-8401-7",
+        "iban": "PK19BAHL5001186503088401"
+      }
+    ],
+    "payment.note": "Please share the evidence of online Payment on Emails mentioned below:",
+    "payment.disclaimer": "The Lake City Holdings/Management (Pvt) Ltd and its Management has no nexus whatsoever with the attached advertisement (if any), hence can not be held responsible for any claim",
+    "seller.logoUrl": "assets/logo-lake-city.png"
+  },
+  "assets": [
+    "assets/logo-lake-city.png",
+    "assets/logo-fbr.png",
+    "assets/customer-service.png",
+    "assets/bank-stamp.png"
+  ]
+}

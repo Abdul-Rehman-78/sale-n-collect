@@ -1,0 +1,21 @@
+/** Dialog copy for sending posted documents to one customer or vendor. */
+export const PARTY_WHATSAPP_EN = {
+  "partyWhatsapp.action": "Send WhatsApp",
+  "partyWhatsapp.title": "Send on WhatsApp",
+  "partyWhatsapp.loading": "Loading documents…",
+  "partyWhatsapp.phone": "WhatsApp number",
+  "partyWhatsapp.empty": "This party has no posted documents to send.",
+  "partyWhatsapp.selected": "selected",
+  "partyWhatsapp.send": "Send",
+  "partyWhatsapp.sending": "Sending…",
+  "partyWhatsapp.sent": "Sent",
+  "partyWhatsapp.failed": "Failed",
+  "partyWhatsapp.skipped": "Skipped",
+  "partyWhatsapp.cap": "You can send 25 documents at a time.",
+  "partyWhatsapp.close": "Close",
+  "partyWhatsapp.preview": "Preview",
+  "partyWhatsapp.notApproved": "erp_party_document must be approved on this WhatsApp account.",
+  "partyWhatsapp.notReady": "This company's WhatsApp account is not ready.",
+  "partyWhatsapp.disabled": "WhatsApp is disabled.",
+  "partyWhatsapp.unconfigured": "WhatsApp is not configured.",
+} as const;

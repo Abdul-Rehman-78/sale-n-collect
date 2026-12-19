@@ -1,0 +1,104 @@
+/* Same canvas as the WhatsApp inbox conversation (.whatsapp-inbox-messages in globals.css). */
+.wa-chat-wallpaper {
+  background-color: var(--color-field);
+  background-image: url("/branding/whatsapp-chat-doodle.svg");
+  background-repeat: repeat;
+  background-size: 460px 460px;
+}
+
+/* Scrollbar customization with WCAG >= 3:1 thumb contrast and safe WebKit fallback */
+.wa-chat-scroll {
+  --wa-scroll-thumb: rgba(68, 79, 86, 0.42);
+  --wa-scroll-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--wa-scroll-thumb) var(--wa-scroll-track);
+}
+
+.dark .wa-chat-scroll {
+  --wa-scroll-thumb: rgba(148, 163, 184, 0.36);
+  --wa-scroll-track: transparent;
+}
+
+@supports not (scrollbar-color: auto) {
+  .wa-chat-scroll {
+    scrollbar-width: auto;
+  }
+  .wa-chat-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .wa-chat-scroll::-webkit-scrollbar-thumb {
+    background: var(--wa-scroll-thumb);
+    border-radius: 9999px;
+  }
+  .wa-chat-scroll::-webkit-scrollbar-track {
+    background: var(--wa-scroll-track);
+  }
+}
+
+/* Native modal lightbox dialog rules */
+dialog.wa-lightbox-dialog {
+  margin: auto;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(94vw, 720px);
+  max-height: 90dvh;
+  overflow: visible;
+  color: #ffffff;
+}
+
+dialog.wa-lightbox-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+dialog.wa-lightbox-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.wa-lightbox-dialog::backdrop {
+  background: rgba(11, 20, 26, 0.88);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-typing-dot {
+    animation: wa-typing-bounce 1.2s ease-in-out infinite;
+  }
+  .wa-typing-dot:nth-child(2) {
+    animation-delay: 0.16s;
+  }
+  .wa-typing-dot:nth-child(3) {
+    animation-delay: 0.32s;
+  }
+  .wa-rec-pulse {
+    animation: wa-rec-gentle 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes wa-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+@keyframes wa-rec-gentle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}

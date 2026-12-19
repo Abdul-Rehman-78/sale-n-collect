@@ -1,0 +1,35 @@
+/* Backup Generation Bill: the designed canvas styles. One A4 sheet (794 x 1123 px at 96 dpi). */
+@page { size: A4; margin: 0; }
+body{margin:0;background:#e5e7eb}
+@media (min-width:900px){body{padding:24px 0}}
+.sheet{margin:0 auto}
+@media print{body{padding:0;background:#fff}}
+.sheet{width:794px;height:1123px;box-sizing:border-box;padding:18px 28px;background:#fff;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:11px;position:relative;overflow:hidden}
+.box{border:1px solid #222;box-sizing:border-box}
+.qr{width:96px;height:96px;box-sizing:border-box;border:1px solid #222;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;color:#444;background:repeating-linear-gradient(45deg,#fff 0 6px,#efefef 6px 7px)}
+table{border-collapse:separate;border-spacing:0;width:100%;border:1px solid #999;border-radius:3px;overflow:hidden}
+td,th{border:0;border-right:1px solid #999;border-bottom:1px solid #999;padding:2px 5px;text-align:left;vertical-align:middle;font-size:10.5px}
+td:last-child,th:last-child{border-right:0}
+tr:last-child>td,tr:last-child>th{border-bottom:0}
+th{background:#f2f2f2;color:#444;font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:bold}
+.lbl{font-size:9px;color:#333;display:block}
+.val{font-size:11px;font-weight:400}
+.strong{font-weight:bold}
+.num{text-align:right}
+.tot td{font-size:11px}
+.tot .due td{font-weight:bold;border-top:2px solid #222}
+.totals-main td{font-size:13px}
+.totals-main td.num{font-size:15px}
+.stack-tbl th{font-size:10.5px}
+.stack-tbl td{font-size:13px}
+.stack-tbl{border:1px solid #9a9a9a;border-radius:3px}
+.copy-tbl{width:100%;margin:0}
+.copy-tbl th{text-align:center;padding:3px 5px;font-size:9px}
+.copy-tbl td{text-align:center;padding:3px 5px;font-size:11px;font-weight:400}
+.copy-tbl.bank-strip th{padding:2px 4px;font-size:8px}
+.copy-tbl.bank-strip td{padding:2px 4px;font-size:9.5px;line-height:1.15;font-weight:400}
+.dash{border-top:1px dashed #888;height:0;margin:8px 0}
+.tenant{border:0;border-radius:0}
+.tenant th{background:#f4f5f7;color:#666;font-size:9px;text-transform:uppercase;letter-spacing:.5px;padding:5px 8px;font-weight:normal;border-color:#d0d4d9}
+.tenant td{background:#fff;padding:6px 8px;font-size:12px;font-weight:400;color:#111;border-color:#d0d4d9;vertical-align:middle}
+.tenant td:first-child{font-weight:400}

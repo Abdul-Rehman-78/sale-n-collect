@@ -1,0 +1,122 @@
+#1 · Post · HTTP 200 · 2026-09-25T22:39:00.189Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-25",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "1000000000000",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Unregistered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "0102.2930",
+      "productDescription": "Milk Powder (Reduced Rate)",
+      "rate": "1%",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 8900,
+      "fixedNotifiedValueOrRetailPrice": 0,
+      "salesTaxApplicable": 89,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": "",
+      "furtherTax": 0,
+      "sroScheduleNo": "EIGHTH SCHEDULE Table 1",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Goods at Reduced Rate",
+      "sroItemSerialNo": "82"
+    }
+  ],
+  "scenarioId": "SN005"
+}
+
+Response
+{
+  "invoiceNumber": "3520114625239DIHJLWNW660075",
+  "dated": "2026-09-26 03:36:19",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "3520114625239DIHJLWNW660075-1",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}
+
+---
+
+#1 · Validate · HTTP 200 · 2026-09-25T22:38:59.325Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-25",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "1000000000000",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Unregistered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "0102.2930",
+      "productDescription": "Milk Powder (Reduced Rate)",
+      "rate": "1%",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 8900,
+      "fixedNotifiedValueOrRetailPrice": 0,
+      "salesTaxApplicable": 89,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": "",
+      "furtherTax": 0,
+      "sroScheduleNo": "EIGHTH SCHEDULE Table 1",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Goods at Reduced Rate",
+      "sroItemSerialNo": "82"
+    }
+  ],
+  "scenarioId": "SN005"
+}
+
+Response
+{
+  "dated": "2026-09-26 03:38:57",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}

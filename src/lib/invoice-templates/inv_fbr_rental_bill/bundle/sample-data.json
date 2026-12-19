@@ -1,0 +1,83 @@
+{
+  "seller": {
+    "name": "LAKE CITY MANAGEMENT (PVT) LTD",
+    "ntn": "7234288",
+    "strn": "",
+    "address": "13-KM Raiwind Road Lahore",
+    "province": "",
+    "logoUrl": "assets/logo-lake-city.png",
+    "customerServicePhones": [
+      "0308-4449696",
+      "0317-4215794",
+      "111-000-096 (Ext-157 & 192)"
+    ],
+    "complaintEmails": [
+      "qazal@thelakecity.com.pk",
+      "faizan@thelakecity.com.pk"
+    ]
+  },
+  "buyer": {
+    "name": "IRFANAHMAD",
+    "cnicOrNtn": "35202-2349171-7",
+    "address": "",
+    "houseNo": "130-M1",
+    "tariffCategory": ""
+  },
+  "doc": {
+    "number": "SI-0024",
+    "date": "01-Nov-2026",
+    "dueDate": "12-Nov-2026",
+    "billingPeriod": "Nov-26",
+    "fbrInvoiceNumber": "7234288DIXSNND4710637",
+    "fbrQrDataUrl": "data:image/png;base64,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"
+  },
+  "lines": [
+    {
+      "description": "Monthly rent",
+      "hsCode": "9972.0000",
+      "uom": "Month",
+      "qty": "1",
+      "rate": "45,000.00",
+      "valueExSt": "45,000.00",
+      "taxRate": "0",
+      "salesTax": "0.00",
+      "total": "45,000.00"
+    }
+  ],
+  "totals": {
+    "energyCharges": "45,000.00",
+    "gstAmount": "0.00",
+    "incomeTax": "0.00",
+    "currentBill": "45,000.00",
+    "arrears": "0.00",
+    "adjustment": "0.00",
+    "totalPayable": "45,000.00",
+    "lateSurcharge": "4,500.00",
+    "payableAfterDueDate": "49,500.00",
+    "amountInWords": "Forty-five thousand Rupees only"
+  },
+  "bank": {
+    "accounts": [
+      {
+        "bankName": "Bank Al Habib Limited",
+        "accountTitle": "CDC - Trustee Lake City Mall Islamic Rental REIT",
+        "branchCode": "5001",
+        "accountNo": "5001-1865-0308-8401-7",
+        "iban": "PK19BAHL5001186503088401"
+      }
+    ]
+  },
+  "payment": {
+    "note": "Please share the evidence of online Payment on Emails mentioned below:",
+    "disclaimer": "The Lake City Holdings/Management (Pvt) Ltd and its Management has no nexus whatsoever with the attached advertisement (if any), hence can not be held responsible for any claim"
+  },
+  "header": {
+    "logoX": "0mm",
+    "logoY": "1mm",
+    "logoW": "23mm",
+    "titleX": "37mm",
+    "titleY": "1mm",
+    "titleW": "120mm",
+    "titleScale": "1"
+  }
+}

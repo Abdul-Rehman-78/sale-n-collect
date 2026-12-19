@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup Generation Bill - {{doc.number}}</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="sheet" aria-label="Three-copy backup generation bill">
+<article class="bill-copy customer" aria-label="Customer Copy">
+<header class="bill-header" style="--logo-x: {{header.logoX}}; --logo-y: {{header.logoY}}; --logo-w: {{header.logoW}}; --title-x: {{header.titleX}}; --title-y: {{header.titleY}}; --title-w: {{header.titleW}}; --title-scale: {{header.titleScale}}">
+      <div class="compliance-marks">
+        {{#doc.fbrQrDataUrl}}<img class="qr" src="{{doc.fbrQrDataUrl}}" alt="FBR invoice QR code">{{/doc.fbrQrDataUrl}}
+        <img class="fbr-logo" src="assets/logo-fbr.png" alt="FBR Digital Invoicing System">
+      </div>
+      <div class="company">
+        <h1>{{seller.name}}</h1>
+        <p>{{seller.address}}{{#seller.province}} · {{seller.province}}{{/seller.province}}</p>
+        <h2>BACKUP GENERATION BILL</h2>
+      </div>
+      {{#seller.logoUrl}}<img class="seller-logo" src="{{seller.logoUrl}}" alt="Company logo">{{/seller.logoUrl}}
+    </header><div class="copy-label">Customer Copy</div>
+<div class="details-grid">
+      <dl class="buyer-details">
+        <div><dt>Name</dt><dd>{{buyer.name}}</dd></div>
+        {{#buyer.address}}<div><dt>Address</dt><dd>{{buyer.address}}</dd></div>{{/buyer.address}}
+        <div><dt>CNIC / NTN</dt><dd>{{buyer.cnicOrNtn}}</dd></div>
+        <div><dt>Category</dt><dd>{{buyer.tariffCategory}}</dd></div>
+        <div><dt>Meter No.</dt><dd>{{meter.number}}</dd></div>
+      </dl>
+      <dl class="document-details">
+        <div><dt>Bill Month</dt><dd>{{doc.billingPeriod}}</dd></div>
+        <div><dt>Invoice No.</dt><dd>{{doc.number}}</dd></div>
+        <div><dt>FBR Invoice No.</dt><dd class="fbr-number">{{doc.fbrInvoiceNumber}}</dd></div>
+        <div><dt>HS Code</dt><dd>{{#lines}}<span class="header-hs-code">{{hsCode}}</span>{{/lines}}</dd></div>
+        {{#seller.strn}}<div><dt>STRN</dt><dd>{{seller.strn}}</dd></div>{{/seller.strn}}
+      </dl>
+      <dl class="date-details">
+        <div><dt>NTN</dt><dd>{{seller.ntn}}</dd></div>
+        <div><dt>Reading Date</dt><dd>{{doc.readingDate}}</dd></div>
+        <div><dt>Issue Date</dt><dd>{{doc.date}}</dd></div>
+        <div class="due-date"><dt>Due Date</dt><dd>{{doc.dueDate}}</dd></div>
+      </dl>
+    </div><div class="accounting-grid"><div class="bank-and-meter"><section class="bank-panel" aria-label="Payment bank accounts">
+      <table class="bank-table receipt-bank-table">
+        <colgroup><col class="bank-name-column"><col></colgroup>
+        <thead><tr><th>Bank</th><th>Bank Account No. (for Online payment)</th></tr></thead>
+        <tbody>{{#bank.accounts}}
+          <tr class="receipt-account-title"><td rowspan="3" class="bank-name-cell"><b>{{bankName}}</b><br>Branch Code: {{branchCode}}</td><td class="bank-title-cell"><b>A/C Title: {{accountTitle}}</b></td></tr>
+          <tr class="receipt-bank-row"><td class="bank-reference">A/C No: {{accountNo}}</td></tr>
+          <tr class="receipt-bank-row"><td class="bank-reference">IBAN: {{iban}}</td></tr>
+        {{/bank.accounts}}
+        {{^bank.accounts}}<tr><td colspan="2" class="empty-cell">&nbsp;</td></tr>{{/bank.accounts}}</tbody>
+      </table>
+    </section><div class="reading-and-stamp"><table class="meter-table" aria-label="Meter readings">
+      <thead><tr><th>Previous Reading</th><th>Current Reading</th><th>Consumed Units</th><th>Unit Rate</th></tr></thead>
+      <tbody><tr><td>{{meter.previousReading}}</td><td>{{meter.currentReading}}</td><td>{{meter.consumedUnits}}</td><td>{{meter.ratePerUnit}}</td></tr></tbody>
+    </table><div class="stamp-space"><img src="assets/bank-stamp.png" alt="Bank Stamp"></div></div></div><section class="totals-panel" aria-label="Electricity charges and totals">
+      <h3 class="band">Electricity</h3>
+      <table class="totals-table"><tbody>
+        <tr><th>Energy Charges</th><td>{{totals.energyCharges}}</td></tr>
+        <tr><th>GST</th><td>{{totals.gstAmount}}</td></tr>
+        <tr><th>Extra Tax</th><td>{{totals.extraTax}}</td></tr>
+        <tr><th>Further Tax</th><td>{{totals.furtherTax}}</td></tr>
+        <tr><th>Income Tax</th><td>{{totals.incomeTax}}</td></tr>
+        <tr class="group-start"><th>Current Bill</th><td>{{totals.currentBill}}</td></tr><tr><th>Late payment surcharge</th><td>{{totals.lateSurcharge}}</td></tr>
+        <tr><th>Administrative fee</th><td>{{totals.arrears}}</td></tr>
+        <tr><th>Adjustment</th><td>{{totals.adjustment}}</td></tr>
+        <tr class="total-due"><th>Total Payable</th><td>{{totals.totalPayable}}</td></tr>
+        <tr class="after-due"><th>Payable after due date</th><td>{{totals.payableAfterDueDate}}</td></tr>
+      </tbody></table>
+    </section></div>
+
+    {{#totals.amountInWords}}<p class="in-words"><strong>Amount in words:</strong> {{totals.amountInWords}}</p>{{/totals.amountInWords}}<footer class="bill-footer">
+      <div class="contact-block"><img class="service-badge" src="assets/customer-service.png" alt="24/7 Customer Service"><p class="security"><strong>Security Emergency</strong><br>0301 4911067 · 0423-5322555<br>9:00 AM to 5:00 PM, except Sunday</p>
+        <p class="contacts"><strong>Customer Services / Billing</strong>
+          {{#seller.customerServicePhones}}<span>{{.}}</span>{{/seller.customerServicePhones}}
+        </p>
+      </div>
+      <div class="payment-block">
+        {{#payment.note}}<p class="payment-note"><strong>Note:</strong> {{payment.note}}</p>{{/payment.note}}
+        <p class="emails">{{#seller.complaintEmails}}<span>{{.}}</span>{{/seller.complaintEmails}}</p>
+        {{#payment.disclaimer}}<p class="disclaimer"><strong>Disclaimer:</strong> {{payment.disclaimer}}</p>{{/payment.disclaimer}}
+      </div>
+    </footer>
+</article>
+<div class="lower-copies">
+<article class="bill-copy compact" aria-label="Bank Copy">
+<div class="receipt-left"><div class="copy-label">Bank Copy<span class="receipt-id">Invoice No: {{doc.number}} · {{doc.billingPeriod}}</span></div><div class="receipt-buyer">{{buyer.name}}<span class="receipt-seller">{{buyer.address}}</span></div><table class="receipt-details" aria-label="Payment slip details">
+              <thead><tr><th>Meter No.</th><th>Issue Date</th><th>Due Date</th></tr></thead>
+              <tbody><tr><td>{{meter.number}}</td><td>{{doc.date}}</td><td>{{doc.dueDate}}</td></tr></tbody>
+            </table><section class="bank-panel" aria-label="Payment bank accounts">
+      <table class="bank-table receipt-bank-table">
+        <colgroup><col class="bank-name-column"><col></colgroup>
+        <thead><tr><th>Bank</th><th>Bank Account No. (for Online payment)</th></tr></thead>
+        <tbody>{{#bank.accounts}}
+          <tr class="receipt-account-title"><td rowspan="3" class="bank-name-cell"><b>{{bankName}}</b><br>Branch Code: {{branchCode}}</td><td class="bank-title-cell"><b>A/C Title: {{accountTitle}}</b></td></tr>
+          <tr class="receipt-bank-row"><td class="bank-reference">A/C No: {{accountNo}}</td></tr>
+          <tr class="receipt-bank-row"><td class="bank-reference">IBAN: {{iban}}</td></tr>
+        {{/bank.accounts}}
+        {{^bank.accounts}}<tr><td colspan="2" class="empty-cell">&nbsp;</td></tr>{{/bank.accounts}}</tbody>
+      </table>
+    </section></div><div class="receipt-right"><div class="receipt-marks">
+              {{#doc.fbrQrDataUrl}}<img class="qr" src="{{doc.fbrQrDataUrl}}" alt="FBR invoice QR code">{{/doc.fbrQrDataUrl}}
+              <img class="receipt-stamp" src="assets/bank-stamp.png" alt="Bank Stamp">
+            </div><section class="totals-panel" aria-label="Amount payable">
+          <h3 class="band">Electricity</h3>
+          <table class="totals-table"><tbody>
+            <tr><th>Current Bill</th><td>{{totals.currentBill}}</td></tr><tr><th>Late payment surcharge</th><td>{{totals.lateSurcharge}}</td></tr>
+            <tr><th>Administrative fee</th><td>{{totals.arrears}}</td></tr>
+            <tr><th>Adjustment</th><td>{{totals.adjustment}}</td></tr>
+            <tr class="total-due"><th>Total Payable</th><td>{{totals.totalPayable}}</td></tr>
+            <tr class="after-due"><th>Payable after due date</th><td>{{totals.payableAfterDueDate}}</td></tr>
+          </tbody></table>
+        </section></div>
+</article>
+<article class="bill-copy compact" aria-label="Office Copy">
+<div class="receipt-left"><div class="copy-label">Office Copy<span class="receipt-id">Invoice No: {{doc.number}} · {{doc.billingPeriod}}</span></div><div class="receipt-buyer">{{buyer.name}}<span class="receipt-seller">{{buyer.address}}</span></div><table class="receipt-details" aria-label="Payment slip details">
+              <thead><tr><th>Meter No.</th><th>Issue Date</th><th>Due Date</th></tr></thead>
+              <tbody><tr><td>{{meter.number}}</td><td>{{doc.date}}</td><td>{{doc.dueDate}}</td></tr></tbody>
+            </table><section class="bank-panel" aria-label="Payment bank accounts">
+      <table class="bank-table receipt-bank-table">
+        <colgroup><col class="bank-name-column"><col></colgroup>
+        <thead><tr><th>Bank</th><th>Bank Account No. (for Online payment)</th></tr></thead>
+        <tbody>{{#bank.accounts}}
+          <tr class="receipt-account-title"><td rowspan="3" class="bank-name-cell"><b>{{bankName}}</b><br>Branch Code: {{branchCode}}</td><td class="bank-title-cell"><b>A/C Title: {{accountTitle}}</b></td></tr>
+          <tr class="receipt-bank-row"><td class="bank-reference">A/C No: {{accountNo}}</td></tr>
+          <tr class="receipt-bank-row"><td class="bank-reference">IBAN: {{iban}}</td></tr>
+        {{/bank.accounts}}
+        {{^bank.accounts}}<tr><td colspan="2" class="empty-cell">&nbsp;</td></tr>{{/bank.accounts}}</tbody>
+      </table>
+    </section></div><div class="receipt-right"><div class="receipt-marks">
+              {{#doc.fbrQrDataUrl}}<img class="qr" src="{{doc.fbrQrDataUrl}}" alt="FBR invoice QR code">{{/doc.fbrQrDataUrl}}
+              <img class="receipt-stamp" src="assets/bank-stamp.png" alt="Bank Stamp">
+            </div><section class="totals-panel" aria-label="Amount payable">
+          <h3 class="band">Electricity</h3>
+          <table class="totals-table"><tbody>
+            <tr><th>Current Bill</th><td>{{totals.currentBill}}</td></tr><tr><th>Late payment surcharge</th><td>{{totals.lateSurcharge}}</td></tr>
+            <tr><th>Administrative fee</th><td>{{totals.arrears}}</td></tr>
+            <tr><th>Adjustment</th><td>{{totals.adjustment}}</td></tr>
+            <tr class="total-due"><th>Total Payable</th><td>{{totals.totalPayable}}</td></tr>
+            <tr class="after-due"><th>Payable after due date</th><td>{{totals.payableAfterDueDate}}</td></tr>
+          </tbody></table>
+        </section></div>
+</article>
+  </div>
+  </main>
+</body>
+</html>

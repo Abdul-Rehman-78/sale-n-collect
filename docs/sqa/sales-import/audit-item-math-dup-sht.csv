@@ -1,0 +1,124 @@
+id,status,evidence
+DUP-001,PASS,"findDuplicateImportDocument matches name+size+type linked; UI duplicate section blocks confirm (purchase-imports.ts, purchase-import-review.tsx)."
+DUP-002,PASS,linkToDocumentId path updates import documentId without saveDocument (purchase-imports.ts).
+DUP-003,PASS,duplicateChoice create_new bypasses duplicate guard; saveDocument new draft (purchase-imports.ts).
+DUP-004,PASS,Duplicate query requires extractionStatus linked only (purchase-imports.ts).
+DUP-005,PASS,"link confirm checks existing.type; tenant-scoped db.party/item findFirst (purchase-imports.ts, db.ts)."
+DUP-006,NEEDS DECISION,Link path does not check Document status draft vs posted (purchase-imports.ts).
+DUP-007,FAIL,confirmImportDraft has no transaction/unique lock before saveDocument; parallel calls can create two docs.
+DUP-008,PASS,Each import may set documentId to same doc; link does not mutate document lines (purchase-imports.ts).
+DUP-009,NEEDS DECISION,Contract/doc: duplicate by filename+size only; false positive risk documented in case.
+DUP-010,NEEDS DECISION,No content hash; renamed identical bytes may not match findDuplicateImportDocument.
+DUP-011,PASS,findDuplicateImportDocument filters documentType (purchase-imports.ts).
+DUP-012,PASS,duplicateChoice/linkToDocumentId saved in reviewedData via savePurchaseImportReview.
+DUP-013,PASS,Missing link target throws Linked document was not found (purchase-imports.ts).
+DUP-014,PASS,run() busy guard prevents double confirm in one session (purchase-import-review.tsx).
+DUP-015,PASS,confirmImportDraft re-runs findDuplicateImportDocument before create (purchase-imports.ts).
+ITEM-001,PASS,purchase-import-review.tsx addLine appends line; line-editor.tsx keys lineKeys[index]; no SKU dedupe.
+ITEM-002,PASS,addLine uses crypto.randomUUID() per line (purchase-import-review.tsx); lines array grows independently.
+ITEM-003,PASS,Independent lines; totals use qty*rate per line (line-editor.tsx); confirm maps all lines (purchase-imports.ts).
+ITEM-004,PASS,No merge by SKU; updateLine patches by index only (purchase-import-review.tsx).
+ITEM-005,PASS,Per-line taxRate stored; lineTotals sums tax per line (document-totals.ts).
+ITEM-006,PASS,selectItem sets itemId per row via matchCatalogItem; no description collapse (purchase-import-review.tsx).
+ITEM-007,PASS,CUSTOM_ITEM_ID lines; confirm keeps all described lines (purchase-imports.ts filter trim only).
+ITEM-008,PASS,removeLine filters by index and lineKeys (purchase-import-review.tsx).
+ITEM-009,PASS,updateLine maps single index; React key lineKeys[index] (line-editor.tsx).
+ITEM-010,PASS,No drag-reorder UI; add/remove rebinding via lineKeys supports insert/delete semantics.
+ITEM-011,PASS,savePurchaseImportReview persists lines array; reload rehydrates lineKeys as initial-{index}.
+ITEM-012,PASS,purchase-imports.test.ts confirms two same itemId lines sent to saveDocument without error.
+ITEM-013,PASS,splitList expands A;A; spreadsheet.test.ts expects 3 lines qty 1+2+3 on one invoice.
+ITEM-014,PASS,Grouping pushes lines onto same invoice (spreadsheet.ts existing.lines.push); test covers separate rows.
+ITEM-015,PASS,readRowLines iterates numbered slots; spreadsheet.test.ts slot1+slot2 lines kept.
+ITEM-016,PASS,run-spreadsheet-import.ts matchItem SKU before name; separate rows stay separate lines.
+ITEM-017,BLOCKED,concurrent addLine during save depends on React timing; busy ref blocks add during run() only.
+ITEM-018,PASS,ensureCatalogItem uses withCatalogWriteLock (catalog-items.ts); dedupes by name/SKU.
+ITEM-019,PASS,addLine defaults qty 1 rate 0 taxRate 18 uom pcs (purchase-import-review.tsx).
+ITEM-020,PASS,matchCatalogItem keeps line.hsCode when set (review-model.ts).
+ITEM-021,PASS,ItemLineCombobox/onDescriptionChange standard text input; no duplicate-SKU guard.
+ITEM-022,PASS,Each combobox onChange scoped to index; separate line state objects.
+ITEM-023,PASS,Combobox treats pasted text as description via onDescriptionChange (line-editor.tsx).
+ITEM-024,PASS,Review combobox does not call splitList; spreadsheet delimiter logic only in spreadsheet.ts.
+ITEM-025,FEATURE NOT IMPLEMENTED,no Copy line control in line-editor.tsx or review.
+ITEM-026,FEATURE NOT IMPLEMENTED,no Paste line control in import review UI.
+ITEM-027,FEATURE NOT IMPLEMENTED,no copy/paste line icons documented or rendered.
+ITEM-028,FEATURE NOT IMPLEMENTED,purchase-import-uploader.tsx has no onPaste handler on drop zone.
+ITEM-029,PASS,removeLine updates lineKeys; addLine new UUID; no SKU-keyed delete.
+ITEM-030,PASS,Per-line uomCode field; no cross-UOM merge in review or confirm.
+ITEM-031,PASS,lineTotals/document-totals.ts used in reviewTotals; fractional math consistent.
+ITEM-032,PASS,No max line count in review; array map rendering only.
+MATH-001,PASS,lineTotals: subtotal 200 tax 36 grand 236 for qty2 rate100 tax18 (document-totals.ts).
+MATH-002,PASS,reviewIssues allows rate>=0; line value 0 when rate 0 (review-model.ts).
+MATH-003,PASS,zod taxRate 0-100; confirm uses line.taxRate ?? 18 preserving 0 (purchase-imports.ts).
+MATH-004,PASS,zod max(100) and reviewIssues taxRate>100 blocker (review-model.ts).
+MATH-005,PASS,reviewTotals calls lineTotals with header discount (review-model.ts).
+MATH-006,NEEDS DECISION,Import review lacks headerDiscountExceedsSubtotal; lineTotals allows negative grandTotal (document-totals.ts).
+MATH-007,PASS,zod .finite() on amounts rejects non-finite before save (review-model.ts).
+MATH-008,PASS,ImportNumberInput accepts decimals; qty stored as number (number-input.tsx).
+MATH-009,PASS,Shared lineTotals without extra rounding layers in review (review-model.ts).
+MATH-010,PASS,validateReviewForSave zod safeParse rejects NaN/Infinity (review-model.ts).
+MATH-011,FAIL,ImportNumberInput onChange ignores non-Western digits with no error (number-input.tsx).
+MATH-012,PASS,reviewIssues warns when |computed-source|>1 Rs (review-model.ts).
+SHT-001,PASS,saleInvoiceSheetTemplateCsv/SALE_INVOICE_SHEET_HEADERS + uploader download sale-invoice-import-template.csv.
+SHT-002,PASS,EXAMPLE_CUSTOMER/example item skip; spreadsheet.test.ts sample row skipped.
+SHT-003,PASS,parseSaleInvoiceSheet + runSaleInvoiceSpreadsheetImport saveDocument draft sale_invoice.
+SHT-004,PASS,Same parseSaleInvoiceSheet for CSV and XLSX matrix paths (run-spreadsheet-import.ts).
+SHT-005,PASS,matrixFromXlsx uses worksheets[0] only (run-spreadsheet-import.ts).
+SHT-006,PASS,SALE_INVOICE_SHEET_MAX_ROWS=200 allows parse then per-invoice save.
+SHT-007,PASS,dataRows>200 returns ok:false before run saves (spreadsheet.ts).
+SHT-008,PASS,Missing REQUIRED_HEADERS returns descriptive ok:false (spreadsheet.ts).
+SHT-009,PASS,readRowLines/note skips row when item/qty/rate invalid.
+SHT-010,PASS,sameBuyer+date merges lines; sheetRows share invoiceIndex (spreadsheet.ts).
+SHT-011,PASS,sameBuyer case-insensitive when no NTN (sameBuyer in spreadsheet.ts).
+SHT-012,PASS,NTN mismatch prevents sameBuyer merge; runner skips name collision.
+SHT-013,PASS,sameBuyer false when only one side has NTN (spreadsheet.ts).
+SHT-014,PASS,Different dates create separate invoices (invoices.find date match).
+SHT-015,PASS,continuation blank name/NTN uses previous buyer (spreadsheet.ts).
+SHT-016,PASS,continuation without previous skipped with message.
+SHT-017,PASS,Blank name copies name from prior NTN row (spreadsheet.ts).
+SHT-018,PASS,Unknown NTN blank name skipped missing first-row buyer.
+SHT-019,PASS,trim().toLowerCase() on names in sameBuyer (spreadsheet.ts).
+SHT-020,PASS,splitList ; and |; spreadsheet.test.ts parallel lists.
+SHT-021,PASS,splitList supports | delimiter (spreadsheet.ts).
+SHT-022,PASS,Cardinality error when list lengths differ (readRowLines).
+SHT-023,PASS,Numbered slots via header regex slot numbers (spreadsheet.ts).
+SHT-024,PASS,spreadsheet.test.ts mixed list+column slots -> 4 lines.
+SHT-025,PASS,spreadsheet.test.ts repeated SKU separate lines + lineTotals 872.
+SHT-026,PASS,Contract + run-spreadsheet-import: no duplicate sheet check; each run saves new drafts.
+SHT-027,PASS,Per-invoice try/continue; failed emit does not rollback prior saves (run-spreadsheet-import.ts).
+SHT-028,FAIL,reserveInvoiceNumbers reads max seq without lock; concurrent imports can collide (run-spreadsheet-import.ts).
+SHT-029,PASS,db tenant auto-scope on party/item queries (db.ts tenant-scope).
+SHT-030,PASS,validateNtn failure skips invoice (run-spreadsheet-import.ts).
+SHT-031,PASS,validateNtn accepts configured shapes (format.ts via runner).
+SHT-032,PASS,Customer name exists different NTN -> skip message (runner).
+SHT-033,PASS,createParty once per invoice when no matchCustomer.
+SHT-034,PASS,matchItem SKU before name (run-spreadsheet-import.ts).
+SHT-035,PASS,matchItem name fallback when SKU blank.
+SHT-036,PASS,No catalog create on miss; description from sheet line.
+SHT-037,PASS,saveDocument action draft only; no FBR/stock calls in runner.
+SHT-038,PASS,Invalid qty/rate/tax returns row error; invoice not added.
+SHT-039,PASS,taxCell 0 parses; default 18 only when blank (readRowLines).
+SHT-040,PASS,Merge uses first nonzero discount via !existing.discount guard (spreadsheet.ts).
+SHT-041,PASS,First nonempty PO/challan/notes on merge (spreadsheet.ts).
+SHT-042,PASS,parseInvoiceDate ISO yyyy-mm-dd UTC validation.
+SHT-043,PASS,parseInvoiceDate d/m/yyyy and d-m-yyyy local order.
+SHT-044,PASS,Invalid calendar returns empty date -> skip.
+SHT-045,PASS,excelCellText formats Date cells (run-spreadsheet-import.ts).
+SHT-046,PASS,Blank tax defaults 18; blank unit defaults pcs (readRowLines).
+SHT-047,PASS,ALLOWED_UNITS set pcs kg ltr mts ctn.
+SHT-048,PASS,!invoices.length && !skipped -> ok:false no invoice rows.
+SHT-049,PASS,ok:true with empty created when all rows skipped.
+SHT-050,PASS,Row-level note on parse failure; no partial lines for failed row.
+SHT-051,PASS,Blank rows ignored in dataRows count (spreadsheet.ts).
+SHT-052,PASS,HEADER_FIELDS/LINE_FIELDS alias mapping (spreadsheet.ts).
+SHT-053,FAIL,Duplicate Qty headers: first column wins silently; no reject (spreadsheet.ts slots map).
+SHT-054,PASS,parseCsv stripUtf8Bom; UTF-8 cells preserved.
+SHT-055,PASS,parseCsvMatrix quoted fields/newlines (tabular-file.ts).
+SHT-056,FAIL,splitList splits on ; inside item cell even when CSV quoted (spreadsheet.ts).
+SHT-057,PASS,exceljs reads cached values; stripFormulaGuard on CSV cells.
+SHT-058,PASS,Job state in sales-import job provider (in-memory while SPA navigates).
+SHT-059,PASS,Contract: refresh drops in-memory job; drafts already saved remain.
+SHT-060,PASS,sheetRows one per input row; invoiceIndex links grouping (spreadsheet.ts).
+SHT-061,PASS,setHideResult(true) on document type change (purchase-import-uploader.tsx).
+SHT-062,PASS,"locationId may be undefined/null when no locations (run-spreadsheet-import.ts, documents.ts)."
+SHT-063,PASS,parseWesternNumber/stripFormulaGuard; excelCellText string for SKUs.
+SHT-064,PASS,isSalesSpreadsheetName lowercases extension.

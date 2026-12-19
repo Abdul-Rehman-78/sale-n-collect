@@ -1,0 +1,35 @@
+/**
+ * Shared channel vocabulary for every "send an invoice / document" dialog (Sales, Pending Cash, Board,
+ * WhatsApp Billing, Email Billing, Recurring), so each one decides channels the same way.
+ */
+export type SendChannel = "email" | "whatsapp";
+export type SendChannelMode = SendChannel | "both";
+
+export type ChannelAvailability = {
+  email: { available: boolean; reason?: string };
+  whatsapp: { available: boolean; reason?: string };
+};
+
+export function channelsOf(mode: SendChannelMode): SendChannel[] {
+  return mode === "both" ? ["email", "whatsapp"] : [mode];
+}
+
+/** The mode to start in: the caller's preset when it can be used, else the first channel that is available. */
+export function initialChannelMode(preset: SendChannelMode | undefined, availability: ChannelAvailability): SendChannelMode {
+  const want = channelsOf(preset ?? "email");
+  const usable = want.filter((channel) => availability[channel].available);
+  if (usable.length === 2) return "both";
+  if (usable[0]) return usable[0];
+  if (availability.email.available) return "email";
+  if (availability.whatsapp.available) return "whatsapp";
+  return preset === "whatsapp" ? "whatsapp" : "email";
+}
+
+/** Button label for the primary action. */
+export function sendActionLabel(mode: SendChannelMode, count: number, opts?: { merging?: boolean; reminder?: boolean }): string {
+  const noun = opts?.reminder ? "reminder" : "invoice";
+  if (opts?.merging) return "Merge and send";
+  const plural = count === 1 ? noun : `${noun}s`;
+  const where = mode === "both" ? "by email + WhatsApp" : mode === "whatsapp" ? "on WhatsApp" : "by email";
+  return count > 1 ? `Send ${count.toLocaleString("en-PK")} ${plural} ${where}` : `Send ${noun} ${where}`;
+}

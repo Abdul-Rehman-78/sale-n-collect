@@ -1,0 +1,63 @@
+{
+  "page1": {
+    "title": ["Smarter Invoicing.", "Connected Operations."],
+    "intro": "Run sales, purchasing and stock-related documents in one workspace. JadeedX ERP helps SME owners, finance teams, traders and distributors follow the work from entry to FBR status.",
+    "caption": "Sales, purchases and FBR activity in one view. Actual product interface with fictional demo data.",
+    "benefits": [
+      {"title": "Business owners", "body": "See sales, key customers and invoices waiting for FBR."},
+      {"title": "Finance teams", "body": "Check totals, taxes and document status before the next step."},
+      {"title": "Stock businesses", "body": "Follow purchase orders, goods receipts, invoices and stock movements."}
+    ],
+    "strip": ["Business insights", "PDF + Excel reports", "Mobile + desktop"]
+  },
+  "page2": {
+    "title": ["Less Retyping.", "A Clearer Document Trail."],
+    "intro": "Turn incoming purchase paperwork into drafts your team can check. Keep the records connected as each order moves forward.",
+    "extractTitle": "AI extraction, with a review step",
+    "extractBody": "Read purchase orders, goods receipts and purchase invoices from digital PDFs, scans and images.",
+    "checks": ["Vendor suggestions", "Catalog matching", "Editable fields and line items", "Duplicate handling"],
+    "chainTitle": "Keep each purchasing step linked.",
+    "chain": ["Purchase Order", "Goods Receipt", "Purchase Invoice"],
+    "chainNote": "Create or link a draft, then follow its source through the document chain.",
+    "assistantTitle": "Ask your AI smart assistant.",
+    "assistantBody": "Ask about sales, purchases, documents and FBR status using your company data.",
+    "questions": ["Which invoices are pending FBR?", "Which purchase orders are still open?"],
+    "languageTitle": "Work in your language.",
+    "languageNote": "Urdu uses an RTL layout.",
+    "customLabel": "Available through custom development",
+    "customBody": "Automatic mixed-document sorting and splitting."
+  },
+  "page3": {
+    "title": ["From Invoice To FBR", "In Three Clear Steps."],
+    "intro": "Once your company and FBR connection are set up, the daily invoicing workflow is simple.",
+    "steps": [
+      {"title": "Create", "body": "Select a customer, add items or import CSV lines, and enter quantities and prices. Save a draft as you go."},
+      {"title": "Review", "body": "Check totals, taxes and HS codes. Open the print preview and confirm the invoice layout."},
+      {"title": "Post & submit", "body": "Post the invoice, then submit for FBR validation. Successful submission returns an FBR invoice number and QR code."}
+    ],
+    "hsTitle": "Automatic HS-code detection",
+    "hsBody": "Item-name lookup fills the HS code from the FBR reference. Review or manually adjust the match before posting.",
+    "auditTitle": "Keep an invoice audit snapshot.",
+    "auditBody": "Download the PDF, on-screen image and FBR audit trail. Follow FBR status and validation history.",
+    "detailsTitle": "Print it your way.",
+    "detailsBody": "Use configurable print templates with your logo and the fields you need. Save named layouts and choose a template for each invoice.",
+    "commsTitle": "Send it to customers.",
+    "commsBody": "Send branded email with editable templates and AI-assisted drafting. Share PDFs through WhatsApp using configured, approved templates.",
+    "pricingLabel": "Starting from just",
+    "pricingAmount": "Rs 34,999",
+    "pricingPeriod": "/year",
+    "ctaTitle": "Discuss a custom solution",
+    "ctaBody": "Tailored workflows, document processing, integrations, reports and interface changes to suit your requirements.",
+    "website": "jadeedx.com",
+    "email": "support@erp.jadeedx.com"
+  },
+  "page4": {
+    "title": "See JadeedX ERP in action.",
+    "intro": "Watch the demo, then talk to us about your business.",
+    "watchLabel": "Watch demo video",
+    "pendingNote": "Video link coming soon",
+    "browserNote": "Opens the demo in your browser",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email"
+  }
+}

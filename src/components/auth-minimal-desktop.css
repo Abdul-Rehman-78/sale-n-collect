@@ -1,0 +1,915 @@
+/*
+ * Minimal desktop layout for /login and /signup (>= 1024px).
+ * Mobile (< 1024px) stays 100% unchanged and continues using auth-page.css.
+ * Legacy desktop split layout (AuthSplitPage + auth-page.css) remains intact for easy revert.
+ */
+
+:root {
+  --auth-in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --auth-in-oklab: in oklab;
+  }
+}
+
+/* Hide desktop-minimal-only pieces below 1024px so mobile stays pixel-identical. */
+.auth-minimal-bg,
+.auth-minimal-back,
+.auth-minimal-lang,
+.auth-minimal-banner,
+.auth-minimal-card-head,
+.auth-minimal-only,
+.auth-minimal-outline-btn,
+.auth-minimal-divider,
+.auth-minimal-wa-btn,
+.auth-minimal-skeleton-stage {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .auth-page.auth-minimal-desktop {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    /* Fixed to the window so this box is the scroll container (html/body are overflow hidden here). */
+    height: calc(100dvh - var(--cookie-consent-height, 0px));
+    max-height: 100dvh;
+    min-height: 0;
+    padding: 40px 24px calc(32px + var(--cookie-consent-height, 0px));
+    /* Scrolls when the card is taller than the window; the bar stays hidden. */
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    background: #faf9f6;
+    isolation: isolate;
+    container: none;
+  }
+
+  .auth-page.auth-minimal-desktop::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  /* Hide the legacy split marketing panel and top switch bar on desktop minimal. */
+  .auth-page.auth-minimal-desktop .auth-brand-panel,
+  .auth-page.auth-minimal-desktop .auth-top-bar {
+    display: none;
+  }
+
+  /* ------------------------------------------- static grid & ambient studio canvas */
+
+  .auth-page.auth-minimal-desktop .auth-minimal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    overflow: hidden;
+    background-color: #fcfcfa;
+    --grid-pulse-line: rgb(39 75 63 / 4.8%);
+  }
+
+  /* Subtle lime-green studio wash tucked closely behind the card so the grid stays crisp. */
+  .auth-page.auth-minimal-desktop .auth-minimal-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 23% 18% at 50% 48% var(--auth-in-oklab),
+      rgb(217 237 191 / 24%) 0%,
+      rgb(184 228 138 / 8%) 44%,
+      transparent 70%
+    );
+  }
+
+  /* Gentle outer vignette so the hairline grid frames the centered card calmly. */
+  .auth-page.auth-minimal-desktop .auth-minimal-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 72% 72% at 50% 48% var(--auth-in-oklab),
+      rgb(252 252 250 / 0%) 44%,
+      rgb(245 244 238 / 86%) 100%
+    );
+  }
+
+  /* ------------------------------------------- floating top back & lang pills */
+
+  .auth-page.auth-minimal-desktop .auth-minimal-back {
+    position: fixed;
+    top: 20px;
+    inset-inline-start: 24px;
+    z-index: 10;
+    display: inline-flex;
+    height: 40px;
+    padding: 0 15px 0 12px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid rgb(39 75 63 / 10%);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 78%);
+    backdrop-filter: blur(10px);
+    color: var(--color-ink);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 2px rgb(19 19 19 / 4%), 0 4px 12px -4px rgb(39 75 63 / 8%);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      transform 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-back:hover {
+    background: #ffffff;
+    border-color: rgb(39 75 63 / 22%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-back:active {
+    transform: scale(0.96);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-back:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  .auth-page.auth-minimal-desktop[dir="rtl"] .auth-minimal-back-icon {
+    transform: rotate(180deg);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-lang {
+    position: fixed;
+    top: 20px;
+    inset-inline-end: 24px;
+    z-index: 10;
+    display: flex;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-lang .auth-lang-pill {
+    display: flex;
+    border-color: rgb(39 75 63 / 10%);
+    background: rgb(255 255 255 / 78%);
+    backdrop-filter: blur(10px);
+    color: var(--color-muted-on-field);
+    box-shadow: 0 1px 2px rgb(19 19 19 / 4%), 0 4px 12px -4px rgb(39 75 63 / 8%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-lang .auth-lang-pill li[data-active="true"] {
+    background: var(--color-forest);
+    color: var(--color-on-forest);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-lang .auth-lang-option:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------- centered card stage */
+
+  .auth-page.auth-minimal-desktop .auth-scroll-column {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 416px;
+    /* Auto margins center the card when it fits and never clip its top edge when it overflows. */
+    margin: auto;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    isolation: isolate;
+    animation: auth-minimal-enter 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  /* Sculpted all-around JadeedX lime-green glow anchored closely behind the login card. */
+  .auth-page.auth-minimal-desktop .auth-scroll-column::before,
+  .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-minimal-skeleton-stage::before {
+    content: "";
+    position: absolute;
+    inset: 4px -28px 48px;
+    left: -28px;
+    top: 4px;
+    width: auto;
+    height: auto;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    border-radius: 38px;
+    background:
+      radial-gradient(
+        ellipse 66% 52% at 50% 50% var(--auth-in-oklab),
+        rgb(139 212 80 / 34%) 0%,
+        rgb(184 228 138 / 22%) 52%,
+        transparent 76%
+      ),
+      radial-gradient(
+        ellipse 56% 40% at 22% 28% var(--auth-in-oklab),
+        rgb(139 212 80 / 30%) 0%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 56% 40% at 78% 28% var(--auth-in-oklab),
+        rgb(154 220 100 / 28%) 0%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 56% 40% at 22% 72% var(--auth-in-oklab),
+        rgb(154 220 100 / 28%) 0%,
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 56% 40% at 78% 72% var(--auth-in-oklab),
+        rgb(139 212 80 / 28%) 0%,
+        transparent 68%
+      );
+    filter: blur(22px);
+    opacity: 0.92;
+    transform: translateZ(0);
+    animation: auth-glow-breathe 11s ease-in-out infinite alternate;
+  }
+
+  /* Tighter backlit lime-green halo kissing the full perimeter of the floating card. */
+  .auth-page.auth-minimal-desktop .auth-scroll-column::after,
+  .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-minimal-skeleton-stage::after {
+    content: "";
+    position: absolute;
+    inset: 8px -5px 52px;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+    border-radius: 24px;
+    background: radial-gradient(
+      ellipse 78% 64% at 50% 50% var(--auth-in-oklab),
+      rgb(150 218 96 / 46%) 0%,
+      rgb(217 237 191 / 28%) 56%,
+      transparent 78%
+    );
+    filter: blur(11px);
+    opacity: 0.88;
+  }
+
+  @keyframes auth-glow-breathe {
+    from {
+      opacity: 0.88;
+      transform: scale(0.992) translateZ(0);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.012) translateZ(0);
+    }
+  }
+
+  @keyframes auth-minimal-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Soft tinted status tab peeking above the floating card (matches reference). */
+  .auth-page.auth-minimal-desktop .auth-minimal-banner {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 -18px;
+    padding: 11px 20px 27px;
+    border: 1px solid rgb(107 71 220 / 12%);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    background: #e9e3fc;
+    color: #463585;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-banner[data-tone="success"] {
+    border-color: rgb(39 75 63 / 12%);
+    background: #e4f1d9;
+    color: #1e4437;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-main {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-main > *,
+  .auth-page.auth-minimal-desktop .auth-main > .auth-form {
+    width: 100%;
+    max-width: 416px;
+    margin-inline: auto;
+    padding: 36px 34px 32px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 95%);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 98%),
+      0 0 0 1px rgb(255 255 255 / 88%),
+      0 0 0 2px rgb(39 75 63 / 6.5%),
+      0 2px 6px -1px rgb(19 19 19 / 4%),
+      0 18px 42px -12px rgb(39 75 63 / 13%),
+      0 28px 66px -18px rgb(39 75 63 / 11%);
+  }
+
+  /* --------------------------------------------------- minimal card typography */
+
+  /* Replace verbose mobile header & tabs with centered cube logo + crisp heading. */
+  .auth-page.auth-minimal-desktop .auth-form-header,
+  .auth-page.auth-minimal-desktop .auth-method-tabs,
+  .auth-page.auth-minimal-desktop .auth-protected,
+  .auth-page.auth-minimal-desktop .auth-legacy-only {
+    display: none;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-card-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 14px;
+    overflow: visible;
+    text-decoration: none;
+    border-radius: 12px;
+    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-logo:hover {
+    transform: translateY(-1px);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-logo:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 6px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-logo img {
+    width: 56px;
+    height: 56px;
+    max-width: none;
+    flex-shrink: 0;
+    object-fit: contain;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-heading {
+    margin: 0;
+    color: var(--color-ink);
+    font-size: 1.3125rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-sub {
+    margin: 8px 0 0;
+    max-width: 310px;
+    color: var(--color-muted-on-field);
+    font-size: 13.5px;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  /* ------------------------------------------------------------ minimal inputs */
+
+  .auth-page.auth-minimal-desktop .auth-form-fields {
+    gap: 14px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-group {
+    gap: 6px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-label {
+    color: #20201e;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-group .auth-label-link {
+    color: var(--color-muted-on-field);
+    font-size: 12.5px;
+    font-weight: 500;
+    transition: color 150ms ease;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-group .auth-label-link:hover {
+    color: var(--color-forest);
+    text-decoration: underline;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-field {
+    height: 44px;
+    border-width: 1px;
+    border-color: #dfddd7;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(19 19 19 / 3%);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-field:hover {
+    border-color: #c2bfb7;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-field:focus-within {
+    border-color: var(--color-forest);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgb(39 75 63 / 12%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-field[data-invalid="true"] {
+    border-color: var(--destructive);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-field[data-invalid="true"]:focus-within {
+    box-shadow: 0 0 0 3px rgb(179 38 42 / 11%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-glow {
+    background: radial-gradient(
+      circle 140px at var(--glow-x, 50%) var(--glow-y, 50%),
+      rgb(39 75 63 / 8%),
+      transparent 70%
+    );
+  }
+
+  /* Strip leading input icons on desktop minimal for airy text alignment like the reference. */
+  .auth-page.auth-minimal-desktop .auth-float-icon {
+    display: none;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-input {
+    padding-inline: 13px;
+    font-size: 14.5px;
+    font-weight: 400;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-input-icon {
+    padding-inline-start: 13px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-input-toggle {
+    padding-inline-end: 46px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-input::placeholder {
+    color: #93928b;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-toggle {
+    right: auto;
+    inset-inline-end: 2px;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-float-error {
+    font-size: 12.5px;
+  }
+
+  /* --------------------------------------------------- primary & outline CTAs */
+
+  .auth-page.auth-minimal-desktop .auth-submit {
+    min-height: 44px;
+    margin-top: 18px;
+    border: 1px solid rgb(29 58 48 / 90%);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #2e5a4c 0%, #23463b 100%);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      0 1px 2px rgb(19 19 19 / 10%),
+      0 6px 16px -6px rgb(39 75 63 / 44%);
+    transition: background-color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-submit:hover:not(:disabled) {
+    background: linear-gradient(180deg, #274f42 0%, #1c3a30 100%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 18%),
+      0 2px 4px rgb(19 19 19 / 12%),
+      0 8px 20px -6px rgb(39 75 63 / 50%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-submit:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-submit-arrow,
+  .auth-page.auth-minimal-desktop .auth-submit > svg:last-child {
+    display: none;
+  }
+
+  /* Match shadcn inputs (used by AcceptInvitationForm) to the minimal desktop field style. */
+  .auth-page.auth-minimal-desktop [data-slot="field-label"] {
+    color: #20201e;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .auth-page.auth-minimal-desktop input[data-slot="input"] {
+    height: 44px;
+    padding: 0 13px;
+    border-width: 1px;
+    border-color: #dfddd7;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 14.5px;
+    font-weight: 400;
+    box-shadow: 0 1px 2px rgb(19 19 19 / 3%);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .auth-page.auth-minimal-desktop input[data-slot="input"]:hover:not(:disabled) {
+    border-color: #c2bfb7;
+  }
+
+  .auth-page.auth-minimal-desktop input[data-slot="input"]:focus-visible {
+    border-color: var(--color-forest);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgb(39 75 63 / 12%);
+  }
+
+  .auth-page.auth-minimal-desktop input[data-slot="input"]:disabled {
+    background: #f8f7f4;
+    color: var(--color-muted-on-field);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-password-input {
+    padding-inline-end: 46px;
+  }
+
+  .auth-page.auth-minimal-desktop .password-visibility-toggle {
+    right: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 40px;
+    border-radius: 8px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-only {
+    display: block;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-outline-btn {
+    display: inline-flex;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgb(19 19 19 / 4%);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-outline-btn:hover:not(:disabled) {
+    background: #f8f7f4;
+    border-color: #cbc8c0;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-outline-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-outline-btn:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-outline-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  /* --------------------------------------------------- divider & WhatsApp CTA */
+
+  .auth-page.auth-minimal-desktop .auth-minimal-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 22px 0 16px;
+    color: var(--color-muted-on-field);
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-divider::before,
+  .auth-page.auth-minimal-desktop .auth-minimal-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #eceae4;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-btn {
+    display: inline-flex;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid #e2e0da;
+    border-radius: 10px;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgb(19 19 19 / 4%);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-btn:hover:not(:disabled) {
+    background: #f8f7f4;
+    border-color: #cbc8c0;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-btn:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-btn:focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-icon {
+    display: inline-flex;
+    width: 20px;
+    height: 20px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-1px);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-icon img {
+    width: 25px;
+    height: 25px;
+    max-width: none;
+    object-fit: contain;
+  }
+
+  /* OTP verification refinements on desktop minimal */
+  .auth-page.auth-minimal-desktop [data-slot="verification-code-input"] [data-slot="verification-code-cell"] {
+    height: 46px;
+    border-width: 1px;
+    border-color: #dfddd7;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 19px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 1px 2px rgb(19 19 19 / 3%);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .auth-page.auth-minimal-desktop [data-slot="verification-code-input"] [data-slot="verification-code-cell"][data-active="true"] {
+    border-color: var(--color-forest);
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgb(39 75 63 / 12%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-code-actions {
+    margin-top: 14px;
+    font-size: 13px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-code-actions .auth-label-link {
+    min-height: 36px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-notice {
+    margin-top: 0;
+    margin-bottom: 14px;
+    padding: 9px 12px;
+    border: 1px solid rgb(39 75 63 / 12%);
+    border-radius: 10px;
+    background: #eef6ea;
+    font-size: 13px;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-security-note {
+    display: none;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-error {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+
+  /* -------------------------------------------- /signup (Get access) minimal */
+
+  .auth-page.auth-minimal-desktop .auth-access-stack {
+    gap: 0;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-access-card {
+    gap: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-access-card > h2,
+  .auth-page.auth-minimal-desktop .auth-access-card > p,
+  .auth-page.auth-minimal-desktop .auth-access-card > .auth-access-card-note {
+    display: none;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-access-card .auth-secondary-btn-solid {
+    min-height: 44px;
+    margin-top: 6px;
+    border: 1px solid rgb(29 58 48 / 90%);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #2e5a4c 0%, #23463b 100%);
+    color: #ffffff;
+    font-size: 14.5px;
+    font-weight: 600;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 16%),
+      0 1px 2px rgb(19 19 19 / 10%),
+      0 6px 16px -6px rgb(39 75 63 / 44%);
+    transition: background-color 150ms ease, box-shadow 150ms ease, transform 140ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-access-card .auth-secondary-btn-solid:hover:not(:disabled) {
+    background: linear-gradient(180deg, #274f42 0%, #1c3a30 100%);
+  }
+
+  .auth-page.auth-minimal-desktop .auth-access-card .auth-secondary-btn-solid:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+
+  /* --------------------------------------------------------- minimal legal footer */
+
+  .auth-page.auth-minimal-desktop .auth-page-footer {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    padding: 0 8px;
+    color: #64635d;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-footer-operator,
+  .auth-page.auth-minimal-desktop .auth-footer-start {
+    display: none;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-page-footer a {
+    color: #5e5e5a;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: rgb(94 94 90 / 40%);
+    transition: color 150ms ease, text-decoration-color 150ms ease;
+  }
+
+  .auth-page.auth-minimal-desktop .auth-page-footer a:hover {
+    color: var(--color-ink);
+    text-decoration-color: var(--color-ink);
+  }
+
+  /* ---------------------------------------------------- minimal desktop skeleton */
+
+  .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-scroll-column {
+    display: none;
+  }
+
+  .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-minimal-skeleton-stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 416px;
+    margin: 0 auto;
+    isolation: isolate;
+  }
+
+  .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-minimal-skeleton-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 36px 34px 32px;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 95%);
+    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 98%),
+      0 0 0 1px rgb(255 255 255 / 88%),
+      0 0 0 2px rgb(39 75 63 / 6.5%),
+      0 2px 6px -1px rgb(19 19 19 / 4%),
+      0 18px 42px -12px rgb(39 75 63 / 13%),
+      0 28px 66px -18px rgb(39 75 63 / 11%);
+  }
+
+  /* RTL adjustments (Arabic-script Urdu) */
+  .auth-page.auth-minimal-desktop[dir="rtl"] .auth-scroll-column {
+    text-align: right;
+  }
+
+  .auth-page.auth-minimal-desktop[dir="rtl"] .auth-minimal-card-head,
+  .auth-page.auth-minimal-desktop[dir="rtl"] .auth-minimal-banner,
+  .auth-page.auth-minimal-desktop[dir="rtl"] .auth-page-footer {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-page.auth-minimal-desktop .auth-scroll-column,
+  .auth-page.auth-minimal-desktop .auth-scroll-column::before,
+  .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-minimal-skeleton-stage::before {
+    animation: none;
+  }
+  .auth-page.auth-minimal-desktop .auth-submit:active:not(:disabled),
+  .auth-page.auth-minimal-desktop .auth-minimal-outline-btn:active:not(:disabled),
+  .auth-page.auth-minimal-desktop .auth-minimal-wa-btn:active:not(:disabled),
+  .auth-page.auth-minimal-desktop .auth-minimal-back:active,
+  .auth-page.auth-minimal-desktop .auth-access-card .auth-secondary-btn-solid:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,0 +1,847 @@
+import { createClient } from "@supabase/supabase-js";
+import crypto from "node:crypto";
+
+const TENANT_ID = "mia-arabia-df404b6e";
+const sb = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!,
+);
+
+function detUuid(label: string): string {
+  const hash = crypto.createHash("sha256").update(`pw-sales-test:${TENANT_ID}:${label}`).digest("hex");
+  return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-4${hash.slice(13, 16)}-a${hash.slice(17, 20)}-${hash.slice(20, 32)}`;
+}
+
+// Mirrors src/lib/purchase-import/draft-identity.ts
+function purchaseImportDraftId(tenantId: string, importId: string): string {
+  const hex = crypto.createHash("sha256").update(`purchase-import:${tenantId}:${importId}`).digest("hex");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-5${hex.slice(13, 16)}-a${hex.slice(17, 20)}-${hex.slice(20, 32)}`;
+}
+
+const TINY_PNG_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=";
+
+async function main() {
+  // 1. Ensure deterministic PW customers with complete FBR + Email fields
+  const customerId = detUuid("pw-customer-1");
+  const meridianCustomerId = detUuid("pw-customer-meridian");
+  const customers = [
+    {
+      id: customerId,
+      tenantId: TENANT_ID,
+      kind: "customer",
+      name: "PW Sales Enterprise Pvt Ltd",
+      nameUr: "",
+      ntn: "7654321-0",
+      strn: "3277876123456",
+      cnic: "",
+      registrationType: "Registered",
+      province: "Punjab",
+      phone: "+923001234567",
+      email: "billing@pw-sales-test.example",
+      address: "10-B Gulberg III, Lahore",
+      regionId: null,
+    },
+    {
+      id: meridianCustomerId,
+      tenantId: TENANT_ID,
+      kind: "customer",
+      name: "PW Meridian Retail Traders",
+      nameUr: "",
+      ntn: "8912345-6",
+      strn: "3277876999999",
+      cnic: "",
+      registrationType: "Registered",
+      province: "Sindh",
+      phone: "+923009876543",
+      email: "meridian-pw@example.com",
+      address: "Plot 19, Clifton, Karachi",
+      regionId: null,
+    },
+  ];
+  for (const cust of customers) {
+    const { error: partyErr } = await sb.from("Party").upsert(cust, { onConflict: "id" });
+    if (partyErr) throw new Error(`Party upsert ${cust.name}: ${partyErr.message}`);
+  }
+
+  // Fetch existing items for UOM fallback and avoid SKU duplicates
+  const { data: items } = await sb
+    .from("Item")
+    .select("id, sku, name, saleRate, hsCode, uomId")
+    .eq("tenantId", TENANT_ID)
+    .in("sku", ["ITM-0030", "SKU-001", "ITM-PW-STK", "ITM-PW-ZERO"])
+    .limit(10);
+
+  const item = items?.find((it) => it.sku === "ITM-0030" || it.sku === "SKU-001") ?? items?.[0];
+  const defaultUomId = item?.uomId || "torg-uom-pcs";
+
+  const existingStkId = items?.find((it) => it.sku === "ITM-PW-STK")?.id;
+  const existingZeroId = items?.find((it) => it.sku === "ITM-PW-ZERO")?.id;
+  const stockBearingId = existingStkId || detUuid("item-stock-bearing");
+  const zeroRateItemId = existingZeroId || detUuid("item-zero-rate");
+
+  const seedItems = [
+    {
+      id: stockBearingId,
+      tenantId: TENANT_ID,
+      sku: "ITM-PW-STK",
+      barcode: "ITM-PW-STK",
+      name: "PW Stock Tracked Bearing",
+      hsCode: "8482.1000",
+      uomId: defaultUomId,
+      taxRate: 18,
+      saleRate: 1500,
+      purchaseRate: 1200,
+      reorderLevel: 5,
+      locationId: null,
+      nameUr: "",
+      qtyPricingEnabled: true,
+      qtyPricingQty: 50,
+      qtyPricingRate: 1500,
+      itemType: "product",
+      showItemNumberOnInvoice: false,
+    },
+    {
+      id: zeroRateItemId,
+      tenantId: TENANT_ID,
+      sku: "ITM-PW-ZERO",
+      barcode: "ITM-PW-ZERO",
+      name: "PW Zero Tax Exempt Material",
+      hsCode: "4901.9990",
+      uomId: defaultUomId,
+      taxRate: 0,
+      saleRate: 0,
+      purchaseRate: 0,
+      reorderLevel: 0,
+      locationId: null,
+      nameUr: "",
+      qtyPricingEnabled: false,
+      qtyPricingQty: 0,
+      qtyPricingRate: 0,
+      itemType: "product",
+      showItemNumberOnInvoice: false,
+    },
+  ];
+  for (const it of seedItems) {
+    const { error: itemErr } = await sb.from("Item").upsert(it, { onConflict: "id" });
+    if (itemErr) throw new Error(`Item upsert ${it.sku}: ${itemErr.message}`);
+  }
+
+  const makeQuotationConfig = (projectRef: string, amount: string) =>
+    JSON.stringify({
+      partyType: "company",
+      contactName: "Tariq Mahmood",
+      contactEmail: "tariq@pw-sales-test.example",
+      contactPhone: "+923001234567",
+      projectRef,
+      taxId: "7654321-0",
+      dueDate: "2026-12-30",
+      table: {
+        columns: [
+          { name: "Item", bold: true },
+          { name: "Description", bold: true },
+          { name: "Amount", bold: true },
+        ],
+        rows: [["Industrial Pump", "High-pressure steel pump", amount]],
+      },
+      showQuotationNote: true,
+      quotationNote: "Valid for 30 days from quotation date.",
+    });
+
+  const siFiscalId = detUuid("si-fiscalized-1");
+  const soChainId = detUuid("so-chain-1");
+  const dcChainId = detUuid("dc-chain-1");
+  const siChainId = detUuid("si-chain-1");
+
+  const docs = [
+    {
+      id: detUuid("qt-draft-1"),
+      type: "sale_quotation",
+      number: "QT-PW-001",
+      date: "2026-11-10",
+      status: "draft",
+      fbrStatus: "draft",
+      subtotal: 15000,
+      taxAmount: 0,
+      discount: 0,
+      grandTotal: 15000,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "Valid for 30 days from quotation date.",
+      quotationConfig: makeQuotationConfig("PRJ-PW-01", "15000"),
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("qt-posted-1"),
+      type: "sale_quotation",
+      number: "QT-PW-002",
+      date: "2026-11-11",
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 25000,
+      taxAmount: 0,
+      discount: 0,
+      grandTotal: 25000,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "Posted quotation for conversion test",
+      quotationConfig: makeQuotationConfig("PRJ-PW-02", "25000"),
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("so-draft-1"),
+      type: "sale_order",
+      number: "SO-PW-001",
+      date: "2026-11-11",
+      status: "draft",
+      fbrStatus: "draft",
+      subtotal: 10000,
+      taxAmount: 1800,
+      discount: 0,
+      grandTotal: 11800,
+      poNo: "CUST-PO-01",
+      deliveryChallanNo: "",
+      notes: "PW seeded draft Sale Order",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("so-posted-1"),
+      type: "sale_order",
+      number: "SO-PW-002",
+      date: "2026-11-11",
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 20000,
+      taxAmount: 3600,
+      discount: 0,
+      grandTotal: 23600,
+      poNo: "CUST-PO-02",
+      deliveryChallanNo: "",
+      notes: "PW seeded posted Sale Order",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("dc-draft-1"),
+      type: "delivery_challan",
+      number: "DC-PW-001",
+      date: "2026-11-12",
+      status: "draft",
+      fbrStatus: "draft",
+      subtotal: 8000,
+      taxAmount: 1440,
+      discount: 0,
+      grandTotal: 9440,
+      poNo: "CUST-PO-03",
+      deliveryChallanNo: "",
+      notes: "PW seeded draft Delivery Challan",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("dc-posted-1"),
+      type: "delivery_challan",
+      number: "DC-PW-002",
+      date: "2026-11-12",
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 12000,
+      taxAmount: 2160,
+      discount: 0,
+      grandTotal: 14160,
+      poNo: "CUST-PO-04",
+      deliveryChallanNo: "",
+      notes: "PW seeded posted Delivery Challan",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("si-posted-awaiting-1"),
+      type: "sale_invoice",
+      number: "SI-PW-001",
+      date: "2026-11-12",
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 30000,
+      taxAmount: 5400,
+      discount: 400,
+      grandTotal: 35000,
+      poNo: "PO-SI-PW-1",
+      deliveryChallanNo: "DC-SI-PW-1",
+      notes: "PW seeded posted Sale Invoice awaiting FBR",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("si-draft-1"),
+      type: "sale_invoice",
+      number: "SI-PW-002",
+      date: "2026-11-13",
+      status: "draft",
+      fbrStatus: "draft",
+      subtotal: 5000,
+      taxAmount: 900,
+      discount: 0,
+      grandTotal: 5900,
+      poNo: "PO-SI-PW-2",
+      deliveryChallanNo: "",
+      notes: "PW seeded draft Sale Invoice",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("si-failed-1"),
+      type: "sale_invoice",
+      number: "SI-PW-003",
+      date: "2026-11-13",
+      status: "posted",
+      fbrStatus: "failed",
+      subtotal: 10000,
+      taxAmount: 1800,
+      discount: 0,
+      grandTotal: 11800,
+      poNo: "PO-SI-PW-3",
+      deliveryChallanNo: "DC-SI-PW-3",
+      notes: "PW seeded failed FBR Sale Invoice",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: siFiscalId,
+      type: "sale_invoice",
+      number: "SI-PW-004",
+      date: "2026-11-13",
+      status: "posted",
+      fbrStatus: "fiscalized",
+      subtotal: 40000,
+      taxAmount: 7200,
+      discount: 0,
+      grandTotal: 47200,
+      poNo: "PO-SI-PW-4",
+      deliveryChallanNo: "DC-SI-PW-4",
+      notes: "PW seeded fiscalized Sale Invoice",
+      quotationConfig: "",
+      fbrInvoiceNumber: "123456-DI-999001",
+      fbrIrn: "123456-DI-999001",
+      fbrQrPayload: "123456-DI-999001",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("nts-posted-1"),
+      type: "sale_invoice_nontax",
+      number: "NTS-PW-001",
+      date: "2026-11-13",
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 9000,
+      taxAmount: 0,
+      discount: 0,
+      grandTotal: 9000,
+      poNo: "PO-NTS-1",
+      deliveryChallanNo: "DC-NTS-1",
+      notes: "PW seeded Non-Tax Sale Invoice",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("sr-posted-1"),
+      type: "sale_return",
+      number: "SR-PW-001",
+      date: "2026-11-13",
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 4000,
+      taxAmount: 720,
+      discount: 0,
+      grandTotal: 4720,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "PW seeded Sale Return",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: siFiscalId,
+      invoiceRefNo: "123456-DI-999001",
+    },
+    {
+      id: detUuid("si-meridian-1"),
+      type: "sale_invoice",
+      number: "SI-PW-MERIDIAN-001",
+      date: "2026-11-13",
+      partyId: meridianCustomerId,
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 50000,
+      taxAmount: 9000,
+      discount: 0,
+      grandTotal: 59000,
+      poNo: "PO-MERIDIAN-1",
+      deliveryChallanNo: "DC-MERIDIAN-1",
+      notes: "PW seeded Meridian posted Sale Invoice",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    // Full 3-hop chain (SO -> DC -> SI) with header discount preserved
+    {
+      id: soChainId,
+      type: "sale_order",
+      number: "SO-PW-CHAIN-1",
+      date: "2026-11-10",
+      partyId: customerId,
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 10000,
+      taxAmount: 1800,
+      discount: 500,
+      grandTotal: 11300,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "PW seeded chained Sale Order with discount",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: dcChainId,
+      type: "delivery_challan",
+      number: "DC-PW-CHAIN-1",
+      date: "2026-11-11",
+      partyId: customerId,
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 10000,
+      taxAmount: 1800,
+      discount: 500,
+      grandTotal: 11300,
+      poNo: "SO-PW-CHAIN-1",
+      deliveryChallanNo: "",
+      notes: "Converted from SO-PW-CHAIN-1",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: soChainId,
+      invoiceRefNo: "",
+    },
+    {
+      id: siChainId,
+      type: "sale_invoice",
+      number: "SI-PW-CHAIN-1",
+      date: "2026-11-12",
+      partyId: customerId,
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 10000,
+      taxAmount: 1800,
+      discount: 500,
+      grandTotal: 11300,
+      poNo: "SO-PW-CHAIN-1",
+      deliveryChallanNo: "DC-PW-CHAIN-1",
+      notes: "Converted from DC-PW-CHAIN-1",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: dcChainId,
+      invoiceRefNo: "",
+    },
+    // Standalone deletable fixtures (reset on each seed run)
+    {
+      id: detUuid("so-del-draft"),
+      type: "sale_order",
+      number: "SO-PW-DEL-DRAFT",
+      date: "2026-11-13",
+      partyId: customerId,
+      status: "draft",
+      fbrStatus: "draft",
+      subtotal: 4000,
+      taxAmount: 720,
+      discount: 0,
+      grandTotal: 4720,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "PW deletable draft SO",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("dc-del-posted"),
+      type: "delivery_challan",
+      number: "DC-PW-DEL-POSTED",
+      date: "2026-11-13",
+      partyId: customerId,
+      status: "posted",
+      fbrStatus: "draft",
+      subtotal: 6000,
+      taxAmount: 1080,
+      discount: 0,
+      grandTotal: 7080,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "PW deletable posted Delivery Challan",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+    {
+      id: detUuid("si-del-draft"),
+      type: "sale_invoice",
+      number: "SI-PW-DEL-DRAFT",
+      date: "2026-11-13",
+      partyId: customerId,
+      status: "draft",
+      fbrStatus: "draft",
+      subtotal: 3000,
+      taxAmount: 540,
+      discount: 0,
+      grandTotal: 3540,
+      poNo: "",
+      deliveryChallanNo: "",
+      notes: "PW deletable draft Sale Invoice",
+      quotationConfig: "",
+      fbrInvoiceNumber: "",
+      fbrIrn: "",
+      fbrQrPayload: "",
+      sourceId: null,
+      invoiceRefNo: "",
+    },
+  ];
+
+  for (const d of docs) {
+    const now = new Date().toISOString();
+    const { error: docErr } = await sb.from("Document").upsert(
+      {
+        id: d.id,
+        tenantId: TENANT_ID,
+        type: d.type,
+        number: d.number,
+        date: d.date,
+        partyId: ("partyId" in d && d.partyId) ? d.partyId : customerId,
+        locationId: null,
+        status: d.status,
+        fbrStatus: d.fbrStatus,
+        fbrInvoiceNumber: d.fbrInvoiceNumber,
+        fbrIrn: d.fbrIrn,
+        fbrQrPayload: d.fbrQrPayload,
+        sourceId: d.sourceId,
+        invoiceRefNo: d.invoiceRefNo,
+        taxInclusive: d.type !== "sale_invoice_nontax" && d.type !== "sale_quotation",
+        notes: d.notes,
+        quotationConfig: d.quotationConfig,
+        subtotal: d.subtotal,
+        taxAmount: d.taxAmount,
+        discount: d.discount,
+        grandTotal: d.grandTotal,
+        cancelled: false,
+        poNo: d.poNo,
+        deliveryChallanNo: d.deliveryChallanNo,
+        fbrEnvironment: "production",
+        scenarioId: "",
+        createdAt: now,
+        updatedAt: now,
+      },
+      { onConflict: "id" },
+    );
+    if (docErr) throw new Error(`Document upsert ${d.number}: ${docErr.message}`);
+
+    const lineId = detUuid(`line-${d.number}`);
+    const taxRate = d.taxAmount > 0 ? 18 : 0;
+    const { error: lineErr } = await sb.from("DocumentLine").upsert(
+      {
+        id: lineId,
+        documentId: d.id,
+        itemId: item?.id || stockBearingId,
+        description: item?.name || "PW Seeded Sales Item",
+        qty: 10,
+        rate: d.subtotal / 10,
+        taxRate,
+        hsCode: item?.hsCode || "8421.1900",
+        amount: d.subtotal,
+        itemCode: item?.sku || "ITM-PW-S1",
+        uomCode: "pcs",
+        saleType: "Goods at Standard Rate (default)",
+        rateDesc: `${taxRate}%`,
+        furtherTax: 0,
+        extraTax: 0,
+        fedPayable: 0,
+        salesTaxWithheldAtSource: 0,
+        fixedNotifiedValueOrRetailPrice: d.subtotal / 10,
+        discount: 0,
+      },
+      { onConflict: "id" },
+    );
+    if (lineErr) throw new Error(`DocumentLine upsert ${d.number}: ${lineErr.message}`);
+  }
+
+  // Seed FbrSubmissionLog rows for SI-PW-003 (failed) & SI-PW-004 (fiscalized)
+  const logs = [
+    {
+      id: detUuid("fbr-log-failed-1"),
+      invoiceId: detUuid("si-failed-1"),
+      requestPayload: JSON.stringify({
+        invoiceType: "Sale Invoice",
+        invoiceDate: "2026-11-13",
+        buyerBusinessName: "PW Sales Enterprise Pvt Ltd",
+        items: [{ hsCode: "8421.1900", productDescription: "PW Seeded Sales Item", rate: "18%" }],
+      }),
+      responsePayload: JSON.stringify({
+        phase: "submit",
+        body: {
+          statusCode: "01",
+          status: "Invalid",
+          validationResponse: {
+            statusCode: "01",
+            status: "Invalid",
+            invoiceStatuses: [
+              {
+                itemSNo: "1",
+                statusCode: "01",
+                status: "Invalid",
+                errorCode: "0052",
+                error: "Provided HS Code and Sale Type do not match PRAL tariff.",
+              },
+            ],
+          },
+        },
+      }),
+      httpStatus: 200,
+      attemptNumber: 1,
+      submittedAt: "2026-11-13T10:00:00.000Z",
+    },
+    {
+      id: detUuid("fbr-log-fiscalized-1"),
+      invoiceId: siFiscalId,
+      requestPayload: JSON.stringify({
+        invoiceType: "Sale Invoice",
+        invoiceDate: "2026-11-13",
+        buyerBusinessName: "PW Sales Enterprise Pvt Ltd",
+        items: [{ hsCode: "8421.1900", productDescription: "PW Seeded Sales Item", rate: "18%" }],
+      }),
+      responsePayload: JSON.stringify({
+        phase: "submit",
+        body: {
+          statusCode: "00",
+          status: "Valid",
+          invoiceNumber: "123456-DI-999001",
+        },
+      }),
+      httpStatus: 200,
+      attemptNumber: 1,
+      submittedAt: "2026-11-13T10:15:00.000Z",
+    },
+  ];
+
+  for (const log of logs) {
+    const { error: logErr } = await sb.from("FbrSubmissionLog").upsert(log, { onConflict: "id" });
+    if (logErr) throw new Error(`FbrSubmissionLog upsert: ${logErr.message}`);
+  }
+
+  // Clean up any previously confirmed draft from sale-import-confirm-1 so the confirm flow is repeatable
+  const saleImportConfirmId = detUuid("sale-import-confirm-1");
+  const saleImportConfirmDraftId = purchaseImportDraftId(TENANT_ID, saleImportConfirmId);
+  await sb.from("PurchaseDocumentImport").update({ documentId: null }).eq("id", saleImportConfirmId);
+  await sb.from("DocumentLine").delete().eq("documentId", saleImportConfirmDraftId);
+  await sb.from("Document").delete().eq("id", saleImportConfirmDraftId);
+
+  // Seed PurchaseDocumentImport rows for Sales module
+  const now = new Date().toISOString();
+  const imports = [
+    {
+      id: detUuid("sale-import-review-1"),
+      tenantId: TENANT_ID,
+      documentType: "sale_invoice",
+      fileName: "pw-sale-inv-review.png",
+      fileSize: 68,
+      mimeType: "image/png",
+      storagePath: `${TENANT_ID}/sale_invoice/pw-sale-inv-review.png`,
+      fileData: TINY_PNG_BASE64,
+      extractionStatus: "needs_review",
+      extractionError: "",
+      documentId: null,
+      extractedData: {
+        vendorName: "PW Sales Enterprise Pvt Ltd",
+        documentNumber: "CUST-SI-701",
+        documentDate: "2026-11-12",
+        poNumber: "PO-701",
+        deliveryChallan: "DC-701",
+        notes: "Extracted from PW sales test invoice",
+        subtotal: 18000,
+        taxAmount: 3240,
+        discount: 0,
+        grandTotal: 21240,
+        lines: [
+          {
+            description: "Heavy Duty Brass Valve",
+            qty: 6,
+            rate: 3000,
+            taxRate: 18,
+            uomCode: "pcs",
+            hsCode: "8481.8090",
+          },
+        ],
+      },
+      reviewedData: null,
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: saleImportConfirmId,
+      tenantId: TENANT_ID,
+      documentType: "sale_invoice",
+      fileName: "pw-sale-inv-confirm.png",
+      fileSize: 68,
+      mimeType: "image/png",
+      storagePath: `${TENANT_ID}/sale_invoice/pw-sale-inv-confirm.png`,
+      fileData: TINY_PNG_BASE64,
+      extractionStatus: "needs_review",
+      extractionError: "",
+      documentId: null,
+      extractedData: {
+        vendorName: "PW Sales Enterprise Pvt Ltd",
+        documentNumber: "CUST-SI-CONFIRM",
+        documentDate: "2026-11-12",
+        poNumber: "PO-SI-CONFIRM",
+        deliveryChallan: "DC-SI-CONFIRM",
+        notes: "Ready for sales confirmImportDraft test",
+        subtotal: 15000,
+        taxAmount: 2700,
+        discount: 0,
+        grandTotal: 17700,
+        lines: [
+          {
+            description: "PW Stock Tracked Bearing",
+            qty: 10,
+            rate: 1500,
+            taxRate: 18,
+            uomCode: "pcs",
+            hsCode: "8482.1000",
+          },
+        ],
+      },
+      reviewedData: null,
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: detUuid("sale-import-failed-1"),
+      tenantId: TENANT_ID,
+      documentType: "sale_order",
+      fileName: "pw-sale-order-failed.png",
+      fileSize: 68,
+      mimeType: "image/png",
+      storagePath: `${TENANT_ID}/sale_order/pw-sale-order-failed.png`,
+      fileData: TINY_PNG_BASE64,
+      extractionStatus: "failed",
+      extractionError: "Simulated extraction timeout for Sales QA",
+      documentId: null,
+      extractedData: null,
+      reviewedData: null,
+      createdAt: now,
+      updatedAt: now,
+    },
+    {
+      id: detUuid("sale-import-linked-1"),
+      tenantId: TENANT_ID,
+      documentType: "delivery_challan",
+      fileName: "pw-sale-dc-linked.png",
+      fileSize: 68,
+      mimeType: "image/png",
+      storagePath: `${TENANT_ID}/delivery_challan/pw-sale-dc-linked.png`,
+      fileData: TINY_PNG_BASE64,
+      extractionStatus: "linked",
+      extractionError: "",
+      documentId: detUuid("dc-posted-1"),
+      extractedData: {
+        vendorName: "PW Sales Enterprise Pvt Ltd",
+        documentNumber: "DC-PW-002",
+        documentDate: "2026-11-12",
+        subtotal: 12000,
+        taxAmount: 2160,
+        grandTotal: 14160,
+        lines: [
+          {
+            description: "PW Seeded Sales Item",
+            qty: 10,
+            rate: 1200,
+            taxRate: 18,
+            uomCode: "pcs",
+          },
+        ],
+      },
+      reviewedData: null,
+      createdAt: now,
+      updatedAt: now,
+    },
+  ];
+
+  for (const imp of imports) {
+    const { error: impErr } = await sb
+      .from("PurchaseDocumentImport")
+      .upsert(imp, { onConflict: "id" });
+    if (impErr) throw new Error(`Import upsert ${imp.fileName}: ${impErr.message}`);
+  }
+
+  console.log("Seeded PW Sales test data for tenant:", TENANT_ID);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

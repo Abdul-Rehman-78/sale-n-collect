@@ -1,0 +1,53 @@
+{
+  "label": "Product Overview",
+  "page1": {
+    "eyebrow": "The Product",
+    "title": ["Your Daily Business,", "In One Workspace."],
+    "definition": "JadeedX ERP helps Pakistani businesses manage sales, purchases and FBR invoicing in one place.",
+    "section": "Who Is It For?",
+    "audiences": [
+      {"title": "Business Owners", "body": "See sales, key customers and invoices waiting for FBR."},
+      {"title": "Finance Teams", "body": "Prepare invoices, check taxes and follow document status."},
+      {"title": "Traders & Distributors", "body": "Keep customers, suppliers, items and purchasing records together."}
+    ],
+    "benefitTitle": "Less Scattered Work. A Clearer Picture.",
+    "benefitBody": "Bring everyday records into a shared workspace, so your team can find information and follow what needs attention.",
+    "strip": ["Mobile + Desktop", "English, Urdu, Roman Urdu"]
+  },
+  "page2": {
+    "eyebrow": "What You Can Do",
+    "title": ["From Everyday Tasks", "To Organized Records."],
+    "capabilities": [
+      {"title": "Create Sales Documents", "body": "Prepare quotations, orders, delivery challans and invoices without switching tools."},
+      {"title": "Manage FBR Invoicing", "body": "Review and submit invoices. Successful submissions receive an FBR invoice number and QR code."},
+      {"title": "Connect Purchasing", "body": "Link purchase orders, goods receipts and purchase invoices to follow each order."},
+      {"title": "Use Incoming Paperwork", "body": "Extract purchase details from PDFs, scans or images, then check and edit before creating a draft."},
+      {"title": "Keep Your Records Together", "body": "Maintain customers, suppliers and items; import existing records using CSV."},
+      {"title": "Understand Performance", "body": "See sales, purchases and pending FBR invoices. Export business reports as PDF or Excel."}
+    ],
+    "workflowTitle": "A Simple Invoice Workflow",
+    "steps": [
+      {"title": "Create", "body": "Add customer and items."},
+      {"title": "Review", "body": "Check prices, taxes and HS codes."},
+      {"title": "Finalize & Submit", "body": "Send to FBR and track the result."}
+    ],
+    "setupNote": "FBR submission requires your company connection to be set up."
+  },
+  "page3": {
+    "eyebrow": "Why JadeedX",
+    "title": ["Practical Tools.", "Clear Business Value."],
+    "reasons": [
+      {"title": "Less Repeated Entry", "body": "Reuse customer and item records. Start purchase drafts from existing paperwork."},
+      {"title": "Know What Needs Attention", "body": "Check business activity, pending invoices and FBR responses from one workspace."},
+      {"title": "Documents That Fit Your Business", "body": "Add your logo, choose invoice layouts and keep downloadable submission records."}
+    ],
+    "assistantTitle": "Help When You Need It",
+    "assistantBody": "Ask the assistant about company data, or draft invoice emails with AI. Email and WhatsApp delivery use configured services.",
+    "customTitle": "Need Something Specific?",
+    "customBody": "Custom workflows, integrations and reports can be developed for your requirements.",
+    "priceLabel": "Starting From Just",
+    "priceAmount": "Rs 34,999",
+    "pricePeriod": "/year",
+    "next": "See the demo and contact us on the next page."
+  }
+}

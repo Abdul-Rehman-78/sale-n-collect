@@ -1,0 +1,317 @@
+/*
+ * Shared document editor layout (sale invoice, sale documents, purchase documents, electricity and rental bills).
+ * Main column of numbered cards + a sticky summary rail. Desktop at the invoice-workspace container ≥ 960px;
+ * below that the rail drops under the form and a total bar stays in reach on phones.
+ */
+
+.invoice-editor-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; min-width:0; align-items:start; }
+.invoice-editor-main { display:flex; flex-direction:column; gap:20px; min-width:0; }
+.invoice-editor-rail { display:flex; flex-direction:column; gap:16px; min-width:0; }
+.invoice-editor-rail > * { align-self:stretch; width:100%; }
+.invoice-editor-rail > .invoice-editor-summary,
+.invoice-editor-rail > .invoice-editor-summary:has(.invoice-bill-summary) { display:block; align-self:stretch; width:100%; position:static; }
+.invoice-editor-rail .invoice-totals { height:auto; }
+@container invoice-workspace (min-width:960px) {
+  .invoice-editor-layout { grid-template-columns:minmax(0,1fr) 340px; }
+  .invoice-editor-rail { position:sticky; top:20px; }
+  .invoice-editor-rail > .invoice-editor-summary { position:static; }
+  /* Documents with no summary rail (sale quotation) use the full width for their cards. */
+  .invoice-editor-layout.invoice-editor-layout--single { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Numbered section headings. */
+.invoice-step-heading { display:flex; align-items:center; gap:12px; min-width:0; margin-bottom:20px; }
+.invoice-step-heading h2 { margin:0; }
+.invoice-step-badge {
+  display:grid; place-items:center; flex:none; width:28px; height:28px; border-radius:999px;
+  background:var(--color-field); color:var(--muted-foreground);
+  font-size:13px; font-weight:700; font-variant-numeric:tabular-nums;
+}
+.invoice-step-badge--done { background:var(--primary); color:var(--primary-foreground); }
+.invoice-step-hint { min-width:0; font-size:12.5px; color:var(--muted-foreground); }
+
+/* Invoice type: three option cards. White when idle, soft lavender (the nav active tone) when selected. Icons sit bare, no container. */
+.invoice-template-picker {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:12px;
+  padding:0; margin-bottom:20px; border-radius:0; background:transparent;
+  contain:layout style;
+}
+.invoice-template-card {
+  display:flex; align-items:center; justify-content:flex-start; gap:12px; text-align:start;
+  min-width:0; min-height:52px; padding:12px 18px; border-radius:16px;
+  border:0; background:var(--card); color:var(--foreground);
+  white-space:normal; font-size:0.875rem; font-weight:500; cursor:pointer;
+  overflow:hidden;
+}
+.invoice-template-card:focus-visible { outline:2px solid var(--ring); outline-offset:2px; }
+.invoice-template-card:hover:not(:disabled) { background:color-mix(in srgb,var(--color-violet-soft) 30%,var(--card)); color:var(--foreground); }
+.invoice-template-card--selected, .invoice-template-card--selected:hover:not(:disabled) {
+  background:var(--color-violet-soft); box-shadow:none; color:var(--color-ink-solid);
+}
+.invoice-template-card--disabled { opacity:0.6; cursor:not-allowed; }
+.invoice-template-card__icon-wrap { display:flex; flex:none; background:none; color:var(--muted-foreground); }
+.invoice-template-card__icon { width:22px; height:22px; flex:none; }
+.invoice-template-card--selected .invoice-template-card__icon-wrap { background:none; color:var(--muted-foreground); }
+.invoice-template-card__text { display:flex; min-width:0; flex:1 1 auto; flex-direction:column; gap:1px; }
+.invoice-template-card__title { display:flex; align-items:center; gap:8px; min-width:0; font-size:14px; font-weight:600; overflow:hidden; text-overflow:ellipsis; }
+.invoice-template-card__badge { font-size:0.6875rem; font-weight:600; padding:0.05rem 0.4rem; border-radius:999px; background:var(--muted); color:var(--muted-foreground); flex:none; }
+@media (max-width:767.98px) {
+  /* Phones: compact three-way switch, icon + crisp 2-line title, no description. */
+  .invoice-template-picker { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; padding:4px; border-radius:16px; background:var(--card); }
+  .invoice-template-card { flex-direction:column; justify-content:center; gap:5px; min-height:70px; padding:8px 6px; border:0; border-radius:12px; text-align:center; }
+  .invoice-template-card--selected { box-shadow:0 1px 2px rgb(0 0 0 / 0.1); }
+  .invoice-template-card__icon-wrap { width:auto; height:auto; background:transparent !important; color:inherit !important; }
+  .invoice-template-card__icon { width:18px; height:18px; }
+  .invoice-template-card__text { align-items:center; width:100%; max-width:100%; flex:0 1 auto; }
+  .invoice-template-card__title { justify-content:center; width:100%; max-width:100%; font-size:11.5px; line-height:1.25; }
+  .invoice-template-card__title > span:first-child {
+    max-width:100%; white-space:normal; overflow:hidden; text-overflow:ellipsis;
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  }
+  .invoice-template-card__desc, .invoice-template-card__badge { display:none; }
+  /* Two types: centered pair with space on both ends (phones). */
+  .invoice-template-picker--pair { grid-template-columns:repeat(2,minmax(0,1fr)); justify-content:center; max-width:420px; margin-inline:auto; }
+  .invoice-template-picker--pair .invoice-template-card__title > span:first-child { -webkit-line-clamp:unset; display:block; overflow:visible; white-space:normal; }
+}
+/* Two types: centered pair, each card sized to its full text, with space on both ends (desktop).
+   Three or more keep the full-width grid. */
+/* Equal-width columns: a content-sized grid gives its 1fr tracks the widest card's width. */
+.invoice-template-picker--pair { grid-template-columns:repeat(2,minmax(0,1fr)); width:max-content; max-width:100%; justify-content:center; margin-inline:auto; }
+.invoice-template-picker--pair .invoice-template-card { max-width:min(100%,560px); }
+.invoice-template-picker--pair .invoice-template-card__title { white-space:normal; overflow:visible; }
+.invoice-template-picker--pair .invoice-template-card__title > span:first-child { overflow:visible; text-overflow:clip; white-space:normal; }
+
+/* Details card: customer strip reads as one bordered row. */
+.invoice-customer-summary { border:1px solid var(--color-border-subtle); background:transparent; border-radius:16px; padding:12px 16px; }
+.invoice-reference-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.invoice-rail-print { padding:20px 24px 24px; background:var(--card); border-radius:24px; }
+/* Match Client / Location dropdown styling (white surface, 42px height, xl radius) in Print template and Bill sections. */
+.invoice-rail-print .invoice-control,
+.invoice-rail-print .invoice-control:hover,
+.invoice-rail-print .invoice-control[data-popup-open],
+.invoice-template-fields .invoice-control,
+.invoice-template-fields .invoice-control:hover,
+.invoice-template-fields .invoice-control[data-popup-open] {
+  min-height:42px!important;
+  height:42px!important;
+  border-radius:var(--radius-xl)!important;
+  padding-inline:10px!important;
+  font-size:14px!important;
+  background:var(--card)!important;
+}
+.invoice-template-fields input.invoice-control { padding-block:0!important; }
+/* Charges (tax) amounts: a little narrower than the full cell. */
+.invoice-template-fields__grid--charges .invoice-control { max-width:18rem; }
+
+/* Summary rail: readiness checklist. */
+.invoice-readiness { padding:20px 24px; background:var(--card); border-radius:24px; }
+.invoice-readiness__head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:10px; }
+.invoice-readiness__bar { height:6px; margin-bottom:14px; overflow:hidden; border-radius:999px; background:var(--color-field); }
+.invoice-readiness__bar span { display:block; height:100%; border-radius:inherit; background:var(--color-forest); transition:width 250ms ease; }
+.invoice-readiness__list { display:flex; flex-direction:column; gap:10px; margin:0; padding:0; list-style:none; }
+.invoice-readiness__list li { display:flex; align-items:flex-start; gap:10px; font-size:13.5px; line-height:1.4; color:var(--muted-foreground); }
+.invoice-readiness__list li.is-done { color:var(--foreground); }
+.invoice-readiness__dot {
+  display:grid; place-items:center; flex:none; width:20px; height:20px; margin-top:1px; border-radius:999px;
+  border:1.5px solid var(--color-control-border); color:#fff;
+}
+.invoice-readiness__list li.is-done .invoice-readiness__dot { background:#2f7a2c; border-color:#2f7a2c; }
+
+/* Line items: item, quantity, rate, tax, amount. Everything else lives in the details panel. */
+@container invoice-lines (min-width:701px) {
+  .invoice-line-container .invoice-line-grid { grid-template-columns:minmax(180px,1fr) 124px minmax(104px,0.5fr) 72px minmax(112px,0.5fr) 40px; gap:10px; }
+  .invoice-line-container--duplicate .invoice-line-grid { grid-template-columns:minmax(180px,1fr) 124px minmax(104px,0.5fr) 72px minmax(112px,0.5fr) 84px; }
+  .invoice-line-container .invoice-line-value { justify-content:flex-end; text-align:end; }
+  .invoice-line-container .invoice-line-value-head { text-align:end; }
+}
+.invoice-line-item-cell { min-width:0; }
+.invoice-line-chips { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:-2px; min-width:0; }
+.invoice-chip {
+  display:inline-flex; align-items:center; gap:6px; max-width:100%; min-height:28px; padding:2px 10px;
+  border:0; border-radius:8px; background:var(--color-field); color:var(--muted-foreground);
+  font-size:12px; font-weight:500; line-height:1.3;
+}
+button.invoice-chip { cursor:pointer; transition:background-color 150ms ease; }
+button.invoice-chip:hover { background:color-mix(in srgb,var(--color-field) 70%,var(--border)); }
+.invoice-chip--warn, button.invoice-chip--warn:hover { background:var(--color-warning-tint); color:var(--color-warning-ink); }
+.invoice-chip--sale-type { display:inline-block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:15rem; line-height:24px; }
+.invoice-chip-link {
+  display:inline-flex; align-items:center; gap:4px; min-height:28px; padding:0 6px; border:0; border-radius:8px; background:transparent;
+  color:var(--color-violet-deep); font-size:12.5px; font-weight:600; cursor:pointer;
+}
+.invoice-chip-link:hover { text-decoration:underline; }
+.invoice-line-details {
+  margin-top:12px; padding:16px; border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--border) 60%,transparent);
+  background:color-mix(in srgb,var(--color-field) 55%,var(--card));
+}
+.invoice-line-details__basics { display:grid; gap:16px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.invoice-detail-field { min-width:0; }
+.invoice-detail-label { display:block; margin-bottom:6px; font-size:12px; font-weight:600; color:var(--muted-foreground); }
+.invoice-line-details .invoice-fbr-fields { border:0; border-radius:0; background:transparent; overflow:visible; }
+.invoice-line-details .invoice-fbr-line-fields { padding:0; }
+.invoice-line-details .invoice-fbr-line-fields .invoice-fbr-grid { gap:16px; }
+@container invoice-lines (max-width:700px) {
+  .invoice-line-item-cell { align-items:stretch; text-align:start; }
+  .invoice-line-item-cell > .invoice-mobile-label { text-align:start !important; }
+  .invoice-line-item-cell .invoice-field-error { text-align:start; }
+  .invoice-line-chips { justify-content:flex-start; }
+  .invoice-line-container .invoice-line-value { flex-direction:row; justify-content:space-between; align-items:center; gap:12px; text-align:start; }
+  .invoice-line-container .invoice-line-value .invoice-mobile-label { width:auto; text-align:start; font-size:12px; }
+  .invoice-line-details__basics { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Bills: every section is its own numbered card. */
+.invoice-template-fields { gap:20px; }
+.invoice-template-fields__section { margin:0; padding:24px; border:0; border-radius:24px; background:var(--card); }
+.invoice-template-fields__section-title { display:none; }
+.invoice-template-fields__grid [data-invoice-field] [data-slot="field-label"] { min-height:0; align-items:center; }
+.invoice-template-fields [data-invoice-field="lines.qty"] input[readonly] {
+  background:var(--color-lime) !important; border-color:transparent !important; color:var(--color-ink-solid);
+  font-weight:700; font-variant-numeric:tabular-nums;
+}
+.invoice-template-fields__autofilled { margin:0 0 20px; padding:12px 14px; border:1px dashed var(--color-control-border); border-radius:16px; }
+.invoice-template-fields__autofilled-title { margin:0; font-size:12.5px; font-weight:600; }
+.invoice-defaults-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; }
+.invoice-defaults-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.invoice-defaults-chip {
+  display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:4px 12px; border:0; border-radius:10px;
+  background:var(--color-field); color:var(--muted-foreground); font-size:12.5px; cursor:pointer;
+}
+.invoice-defaults-chip:hover:not(:disabled) { background:color-mix(in srgb,var(--color-field) 70%,var(--border)); }
+.invoice-defaults-body { display:flex; flex-wrap:wrap; align-items:stretch; gap:12px; margin-top:10px; }
+.invoice-defaults-body .invoice-defaults-chips { flex:1 1 360px; max-width:500px; min-width:0; margin-top:0; align-content:flex-start; }
+/* Three rows of equal width (12-column grid): Category + Description, then HS code + Unit + Sales tax, then Surcharge + Due days. */
+.invoice-defaults-chips { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); }
+.invoice-defaults-chips .invoice-defaults-chip { min-width:0; width:100%; grid-column:span 6; }
+.invoice-defaults-chips .invoice-defaults-chip--select ~ .invoice-defaults-chip:nth-child(n+3):nth-child(-n+5) { grid-column:span 4; }
+.invoice-defaults-chips .invoice-defaults-chip--select ~ .invoice-defaults-chip:nth-child(6) { grid-column:span 7; }
+.invoice-defaults-chips .invoice-defaults-chip--select ~ .invoice-defaults-chip:nth-child(7) { grid-column:span 5; }
+/* Due days is a third of the row and the administrative fee two thirds, so the fee label stays on one line. */
+.invoice-defaults-chips .invoice-defaults-chip--narrow { grid-column:span 4 !important; }
+.invoice-defaults-chips .invoice-defaults-chip--wide { grid-column:span 8 !important; white-space:nowrap; }
+/* Monthly rental: chips take 60% of the card, the Monthly rent card 40% (7+ digits fit). Two clean rows. */
+.invoice-defaults-body--rental { flex-wrap:nowrap; align-items:stretch; }
+.invoice-defaults-body--rental .invoice-defaults-chips { flex:0 0 calc(60% - 6px); max-width:none; min-width:0; }
+.invoice-defaults-chips--rental .invoice-defaults-chip { grid-column:span 6 !important; white-space:nowrap; min-height:41px; }
+.invoice-defaults-chips--rental .invoice-defaults-chip:nth-child(1) { grid-column:span 5 !important; }
+.invoice-defaults-chips--rental .invoice-defaults-chip:nth-child(2) { grid-column:span 7 !important; }
+.invoice-defaults-chips--rental .invoice-defaults-chip:nth-child(3) { grid-column:span 8 !important; }
+.invoice-defaults-chips--rental .invoice-defaults-chip:nth-child(4) { grid-column:span 4 !important; }
+.invoice-defaults-rent { flex:1 1 0; min-width:0; display:flex; }
+.invoice-defaults-rent .invoice-defaults-chip--prominent { flex:1 1 auto; width:100%; min-width:0; margin-left:0; }
+@media (max-width: 767px) {
+  .invoice-defaults-body--rental { flex-wrap:wrap; }
+  .invoice-defaults-body--rental .invoice-defaults-chips { flex:1 1 100%; }
+  .invoice-defaults-chips--rental .invoice-defaults-chip { white-space:normal; }
+  .invoice-defaults-rent { flex:1 1 100%; }
+}
+/* The chips themselves are clickable; no pencil icon. */
+.invoice-defaults-chips .invoice-defaults-chip > svg { display:none; }
+.invoice-defaults-chips .invoice-defaults-chip > svg { margin-left:auto; }
+.invoice-defaults-chips .invoice-defaults-chip--select { cursor:default; padding-block:3px; }
+.invoice-defaults-chip--select > div { flex:1 1 auto; min-width:0; }
+.invoice-defaults-chip--editing { justify-content:flex-start; }
+.invoice-defaults-chip--prominent { flex:0 0 auto; margin-left:auto; flex-direction:column; align-items:flex-start; justify-content:center; gap:2px; min-width:140px; padding:10px 18px; border-radius:14px; background:var(--color-lime); color:var(--color-ink-solid); }
+.invoice-defaults-chip--prominent:hover:not(:disabled) { background:var(--color-lime); filter:brightness(.97); }
+.invoice-defaults-chip--prominent .invoice-defaults-chip__label { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:500; color:var(--color-ink-solid); opacity:.75; }
+.invoice-defaults-chip--prominent strong { font-size:26px; line-height:1.1; font-weight:700; color:var(--color-ink-solid); font-variant-numeric:tabular-nums; }
+.invoice-defaults-chip--prominent .invoice-defaults-chip__input { font-size:26px; font-weight:700; width:100%; color:var(--color-ink-solid); }
+.invoice-defaults-chip--editing { cursor:default; }
+.invoice-defaults-chip__input { min-width:5ch; border:0; border-bottom:1px solid var(--color-control-border); background:transparent; color:var(--foreground); font:inherit; font-weight:600; outline:none; padding:0 2px; }
+.invoice-defaults-chip__input:focus { border-bottom-color:var(--foreground); }
+.invoice-defaults-chip strong { color:var(--foreground); font-weight:600; }
+.invoice-defaults-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent); }
+/* On wide screens the saved-defaults footer stops at the chips column, so it stays out of the green card. */
+@media (min-width:768px) {
+  .invoice-defaults-body--rental + .invoice-defaults-foot { width:calc(60% - 6px); box-sizing:border-box; }
+}
+
+/* Phone: total + actions dock pinned flush to the bottom of the viewport (portaled to body). */
+.invoice-mobile-bar { display:none; }
+@media (max-width:767.98px) {
+  .invoice-mobile-bar {
+    position:fixed; inset-inline:0; bottom:0; z-index:35;
+    display:flex; flex-direction:column; gap:8px;
+    padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--card) 96%,transparent); backdrop-filter:blur(12px);
+    border-top:1px solid var(--color-border-subtle);
+    box-shadow:0 -4px 16px rgb(0 0 0 / 0.06);
+  }
+  .invoice-mobile-bar__total {
+    display:flex; min-width:0; align-items:baseline; justify-content:space-between; gap:12px;
+  }
+  .invoice-mobile-bar__total span { font-size:12px; font-weight:500; color:var(--muted-foreground); white-space:nowrap; }
+  .invoice-mobile-bar__total strong { font-size:16px; font-weight:700; color:var(--foreground); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .invoice-mobile-bar__actions {
+    display:flex; align-items:center; gap:8px; padding-inline-end:64px;
+  }
+  .invoice-mobile-bar__actions .invoice-button {
+    flex:1 1 0; min-width:0; min-height:44px; padding:0 12px; border-radius:12px;
+    white-space:nowrap; justify-content:center;
+  }
+  .invoice-editor-layout .invoice-editor-rail { margin-bottom:8px; }
+  .invoice-step-heading { margin-bottom:16px; }
+  .invoice-template-fields__section { padding:20px; }
+  /* Phone line editor: full-width item combobox, balanced Qty / Rate / Tax % row, start-aligned labels. */
+  .sale-invoice-workspace--editing .invoice-line-grid {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,0.72fr);
+    gap:10px;
+  }
+  .sale-invoice-workspace--editing .invoice-line-item-cell > div { width:100%; }
+  .sale-invoice-workspace--editing .invoice-line-field { align-items:stretch; text-align:start; }
+  .sale-invoice-workspace--editing .invoice-line-field > .invoice-mobile-label { text-align:start !important; margin-bottom:0; }
+  .sale-invoice-workspace--editing .invoice-tax-field { width:100%; max-width:none; justify-self:stretch; }
+  .sale-invoice-workspace--editing .invoice-tax-field > .invoice-mobile-label { margin-bottom:0; }
+  .sale-invoice-workspace--editing .invoice-qty-cell .invoice-quantity { min-width:0; }
+  .sale-invoice-workspace--editing .invoice-line-input,
+  .sale-invoice-workspace--editing .invoice-tax-field .invoice-line-input { height:42px !important; min-height:42px !important; }
+}
+
+.sale-invoice-workspace[dir="rtl"] .invoice-line-chips,
+.sale-invoice-workspace[dir="rtl"] .invoice-template-card__text { direction:ltr; }
+.sale-invoice-workspace[dir="rtl"] .invoice-line-container .invoice-line-value { justify-content:flex-start; }
+
+/* Line details panel: one compact grid. HS code, unit, sale type and rate on the first row, taxes and price below. */
+.invoice-line-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 12px; padding:14px; }
+.invoice-line-details__basics, .invoice-line-details .invoice-fbr-fields, .invoice-fbr-groups, .invoice-fbr-group, .invoice-fbr-group__grid { display:contents; }
+.invoice-fbr-group__title, .invoice-line-details > .invoice-fbr-group__title { display:none; }
+.invoice-fbr-note { grid-column:1 / -1; margin:0; font-size:12px; line-height:1.4; }
+.invoice-line-details .invoice-fbr-fields { border:0 !important; padding:0 !important; margin:0 !important; }
+.invoice-line-details .invoice-detail-label { margin-bottom:4px; font-size:11.5px; }
+.invoice-line-details .invoice-field-error { grid-column:1 / -1; }
+.invoice-line-details .invoice-line-input, .invoice-line-details .invoice-fbr-control, .invoice-line-details .invoice-uom,
+.invoice-line-details input { height:38px !important; min-height:38px !important; font-size:13px !important; }
+@container invoice-lines (min-width:640px) {
+  .invoice-line-details { grid-template-columns:repeat(4,minmax(0,1fr)); }
+}
+/* Keep the 38px height on hover/open; older rules set 42px on :hover with higher specificity. */
+.invoice-line-details .invoice-fbr-fields .invoice-fbr-control,
+.invoice-line-details .invoice-fbr-fields .invoice-fbr-control:hover,
+.invoice-line-details .invoice-fbr-fields .invoice-fbr-control[data-popup-open],
+.invoice-items-panel .invoice-line-details .invoice-uom,
+.invoice-items-panel .invoice-line-details .invoice-uom:hover,
+.invoice-items-panel .invoice-line-details .invoice-uom[data-popup-open],
+.invoice-line-details input.invoice-line-input:hover {
+  height:38px !important; min-height:38px !important; font-size:13px !important;
+}
+
+/* Column header row matches the document list tables: tinted band, small medium-weight muted labels, left aligned. */
+.invoice-line-container .invoice-line-head,
+.invoice-line-editor--sales .invoice-line-head {
+  padding-block:12px; background:color-mix(in srgb,var(--color-field) 60%,transparent);
+  font-size:12px; font-weight:500; line-height:1.3; color:var(--muted-foreground); text-align:start; white-space:nowrap;
+}
+.invoice-line-editor--sales .invoice-line-head > span,
+.sale-invoice-workspace[dir="rtl"] .invoice-line-editor--sales .invoice-line-head > span { text-align:start; }
+.invoice-line-container .invoice-line-head .invoice-line-value-head { text-align:end; }
+
+/* Customer strip: avatar, name + badge (+ FBR link), then one inline line of facts. */
+.invoice-customer-summary--card { display:flex; align-items:center; gap:12px; padding:10px 14px; }
+@media (max-width:767.98px) {
+  .invoice-customer-summary--card { flex-direction:column; align-items:stretch; gap:0; padding:12px 14px; }
+  .invoice-customer-summary--card .invoice-customer-line { flex-direction:column; gap:3px; margin:0; }
+}
+.invoice-customer-line { display:flex; flex-wrap:wrap; gap:2px 14px; margin:2px 0 0; font-size:12.5px; color:var(--muted-foreground); }
+.invoice-customer-line b { font-weight:500; color:var(--foreground); }
+.invoice-customer-line__address { min-width:0; overflow-wrap:anywhere; }

@@ -1,0 +1,6 @@
+@font-face{font-family:Inter;src:url('/showcase-assets/fonts/Inter.ttf')}@font-face{font-family:'Noto Naskh Arabic';src:url('/showcase-assets/fonts/NotoNaskhArabic-Regular.ttf')}
+*{font-synthesis:none}body{margin:0;font-family:Inter,sans-serif}.capture-demo-label{position:absolute;top:25px;right:345px;font-size:9px;letter-spacing:1.2px;color:#6c6f68;pointer-events:none}.invoice-capture{background:white;width:794px;min-height:1123px;padding:32px;box-sizing:border-box}.invoice-capture .inv-print-page{margin:0;box-shadow:none}#urdu-label{font-family:'Noto Naskh Arabic';font-size:80px;color:#274b3f;width:180px;padding:8px;background:#fff}.jadeedx-assistant-panel{z-index:999}.capture-demo-label{z-index:100}
+@media(max-width:767px){.capture-demo-label{display:none}}
+.invoice-capture .inv-fbr-qr{order:-1}
+
+html[lang='ur'] .capture-demo-label{display:none}

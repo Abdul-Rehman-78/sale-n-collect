@@ -1,0 +1,202 @@
+@page { size: A4; margin: 8mm; }
+
+* { box-sizing: border-box; }
+html { margin: 0; padding: 0; background: #ececec; }
+body { margin: 0; padding: 0; color: #111; font-family: Arial, Helvetica, sans-serif; font-size: 8pt; line-height: 1.2; }
+.sheet { width: 194mm; margin: 8mm auto; background: #fff; }
+.bill-copy { border: .3mm solid #111; padding: 1.6mm 2mm; break-inside: avoid; page-break-inside: avoid; }
+.bill-header { position: relative; display: grid; grid-template-columns: 53mm minmax(0, 1fr) 24mm; gap: 2mm; align-items: center; min-height: 25.4mm; }
+.compliance-marks { display: flex; align-items: center; gap: 2mm; }
+.qr { width: 25.4mm; height: 25.4mm; min-width: 25.4mm; min-height: 25.4mm; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
+.fbr-logo { width: 25.4mm; height: 25.4mm; object-fit: contain; flex-shrink: 0; }
+.seller-logo { position: absolute; left: var(--logo-x, 164.2mm); top: var(--logo-y, 0mm); width: var(--logo-w, 26.2mm); height: 26.2mm; object-fit: contain; }
+.company { position: absolute; left: var(--title-x, 51.5mm); top: var(--title-y, 4mm); width: var(--title-w, 120mm); text-align: center; }
+h1, h2, h3, p, dl { margin: 0; }
+h1 { font-size: 10.8pt; font-weight: 500; line-height: 1.15; }
+.company p { font-size: 8.5pt; margin-top: 1mm; }
+h2 { font-size: 10pt; font-weight: 500; margin-top: 1.4mm; }
+.copy-label { font-size: 8pt; font-weight: bold; padding: .7mm 0; }
+.details-grid { display: grid; grid-template-columns: 1.06fr 1.2fr .87fr; gap: 2.4mm; padding: .5mm 0 1.6mm; }
+dl > div { display: grid; grid-template-columns: 22mm minmax(0, 1fr); gap: 1mm; padding: .4mm 0; }
+dt { font-weight: normal; }
+dd { margin: 0; overflow-wrap: anywhere; }
+.document-details > div { grid-template-columns: 22mm minmax(0, 1fr); }
+.date-details > div { grid-template-columns: 21mm minmax(0, 1fr); }
+.fbr-number { font-size: 7.2pt; }
+.due-date dd { font-weight: bold; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th { text-align: left; font-weight: normal; }
+.accounting-grid { display: grid; grid-template-columns: 65% 35%; border: .25mm solid #111; }
+.bank-and-meter { border-right: .25mm solid #111; }
+.bank-name-column { width: 26%; }
+.bank-table thead, .band, .charges-table thead { background: #d6d6d6; }
+.bank-table th { padding: .7mm 1.5mm; font-size: 7.5pt; }
+.bank-table td { padding: .4mm 1.5mm; vertical-align: middle; font-size: 6.8pt; line-height: 1.08; }
+.bank-table td:first-child { padding-right: .8mm; }
+.bank-table tbody tr + tr td { border-top: .15mm solid #e2e2e2; }
+.account-title, .account-meta { display: inline; }
+.account-title::after { content: ' · '; }
+.iban { display: block; }
+.account-title { font-size: 6.6pt; }
+.account-meta { font-size: 6.5pt; margin: .35mm 0; }
+.iban { white-space: nowrap; font-size: 7pt; }
+.reading-and-stamp { border-top: .25mm solid #111; display: grid; grid-template-columns: 72% 28%; align-items: stretch; }
+.meter-table th, .meter-table td { border: .15mm solid #c8c8c8; text-align: center; padding: 1mm; }
+.meter-table th { font-size: 7pt; vertical-align: middle; line-height: 1.25; }
+.meter-table td { font-size: 8.5pt; }
+.stamp-space { display: grid; place-items: center; padding: 1mm; min-height: 13mm; }
+.stamp-space img { width: 14mm; max-width: 100%; }
+.band { padding: 1mm 1.5mm; font-size: 8pt; font-weight: normal; }
+.totals-table th, .totals-table td { padding: 1.3mm 1.5mm; font-size: 8pt; vertical-align: top; }
+.totals-table th { width: 71%; }
+.totals-table td { width: 29%; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.totals-table .group-start > * { border-top: .25mm solid #111; padding-top: 2.5mm; }
+.totals-table .total-due > * { border-top: .25mm solid #111; font-weight: bold; padding-top: 2mm; }
+.totals-table .after-due > * { border-top: .2mm solid #111; padding-top: 2mm; }
+.customer .totals-table th, .customer .totals-table td { padding: 1mm 1.5mm; }
+.customer .totals-table .group-start > * { padding-top: 2mm; }
+.customer .totals-table .total-due > *, .customer .totals-table .after-due > * { padding-top: 1.5mm; }
+.charges-table { margin-top: 1.4mm; font-size: 7pt; }
+.charges-table th, .charges-table td { border: .15mm solid #aaa; padding: 1.3mm .9mm; overflow-wrap: anywhere; }
+.charges-table th:nth-child(n+4), .charges-table td:nth-child(n+4) { text-align: right; }
+.in-words { font-size: 7pt; margin-top: 1mm; }
+.bill-footer { display: grid; grid-template-columns: 37% minmax(0, 1fr); gap: 2mm; border-top: .25mm solid #111; margin-top: 1.4mm; padding-top: 1.2mm; font-size: 7pt; }
+.contact-block { display: grid; grid-template-columns: 19mm minmax(0, 1fr); gap: 1mm 2mm; align-items: start; }
+.service-badge { grid-row: span 2; width: 19mm; margin-top: 1mm; }
+.security { font-size: 6.2pt; }
+.contacts { font-size: 6.6pt; }
+.contacts span { display: block; }
+.emails span { display: inline; }
+.emails span + span::before { content: ', '; }
+.payment-note { font-weight: 500; }
+.emails { font-weight: bold; margin: .6mm 0 1mm; font-size: 7pt; }
+.disclaimer { border: .2mm solid #555; border-radius: 2mm; padding: 1.2mm; font-size: 6.6pt; }
+.lower-copies { margin-top: 2mm; padding-top: 1mm; border-top: .25mm dashed #111; }
+.compact { display: grid; grid-template-columns: 65% 35%; padding: 0; font-size: 6.5pt; position: relative; border-color: transparent; }
+.compact::after { content: ''; position: absolute; inset: 0; border: .3mm solid #111; pointer-events: none; }
+.compact + .compact { margin-top: 2mm; border-top: .3mm solid transparent; }
+.compact + .compact::before { content: ''; position: absolute; left: 0; right: 0; top: -1.3mm; border-top: .25mm dashed #111; }
+.compact .bill-header { grid-template-columns: 20mm minmax(0, 1fr) 12mm; gap: 1mm; min-height: 11mm; }
+.compact .compliance-marks { gap: .8mm; }
+.compact .qr { width: 25.4mm; height: 25.4mm; }
+.compact .seller-logo { width: 12mm; height: auto; max-height: 11mm; left: 177.6mm; top: 0mm; }
+.compact .company { left: 21mm; top: 1mm; width: 160mm; }
+.compact h1 { font-size: 7pt; font-weight: bold; }
+.compact .company p { font-size: 5.8pt; margin-top: .7mm; }
+.compact h2 { font-size: 6.8pt; margin-top: .7mm; }
+.compact .copy-label { font-size: 7pt; padding: .8mm 0; }
+.compact .details-grid { grid-template-columns: 1fr 1fr; gap: 0 2mm; padding-bottom: 1mm; }
+.compact dl > div { grid-template-columns: 17mm minmax(0, 1fr); gap: .5mm; padding: .4mm 0; }
+.compact .document-details > div { grid-template-columns: 16mm minmax(0, 1fr); }
+.compact .fbr-number { font-size: 5.5pt; }
+.compact .date-details { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1mm; margin-top: .5mm; }
+.compact .date-details > div { display: block; padding: .5mm 0; }
+.compact .date-details dd { margin-top: .4mm; }
+.compact .accounting-grid { grid-template-columns: minmax(0, 1fr); }
+.compact .bank-and-meter { border-right: 0; }
+.compact .bank-name-column { width: 27%; }
+.compact .bank-table th { font-size: 6.2pt; padding: .8mm 1mm; }
+.compact .bank-table td { font-size: 6.2pt; padding: .5mm 1mm; }
+.compact .account-title { font-size: 5.8pt; }
+.compact .account-meta { font-size: 5.8pt; margin: .15mm 0; }
+.compact .iban { font-size: 6.1pt; }
+.compact .meter-table th { font-size: 5.8pt; padding: .7mm; }
+.compact .meter-table td { font-size: 6.7pt; padding: 1mm; }
+.compact .stamp-space { min-height: 10mm; padding: .5mm; }
+.compact .stamp-space img { width: 16mm; }
+.compact .totals-panel { border-top: .25mm solid #111; }
+.compact .band { font-size: 6.5pt; padding: .7mm 1mm; }
+.compact .totals-table th, .compact .totals-table td { font-size: 6.5pt; padding: .65mm 1mm; }
+.compact .totals-table .group-start > *, .compact .totals-table .total-due > *, .compact .totals-table .after-due > * { padding-top: .8mm; }
+.compact .charges-table { font-size: 5.1pt; margin-top: 1mm; }
+.compact .charges-table th, .compact .charges-table td { padding: .8mm .45mm; }
+.compact .bill-footer { grid-template-columns: 1fr; gap: 1mm; font-size: 6pt; margin-top: 1mm; padding-top: 1mm; }
+.compact .contact-block { display: block; }
+.compact .contacts { font-size: 6pt; }
+.compact .contacts span { display: inline; }
+.compact .contacts span::before { content: ' · '; }
+.compact .emails { font-size: 6pt; margin: .5mm 0; }
+.compact .emails span { display: inline; }
+.compact .emails span + span::before { content: ', '; }
+.compact .disclaimer { font-size: 5.8pt; padding: .8mm; border-radius: 1mm; }
+.compact .in-words { font-size: 6pt; }
+.compact-stamp { height: 5mm; display: flex; justify-content: flex-end; padding-right: 6mm; }
+.compact-stamp img { width: 10mm; height: 5mm; object-fit: contain; }
+.receipt-buyer { background: #d6d6d6; padding: .6mm 1mm; font-weight: bold; }
+.receipt-details { margin-top: .6mm; font-size: 6.1pt; }
+.receipt-details th, .receipt-details td { border: .15mm solid #c8c8c8; padding: .7mm .5mm; }
+.receipt-details td { white-space: nowrap; }
+.receipt-number { padding: .7mm 0 1mm; font-size: 6.2pt; }
+.receipt-number span { float: right; }
+.receipt-left { min-width: 0; display: flex; flex-direction: column; }
+.receipt-left .bank-panel { flex: 1; display: flex; }
+.receipt-left .bank-table { height: 100%; }
+.receipt-right { min-width: 0; border-left: .25mm solid #111; padding: 1.4mm; }
+.receipt-id { float: right; font-size: 6.2pt; font-weight: normal; }
+.receipt-seller { float: right; font-weight: normal; }
+.compact .copy-label { padding: .5mm 1mm; }
+.compact .receipt-details { width: calc(100% - 2mm); margin: .7mm 1mm; font-size: 6.5pt; }
+.compact .receipt-details th, .compact .receipt-details td { padding: .7mm .5mm; }
+.compact .receipt-details th { font-weight: bold; }
+.compact .bank-table th { padding: .8mm 1mm; font-size: 7.3pt; font-weight: bold; }
+.compact .bank-table td { font-size: 7.3pt; padding: .45mm 1mm; line-height: 1.15; }
+.compact .bank-table tbody tr + tr td { border-top: 0; }
+.compact .bank-name-column { width: 26%; }
+.compact .bank-table th:nth-child(2) { text-align: center; }
+.compact .receipt-account-title td { font-size: 7pt; padding: 1.1mm 1mm .8mm; }
+.compact .receipt-account-title td:nth-child(2) { text-align: center; }
+.compact .receipt-account-title ~ .receipt-account-title { display: none; }
+.compact .bank-reference { white-space: nowrap; }
+.compact .receipt-bank-row:last-child td { padding-bottom: 1.1mm; }
+.compact .account-title, .compact .account-meta { font-size: 6.2pt; }
+.compact .iban { font-size: 6.7pt; }
+.receipt-right { display: grid; grid-template-rows: auto 1fr; gap: .5mm; padding: 1mm 1.7mm; }
+.receipt-marks { display: flex; align-items: center; gap: 7mm; padding: 0; }
+.compact .receipt-marks .qr { width: 25.4mm; height: 25.4mm; }
+.receipt-stamp { width: 23mm; height: 16mm; object-fit: contain; }
+.compact .totals-panel { border-top: 0; display: flex; }
+.compact .totals-panel .band { display: none; }
+.compact .totals-table { height: 100%; }
+.compact .totals-table th, .compact .totals-table td { font-size: 7.8pt; padding: .65mm .7mm; vertical-align: middle; }
+.compact .totals-table .total-due > *, .compact .totals-table .after-due > * { padding-top: 1mm; font-weight: bold; }
+.compact .totals-table .after-due > * { border-top: 0; }
+.compact[aria-label="Bank Copy"] .totals-table .total-due > * { border-top: 0; }
+.receipt-seller { font-weight: bold; }
+.customer .bank-table th { font-weight: bold; }
+.customer .bank-table th:nth-child(2) { text-align: center; }
+.customer .bank-table td { font-size: 7.2pt; line-height: 1.15; padding: .5mm 1.4mm; }
+.customer .bank-table tbody tr + tr td { border-top: 0; }
+.customer .receipt-account-title td { padding-top: 1.1mm; padding-bottom: .8mm; font-size: 7pt; }
+.customer .receipt-account-title td:nth-child(2) { text-align: center; }
+.customer .receipt-account-title ~ .receipt-account-title { display: none; }
+.customer .bank-reference { white-space: nowrap; }
+.customer .reading-and-stamp { grid-template-columns: 49% 51%; min-height: 30mm; }
+.customer .meter-table { height: 28mm; width: calc(100% - 2mm); margin: 1mm; align-self: center; table-layout: fixed; }
+.customer .meter-table thead { height: 13mm; }
+.customer .meter-table tbody { height: 15mm; }
+.customer .meter-table th { font-size: 7pt; font-weight: bold; padding-left: .3mm; padding-right: .3mm; }
+.customer .stamp-space img { width: 35mm; }
+.customer .totals-panel { display: flex; flex-direction: column; }
+.customer .band { font-weight: bold; }
+.customer .totals-table { flex: 1; height: 100%; }
+.customer .totals-table th, .customer .totals-table td { vertical-align: middle; padding: .9mm 1.4mm; }
+.customer .totals-table .group-start > * { padding-top: 9mm; border-top: .25mm solid #111; }
+.customer .totals-table .total-due > * { padding-top: 1.7mm; }
+.customer .totals-table .after-due > * { border-top: 0; font-weight: bold; }
+.charge-note { font-size: 6pt; margin-top: .7mm; text-align: right; }
+.header-hs-code { display: block; }
+.empty-cell { height: 5mm; }
+
+@media print {
+  html, body { background: #fff; }
+  body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet { width: 194mm; margin: 0; }
+  .lower-copies { break-inside: avoid; page-break-inside: avoid; }
+}
+
+.bank-table .bank-name-cell { text-align: left; }
+.bank-table .bank-title-cell, .bank-table .bank-reference { text-align: center; }
+
+.customer .bank-table td { line-height: 1.4; padding-top: 1.2mm; padding-bottom: 1.2mm; }
+
+.receipt-details td, .receipt-details th { padding-top: 2.6mm; padding-bottom: 2.6mm; }

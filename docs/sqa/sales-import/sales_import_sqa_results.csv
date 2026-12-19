@@ -1,0 +1,326 @@
+id,status,evidence
+NAV-001,PASS,"purchase-import-uploader.tsx SALE_TYPES lists sale_invoice, sale_order, delivery_challan, sale_quotation; useState default sale_invoice (line 65)."
+NAV-002,PASS,"purchase-import-uploader.tsx PURCHASE_TYPES lists purchase_invoice, purchase_order, goods_receipt; default purchase_invoice (line 65)."
+NAV-003,PASS,sales/import/[id]/page.tsx and purchases/import/[id]/page.tsx call notFound() when getPurchaseImportReviewContext module mismatches route side.
+NAV-004,PASS,No src/app upload-invoice route; nav.ts links Import document to /sales/import and /purchases/import only (obsolete standalone path absent from product nav).
+NAV-005,PASS,"nav.ts Sales group: /sales/import is first child, above /docs/sale_quotation."
+NAV-006,PASS,nav.ts Purchases group: /purchases/import is first child under Purchases.
+NAV-007,PASS,constants.ts PURCHASE_IMPORT_TYPES + SALE_IMPORT_TYPES only; uploadPurchaseImport rejects unknown types via isDocumentImportType.
+NAV-008,PASS,run-spreadsheet-import.ts saveDocument always type sale_invoice regardless of UI documentType card.
+NAV-009,PASS,sales/import/page.tsx ImportWorkflow step=1; purchase-import-review.tsx ImportWorkflow step 2 or 3 (desktop AppHeaderSlot + md:hidden).
+NAV-010,PASS,Spreadsheet job stays on import page; sales/import/page.tsx always ImportWorkflow step=1 (no review route for sheets).
+NAV-011,PASS,Uploader uses t(instructions.sales|purchase.importPdf); purchase-import-review.tsx copy is hardcoded English (matches contract).
+NAV-012,PASS,[id]/pages server-fetch getPurchaseImportReviewContext(id) on load; no client-only navigation memory required.
+UP-001,PASS,purchase-import-uploader.tsx Extract/Import disabled when !file; extract() returns immediately if !file.
+UP-002,PASS,"Client and server both use MAX_PURCHASE_PDF_BYTES = 6 * 1024 * 1024 (constants.ts, uploadPurchaseImport, selectFile)."
+UP-003,PASS,uploadPurchaseImport throws if file.size > MAX_PURCHASE_PDF_BYTES before db.create; no extraction call on oversize.
+UP-004,PASS,"Sheet limit aligned: client selectFile uses 2*1024*1024; server saleSheetTooLarge uses SALE_SHEET_MAX_BYTES = 2*1024*1024 (limits.ts, limits.test.ts)."
+UP-005,PASS,Purchase module: spreadsheets fail resolvePurchaseImportMimeType; uploadPurchaseImport rejects non PDF/image MIME with no sheet API on purchase side.
+UP-006,PASS,Client selectFile rejects !next.size; server uploadPurchaseImport and runSaleInvoiceSpreadsheetImport reject empty file.size.
+UP-007,PASS,resolvePurchaseImportMimeType uses extension fallback; invalid bytes fail in extractPurchaseDocument with safe generic error (no trust extension alone for success).
+UP-008,PASS,"source-file.ts accepts PDF JPEG PNG WebP GIF; extract.ts branches image→vision, PDF→text then vision fallback."
+UP-009,PASS,mimeFromFileName lowercases extension (.PDF → application/pdf).
+UP-010,PASS,onDrop: event.dataTransfer.files.length !== 1 sets Choose one file at a time.
+UP-011,PASS,Single file state; Replace triggers file input onChange selectFile(new file).
+UP-012,PASS,Remove calls selectFile(null); footer button disabled when !file.
+UP-013,PASS,File input onChange only runs on selection; canceling OS picker does not clear existing file state.
+UP-014,PASS,sanitizeFileName strips control chars; storagePath uses generated id not raw path segments; API Content-Disposition uses sanitized name.
+UP-015,PASS,UI break-all on file.name; storagePath `${tenantId}/${documentType}/${id}.${extension}` uses UUID id.
+UP-016,PASS,"storagePath always `${tenantId}/${documentType}/${id}.${extension}`; filename sanitized, not used as path segment."
+UP-017,PASS,Footer button label spreadsheet ? Import : Extract (purchase-import-uploader.tsx ~338).
+UP-018,PASS,selectFile/setDocumentType call setHideResult(true) and clear localError; sheet result hidden on new file or type change.
+UP-019,PASS,fieldset disabled while pending/progress; startDocumentImport returns busy if running (document-import-job.ts).
+UP-020,PASS,API runSaleInvoiceSpreadsheetImport and uploadPurchaseImport enforce size limits server-side without UI.
+UP-021,PASS,"Purchase help text now says max 6 MB in English, Roman Urdu, and Arabic-script Urdu. Browser on /purchases/import showed that sentence and no 2 MB copy."
+UP-022,PASS,File size label uses KB below 1 MiB else MB with en-PK formatting (purchase-import-uploader.tsx ~251-253).
+UP-023,PASS,Browse/Replace/remove are Button controls; file input sr-only with aria-label (keyboard operable via buttons).
+EXT-001,PASS,extract.ts runChainForMode uses capability purchase_import_text for readMode text; success sets needs_review + extractedData in uploadPurchaseImport.
+EXT-002,PASS,extract.ts: if text mode countUsableLines < 2 reruns runChainForMode vision.
+EXT-003,PASS,extract.ts: isPurchaseImportImageMime branch calls vision chain only (no PDF text classify).
+EXT-004,PASS,extract.ts throws if resolvePurchaseImportChain empty; uploadPurchaseImport sets extractionStatus failed with message.
+EXT-005,PASS,"extract.ts withWallClock(work(), PURCHASE_IMPORT_EXTRACT_WALL_MS) where EXTRACT_WALL_MS = 45_000."
+EXT-006,PASS,"extractPurchaseDocument catch rethrows user-safe Could not extract this file; failed row keeps fileData, no draft."
+EXT-007,PASS,"retryPurchaseImport decodes row.fileData, same importId, no re-upload required."
+EXT-008,PASS,retryPurchaseImport throws if documentId or extractionStatus linked; tests reject retry on linked import.
+EXT-009,PASS,uploadPurchaseImport creates row extractionStatus processing before extract; retry sets processing.
+EXT-010,PASS,Success path updates extractedData and extractionStatus needs_review (uploadPurchaseImport update).
+EXT-011,PASS,Catch path sets extractionStatus failed and extractionError; documentId stays null.
+EXT-012,PASS,retry flow: processing → needs_review on success or failed on error (retryPurchaseImport).
+EXT-013,PASS,pagesSkippedFor(pageCount) in extract.ts; ImportReviewIssues warns when pagesSkipped > 0.
+EXT-014,PASS,pagesSkipped is 0 when pageCount <= PURCHASE_IMPORT_VISION_MAX_PAGES (15).
+EXT-015,PASS,"hasUsableExtraction false throws usable_extraction_missing → failed extraction, no fabricated lines."
+EXT-016,PASS,validateReviewForSave zod taxRate max 100; confirmImportDraft reviewIssues blocks qty<=0 (purchase-imports.test.ts).
+EXT-017,PASS,"defaultReviewedData partyId null; vendorSuggestionsFromExtraction only offers Use buttons, no auto partyId."
+EXT-018,PASS,getPurchaseImportReviewContext extractionStale when reviewedData.updatedAt < row.updatedAt; saved reviewedData kept.
+EXT-019,PASS,resetPurchaseImportReview replaces reviewedData; dirty reset shows ImportConfirmationDialog before reset.
+EXT-020,PASS,source-viewer.tsx failed preview shows Try again; review form independent of preview state.
+EXT-021,PASS,GET api/purchase-imports/[id]/pdf requires session + sales|purchases.import.view; returns bytes with private cache.
+EXT-022,PASS,extract-status-row.tsx rotates 5 PHASE_KEYS every 2600ms; cosmetic status only.
+REV-001,PASS,reviewIssues blocks without partyId; confirmImportDraft throws Select a customer/vendor.
+REV-002,PASS,ImportDocumentDetails PartySelectField onPartyCreated updates vendors and partyId on tenant-scoped party.
+REV-003,PASS,confirmImportDraft db.party.findFirst where kind matches importPartyKind (customer vs vendor).
+REV-004,PASS,reviewIssues validDate YYYY-MM-DD; confirmImportDraft test rejects 2026-02-30.
+REV-005,PASS,reviewIssues Add at least one line item when lines empty.
+REV-006,PASS,"progressSchema + reviewIssues reject qty<=0, rate<0, tax>100, discount<0 on save/confirm."
+REV-007,PASS,confirmImportDraft revalidates via validateReviewForSave and reviewIssues before saveDocument (tests).
+REV-008,PASS,confirmImportDraft calls saveDocument({ action: draft }); no FBR/post/stock calls in that path.
+REV-009,PASS,confirm uses row.documentType; documentHref/PREFIX map SQ SO DC SI PO GRN PI per DOCUMENT_META.
+REV-010,PASS,confirmImportDraft early-returns linked doc; saveDocument sourceImportId uses purchaseImportDraftId; test repeated confirm same documentId.
+REV-011,PASS,savePurchaseImportReview writes reviewedData + updatedAt to DB.
+REV-012,PASS,ImportReviewActions Save progress disabled when !dirty && savedAt; states Unsaved/Progress saved.
+REV-013,PASS,PurchaseImportReview run() catch sets error message without clearing data or saved fingerprint.
+REV-014,PASS,confirm links import only after saveDocument ok; failed save throws without setting documentId (confirmImportDraft).
+REV-015,PASS,confirmImportDraft passes poNo and deliveryChallanNo into saveDocument from reviewedData.
+REV-016,PASS,confirmImportDraft saveDocument payload omits printFormatId (company default unchanged).
+REV-017,PASS,confirm rejects foreign locationId; saveDocument validates location tenant when provided.
+REV-018,PASS,No locations: location field hidden; confirm allows null locationId (optional unless invalid id forged).
+REV-019,PASS,line-editor.tsx catalogSuggestionsForLine match chips apply catalog on click.
+REV-020,PASS,confirm maps lines with empty itemId/description-only; no mandatory catalog create.
+REV-021,PASS,confirmImportDraft maps taxRate: line.taxRate ?? 18 (0 preserved); test keeps taxRate 0.
+REV-022,PASS,reviewIssues nonblocking warnings when PDF totals differ by > Rs 1; confirm still allowed.
+REV-023,PASS,reviewIssues uses Math.abs difference > 1 for warnings (Rs 1 tolerance).
+REV-024,PASS,ImportReviewIssues jump() scrollIntoView + focus on issue target id.
+REV-025,PASS,useInvoiceNavigationGuard + ImportConfirmationDialog kind leave on dirty sidebar navigation.
+REV-026,PASS,"useInvoiceNavigationGuard: beforeunload, popstate, and navigation traverse handlers for dirty review."
+REV-027,PASS,"confirmImportDraft saveDocument passes partyId, date, locationId, lines, discount, notes, PO/challan."
+REV-028,PASS,docs/[type]/new/page.tsx showGrandTotalInWords = !isSuperadmin(session.role); InvoiceTotals uses amountInWordsCompactPkr when true.
+REV-029,PASS,"Linked import: permissions.readOnly, canConfirm false, confirmImportDraft returns existing document without mutating."
+REV-030,PASS,Review shows Reading your PDF + Check status while extractionStatus processing/pending; usePurchaseImportStatusPoll.
+REV-031,PASS,purchase-import-review.css workspace sticky ImportReviewActions; ImportSourceViewer Sheet on narrow viewports.
+DUP-001,PASS,"findDuplicateImportDocument matches name+size+type linked; UI duplicate section blocks confirm (purchase-imports.ts, purchase-import-review.tsx)."
+DUP-002,PASS,linkToDocumentId path updates import documentId without saveDocument (purchase-imports.ts).
+DUP-003,PASS,duplicateChoice create_new bypasses duplicate guard; saveDocument new draft (purchase-imports.ts).
+DUP-004,PASS,Duplicate query requires extractionStatus linked only (purchase-imports.ts).
+DUP-005,PASS,"link confirm checks existing.type; tenant-scoped db.party/item findFirst (purchase-imports.ts, db.ts)."
+DUP-006,NEEDS DECISION,Link path does not check Document status draft vs posted (purchase-imports.ts).
+DUP-007,PASS,"Each import creates at most one draft. The document id is derived from the company and import id, and a second confirm returns that same draft."
+DUP-008,PASS,Each import may set documentId to same doc; link does not mutate document lines (purchase-imports.ts).
+DUP-009,NEEDS DECISION,Contract/doc: duplicate by filename+size only; false positive risk documented in case.
+DUP-010,NEEDS DECISION,No content hash; renamed identical bytes may not match findDuplicateImportDocument.
+DUP-011,PASS,findDuplicateImportDocument filters documentType (purchase-imports.ts).
+DUP-012,PASS,duplicateChoice/linkToDocumentId saved in reviewedData via savePurchaseImportReview.
+DUP-013,PASS,Missing link target throws Linked document was not found (purchase-imports.ts).
+DUP-014,PASS,run() busy guard prevents double confirm in one session (purchase-import-review.tsx).
+DUP-015,PASS,confirmImportDraft re-runs findDuplicateImportDocument before create (purchase-imports.ts).
+ITEM-001,PASS,purchase-import-review.tsx addLine appends line; line-editor.tsx keys lineKeys[index]; no SKU dedupe.
+ITEM-002,PASS,addLine uses crypto.randomUUID() per line (purchase-import-review.tsx); lines array grows independently.
+ITEM-003,PASS,Independent lines; totals use qty*rate per line (line-editor.tsx); confirm maps all lines (purchase-imports.ts).
+ITEM-004,PASS,No merge by SKU; updateLine patches by index only (purchase-import-review.tsx).
+ITEM-005,PASS,Per-line taxRate stored; lineTotals sums tax per line (document-totals.ts).
+ITEM-006,PASS,selectItem sets itemId per row via matchCatalogItem; no description collapse (purchase-import-review.tsx).
+ITEM-007,PASS,CUSTOM_ITEM_ID lines; confirm keeps all described lines (purchase-imports.ts filter trim only).
+ITEM-008,PASS,removeLine filters by index and lineKeys (purchase-import-review.tsx).
+ITEM-009,PASS,updateLine maps single index; React key lineKeys[index] (line-editor.tsx).
+ITEM-010,PASS,No drag-reorder UI; add/remove rebinding via lineKeys supports insert/delete semantics.
+ITEM-011,PASS,savePurchaseImportReview persists lines array; reload rehydrates lineKeys as initial-{index}.
+ITEM-012,PASS,purchase-imports.test.ts confirms two same itemId lines sent to saveDocument without error.
+ITEM-013,PASS,splitList expands A;A; spreadsheet.test.ts expects 3 lines qty 1+2+3 on one invoice.
+ITEM-014,PASS,Grouping pushes lines onto same invoice (spreadsheet.ts existing.lines.push); test covers separate rows.
+ITEM-015,PASS,readRowLines iterates numbered slots; spreadsheet.test.ts slot1+slot2 lines kept.
+ITEM-016,PASS,run-spreadsheet-import.ts matchItem SKU before name; separate rows stay separate lines.
+ITEM-017,BLOCKED,concurrent addLine during save depends on React timing; busy ref blocks add during run() only.
+ITEM-018,PASS,ensureCatalogItem uses withCatalogWriteLock (catalog-items.ts); dedupes by name/SKU.
+ITEM-019,PASS,addLine defaults qty 1 rate 0 taxRate 18 uom pcs (purchase-import-review.tsx).
+ITEM-020,PASS,matchCatalogItem keeps line.hsCode when set (review-model.ts).
+ITEM-021,PASS,ItemLineCombobox/onDescriptionChange standard text input; no duplicate-SKU guard.
+ITEM-022,PASS,Each combobox onChange scoped to index; separate line state objects.
+ITEM-023,PASS,Combobox treats pasted text as description via onDescriptionChange (line-editor.tsx).
+ITEM-024,PASS,Review combobox does not call splitList; spreadsheet delimiter logic only in spreadsheet.ts.
+ITEM-025,FEATURE NOT IMPLEMENTED,no Copy line control in line-editor.tsx or review.
+ITEM-026,FEATURE NOT IMPLEMENTED,no Paste line control in import review UI.
+ITEM-027,FEATURE NOT IMPLEMENTED,no copy/paste line icons documented or rendered.
+ITEM-028,FEATURE NOT IMPLEMENTED,purchase-import-uploader.tsx has no onPaste handler on drop zone.
+ITEM-029,PASS,removeLine updates lineKeys; addLine new UUID; no SKU-keyed delete.
+ITEM-030,PASS,Per-line uomCode field; no cross-UOM merge in review or confirm.
+ITEM-031,PASS,lineTotals/document-totals.ts used in reviewTotals; fractional math consistent.
+ITEM-032,PASS,No max line count in review; array map rendering only.
+MATH-001,PASS,lineTotals: subtotal 200 tax 36 grand 236 for qty2 rate100 tax18 (document-totals.ts).
+MATH-002,PASS,reviewIssues allows rate>=0; line value 0 when rate 0 (review-model.ts).
+MATH-003,PASS,zod taxRate 0-100; confirm uses line.taxRate ?? 18 preserving 0 (purchase-imports.ts).
+MATH-004,PASS,zod max(100) and reviewIssues taxRate>100 blocker (review-model.ts).
+MATH-005,PASS,reviewTotals calls lineTotals with header discount (review-model.ts).
+MATH-006,NEEDS DECISION,Import review lacks headerDiscountExceedsSubtotal; lineTotals allows negative grandTotal (document-totals.ts).
+MATH-007,PASS,zod .finite() on amounts rejects non-finite before save (review-model.ts).
+MATH-008,PASS,ImportNumberInput accepts decimals; qty stored as number (number-input.tsx).
+MATH-009,PASS,Shared lineTotals without extra rounding layers in review (review-model.ts).
+MATH-010,PASS,validateReviewForSave zod safeParse rejects NaN/Infinity (review-model.ts).
+MATH-011,PASS,Arabic-Indic and Eastern Arabic digits in import amount fields are rewritten to Western digits before the value is stored.
+MATH-012,PASS,reviewIssues warns when |computed-source|>1 Rs (review-model.ts).
+SHT-001,PASS,saleInvoiceSheetTemplateCsv/SALE_INVOICE_SHEET_HEADERS + uploader download sale-invoice-import-template.csv.
+SHT-002,PASS,EXAMPLE_CUSTOMER/example item skip; spreadsheet.test.ts sample row skipped.
+SHT-003,PASS,parseSaleInvoiceSheet + runSaleInvoiceSpreadsheetImport saveDocument draft sale_invoice.
+SHT-004,PASS,Same parseSaleInvoiceSheet for CSV and XLSX matrix paths (run-spreadsheet-import.ts).
+SHT-005,PASS,matrixFromXlsx uses worksheets[0] only (run-spreadsheet-import.ts).
+SHT-006,PASS,SALE_INVOICE_SHEET_MAX_ROWS=200 allows parse then per-invoice save.
+SHT-007,PASS,dataRows>200 returns ok:false before run saves (spreadsheet.ts).
+SHT-008,PASS,Missing REQUIRED_HEADERS returns descriptive ok:false (spreadsheet.ts).
+SHT-009,PASS,readRowLines/note skips row when item/qty/rate invalid.
+SHT-010,PASS,sameBuyer+date merges lines; sheetRows share invoiceIndex (spreadsheet.ts).
+SHT-011,PASS,sameBuyer case-insensitive when no NTN (sameBuyer in spreadsheet.ts).
+SHT-012,PASS,NTN mismatch prevents sameBuyer merge; runner skips name collision.
+SHT-013,PASS,sameBuyer false when only one side has NTN (spreadsheet.ts).
+SHT-014,PASS,Different dates create separate invoices (invoices.find date match).
+SHT-015,PASS,continuation blank name/NTN uses previous buyer (spreadsheet.ts).
+SHT-016,PASS,continuation without previous skipped with message.
+SHT-017,PASS,Blank name copies name from prior NTN row (spreadsheet.ts).
+SHT-018,PASS,Unknown NTN blank name skipped missing first-row buyer.
+SHT-019,PASS,trim().toLowerCase() on names in sameBuyer (spreadsheet.ts).
+SHT-020,PASS,splitList ; and |; spreadsheet.test.ts parallel lists.
+SHT-021,PASS,splitList supports | delimiter (spreadsheet.ts).
+SHT-022,PASS,Cardinality error when list lengths differ (readRowLines).
+SHT-023,PASS,Numbered slots via header regex slot numbers (spreadsheet.ts).
+SHT-024,PASS,spreadsheet.test.ts mixed list+column slots -> 4 lines.
+SHT-025,PASS,spreadsheet.test.ts repeated SKU separate lines + lineTotals 872.
+SHT-026,PASS,Contract + run-spreadsheet-import: no duplicate sheet check; each run saves new drafts.
+SHT-027,PASS,Per-invoice try/continue; failed emit does not rollback prior saves (run-spreadsheet-import.ts).
+SHT-028,PASS,"Document_tenant_type_number_uidx is on the dev database. saveDocument retries a clashing number up to 25 times."
+SHT-029,PASS,db tenant auto-scope on party/item queries (db.ts tenant-scope).
+SHT-030,PASS,validateNtn failure skips invoice (run-spreadsheet-import.ts).
+SHT-031,PASS,validateNtn accepts configured shapes (format.ts via runner).
+SHT-032,PASS,Customer name exists different NTN -> skip message (runner).
+SHT-033,PASS,createParty once per invoice when no matchCustomer.
+SHT-034,PASS,matchItem SKU before name (run-spreadsheet-import.ts).
+SHT-035,PASS,matchItem name fallback when SKU blank.
+SHT-036,PASS,No catalog create on miss; description from sheet line.
+SHT-037,PASS,saveDocument action draft only; no FBR/stock calls in runner.
+SHT-038,PASS,Invalid qty/rate/tax returns row error; invoice not added.
+SHT-039,PASS,taxCell 0 parses; default 18 only when blank (readRowLines).
+SHT-040,PASS,Merge uses first nonzero discount via !existing.discount guard (spreadsheet.ts).
+SHT-041,PASS,First nonempty PO/challan/notes on merge (spreadsheet.ts).
+SHT-042,PASS,parseInvoiceDate ISO yyyy-mm-dd UTC validation.
+SHT-043,PASS,parseInvoiceDate d/m/yyyy and d-m-yyyy local order.
+SHT-044,PASS,Invalid calendar returns empty date -> skip.
+SHT-045,PASS,excelCellText formats Date cells (run-spreadsheet-import.ts).
+SHT-046,PASS,Blank tax defaults 18; blank unit defaults pcs (readRowLines).
+SHT-047,PASS,ALLOWED_UNITS set pcs kg ltr mts ctn.
+SHT-048,PASS,!invoices.length && !skipped -> ok:false no invoice rows.
+SHT-049,PASS,ok:true with empty created when all rows skipped.
+SHT-050,PASS,Row-level note on parse failure; no partial lines for failed row.
+SHT-051,PASS,Blank rows ignored in dataRows count (spreadsheet.ts).
+SHT-052,PASS,HEADER_FIELDS/LINE_FIELDS alias mapping (spreadsheet.ts).
+SHT-053,PASS,A second unnumbered Qty column is rejected before any invoice is created.
+SHT-054,PASS,parseCsv stripUtf8Bom; UTF-8 cells preserved.
+SHT-055,PASS,parseCsvMatrix quoted fields/newlines (tabular-file.ts).
+SHT-056,PASS,Several items on one row are separated with |. A semicolon stays inside the item name.
+SHT-057,PASS,exceljs reads cached values; stripFormulaGuard on CSV cells.
+SHT-058,PASS,Job state in sales-import job provider (in-memory while SPA navigates).
+SHT-059,PASS,Contract: refresh drops in-memory job; drafts already saved remain.
+SHT-060,PASS,sheetRows one per input row; invoiceIndex links grouping (spreadsheet.ts).
+SHT-061,PASS,setHideResult(true) on document type change (purchase-import-uploader.tsx).
+SHT-062,PASS,"locationId may be undefined/null when no locations (run-spreadsheet-import.ts, documents.ts)."
+SHT-063,PASS,parseWesternNumber/stripFormulaGuard; excelCellText string for SKUs.
+SHT-064,PASS,isSalesSpreadsheetName lowercases extension.
+JOB-001,PASS,"startDocumentImport returns {ok:false,reason:busy} when module-level running is true (src/components/sales-import/document-import-job.ts:75-76); uploader surfaces instructions.sales.background.busy (purchase-import-uploader.tsx:135-137)."
+JOB-002,PASS,"Single-job lock is in-memory only (running/job in document-import-job.ts:34-37,75-77); no cross-tab shared storage—matches contract limitation; server confirm uses purchaseImportDraftId idempotency (src/lib/purchase-import/draft-identity.ts, src/actions/documents.ts:255-261)."
+JOB-003,PASS,runFile continues after navigation via uploadPurchaseImport server action (document-import-job.ts:120-142); corner card uses reviewHref Open (document-import-popup.tsx:72-78).
+JOB-004,PASS,"runSheet keeps fetch/NDJSON reader alive off-page (document-import-job.ts:145-196); popup shows making progress (document-import-popup.tsx:42-44,63-68)."
+JOB-005,PASS,"NDJSON lines parsed and reduced via reduceSaleSheetEvent; unit tests cover extracted/making/saved/failed/complete (src/lib/sales-import/job-state.ts:22-55, job-state.test.ts)."
+JOB-006,PASS,A spreadsheet stream that ends before a complete or error event is marked failed. The message says invoices already created are saved.
+JOB-007,PASS,"Spreadsheet route emits {type:error,message} from Error.message only (src/app/api/sales-import/spreadsheet/route.ts:17-19); no stack in NDJSON."
+JOB-008,PASS,"Progress bar max uses job.total from making events; total set from extracted invoiceCount not row count (job-state.ts:23-28,32; document-import-popup.tsx:66-67)."
+JOB-009,PASS,created and issues from state.rows via countSheetIssues (document-import-job.ts:166-167; job-state.ts:57-59).
+JOB-010,PASS,Popup returns null when pathname === job.returnHref (document-import-popup.tsx:28).
+JOB-011,PASS,hideDocumentImportPopup sets popupHidden only; does not abort fetch (document-import-job.ts:70-73).
+JOB-012,PASS,Popup offsets for collectionsOpen and offsetBottom superadmin bar (document-import-popup.tsx:55-56; app-shell.tsx:406-407).
+JOB-013,BLOCKED,"Race at navigation/completion needs timed browser harness; client uses autoOpen + pathname (document-import-job.ts:123-126, purchase-import-uploader.tsx:84-88)."
+JOB-014,BLOCKED,Irregular chunk/UTF-8 split testing needs stubbed stream harness; parser is line-based JSON.parse (document-import-job.ts:171-182).
+JOB-015,BLOCKED,Transport-close vs complete-event ordering needs controlled stream stub.
+JOB-016,PASS,Extract status interval cleared on unmount when active false (src/components/purchase-import/extract-status-row.tsx:32-40).
+ACL-001,PASS,Import pages call requireViewPermissionForPath (sales/import/page.tsx:11); API pdf returns 401 without session (src/app/api/purchase-imports/[id]/pdf/route.ts:16-18).
+ACL-002,PASS,Uploader disabled when !canUpload (sales/import/page.tsx:24); review permissions.canSave/canConfirm/canRetry/readOnly from server (purchase-imports.ts:276-281).
+ACL-003,PASS,"savePurchaseImportReview/confirmImportDraft require sales.import.create + draft-create (purchase-imports.ts:397-398,453-461); upload only needs upload (294)."
+ACL-004,PASS,"confirmImportDraft calls requireRequestPermission(documentActionKey(...,draft-create)) (purchase-imports.ts:461)."
+ACL-005,PASS,runSaleInvoiceSpreadsheetImport requires sales.import.upload and sale_invoice draft-create (run-spreadsheet-import.ts:113-114).
+ACL-006,PASS,Mirror permission map IMPORT_PERMISSIONS purchase/sale (purchase-imports.ts:38-49) used on all purchase-import actions.
+ACL-007,PASS,"Mutations call requireRequestPermission/hasRequestPermission server-side (purchase-imports.ts, run-spreadsheet-import.ts); not UI-only."
+ACL-008,PASS,Permissions resolved per request via resolvePermissionsForRequest (src/lib/permissions/request-access.ts:40-41).
+ACL-009,PASS,db reads use scopedWhere/currentTenantId (src/lib/db.ts:213-217); acting superadmin tenant from session (request-access.ts:37-38)—foreign import id not returned cross-tenant.
+ACL-010,PASS,GET pdf uses db.purchaseDocumentImport.findFirst with tenant scope (pdf/route.ts:22; db.ts scopedWhere).
+ACL-011,PASS,"getPurchaseImportReviewContext/listImports use tenant-scoped db (purchase-imports.ts:142-147,227)."
+ACL-012,PASS,confirm validates party/location/items via scoped db.findFirst (purchase-imports.ts:505-511).
+ACL-013,PASS,uploadPurchaseImport checks importModuleOf(documentType) permission side (purchase-imports.ts:293-294); spreadsheet route is sales-only path.
+ACL-014,PASS,Open draft links to documentHref; document routes enforce normal doc permissions separately from import view (purchase-import-list.tsx:74).
+ACL-015,PASS,"confirm/save/retry re-call requireRequestPermission on each invocation (purchase-imports.ts:394-398,439-461,589-593)."
+ACL-016,PASS,Server actions re-check keys; UI flags from getPurchaseImportReviewContext.permissions only.
+ACL-017,BLOCKED,Session expiry mid-stream needs live auth harness.
+ACL-018,PASS,Mutations are Next.js server actions and POST /api/sales-import/spreadsheet with session cookie; security headers in next.config.ts—no separate CSRF token documented.
+ACL-019,PASS,extractPurchaseDocument maps failures to user-safe message before throw (src/lib/purchase-import/extract.ts:197-200); extractionError stores err.message after that path (purchase-imports.ts:346-351).
+ACL-020,PASS,storagePath `${tenantId}/${documentType}/${id}.${ext}` on create (purchase-imports.ts:312-321); pdf GET requires view permission (pdf/route.ts:29-32).
+DB-001,PASS,"uploadPurchaseImport creates row with fileData, processing status, metadata (purchase-imports.ts:314-331)."
+DB-002,PASS,runSaleInvoiceSpreadsheetImport saves documents only; no purchaseDocumentImport.create (run-spreadsheet-import.ts:104+).
+DB-003,PASS,confirm sets import.documentId to saved draft; draft id deterministic from import via purchaseImportDraftId (purchase-imports.ts:558-566; draft-identity.ts; documents.ts:255).
+DB-004,PASS,linkToDocumentId path sets import.documentId only; does not create second document (purchase-imports.ts:472-496)—matches singular-link contract.
+DB-005,PASS,"insert_document_bundle writes the draft, lines, and import link in one transaction. A missing import rolls the draft back (dev SQL check)."
+DB-006,PASS,retryPurchaseImport rejects linked/documentId (purchase-imports.ts:594-595).
+DB-007,PASS,"Document creates that include lines call insert_document_bundle. Header and lines commit together."
+DB-008,PASS,Party/location/item validated with tenant-scoped db.findFirst (purchase-imports.ts:505-511).
+DB-009,PASS,Import paths call saveDocument action draft only; applyStock on post/fiscalize/offline only (documents.ts:419-422; purchase-imports.ts:551; run-spreadsheet-import.ts:214).
+DB-010,NEEDS DECISION,Sheet import may create customer then fail invoice—no rollback; aligns with SHT-027 partial-success contract vs strict atomicity.
+DB-011,PASS,"Unique index Document_tenant_type_number_uidx rejects a duplicate sale invoice number. The create loop retries."
+DB-012,PASS,"reviewedData.updatedAt on save; extractionStale compares reviewed updatedAt to row.updatedAt (purchase-imports.ts:401-409,255-258)."
+DB-013,PASS,listImports take:100 newest first (purchase-imports.ts:142-147).
+DB-014,PASS,confirm uses saveDocument/preferredDocumentNumber/nextNumber—not extracted documentNumber (purchase-imports.ts:540-551; documents.ts:222-226).
+DB-015,PASS,"List maps pending to Extracting (purchase-import-list.tsx:26-31,55)."
+DB-016,PASS,getPurchaseImportSetupStatus catches missing table message (purchase-imports.ts:168-183).
+DB-017,BLOCKED,Orphan external object cleanup not evidenced; bytes live on PurchaseDocumentImport.fileData row.
+DB-018,PASS,purchaseImportDraftId + findUnique prevents duplicate draft per import; confirm returns existing if documentId set (documents.ts:255-261; purchase-imports.ts:439-448).
+DB-019,BLOCKED,No audit() calls in purchase-imports.ts; app audit requirements need product policy.
+API-001,PASS,uploadPurchaseImport rejects invalid documentType (purchase-imports.ts:290-292); spreadsheet is sales API only.
+API-002,PASS,confirmImportDraft throws Import record not found when missing (purchase-imports.ts:451-452).
+API-003,PASS,pdf route exports GET only (src/app/api/purchase-imports/[id]/pdf/route.ts:12-41).
+API-004,PASS,Spreadsheet POST expects multipart File (run-spreadsheet-import.ts:116-117).
+API-005,PASS,Event types defined in progress.ts; emitted from run-spreadsheet-import.ts and parsed in document-import-job.ts.
+API-006,PASS,Committed drafts persist via saveDocument; client disconnect does not roll back server saves (run-spreadsheet-import.ts:212-235)—list recovery via invoice list per contract.
+API-007,PASS,"GET handlers (pdf, list server components) do not call save/create mutations."
+API-008,PASS,"Review save rejects oversized text: description 500, notes and reference fields 2000, at most 200 lines."
+API-009,PASS,"Unsafe import errors become Import failed (8-char id). Try again. The raw message is logged with that id. Validation text is unchanged."
+API-010,PASS,pdf Cache-Control private (pdf/route.ts:39); NDJSON Cache-Control no-cache (spreadsheet/route.ts:29).
+API-011,PASS,reduceSaleSheetEvent ignores unknown event types except error branch; extra JSON fields tolerated via spread (job-state.ts:22-55).
+API-012,PASS,"upload, retry, and spreadsheet import share a 20-per-minute company limit. The next attempt asks the user to wait a minute."
+SEC-001,PASS,Tenant-scoped db prevents cross-tenant fetch; wrong id returns null/not found (db.ts:213-217; purchase-imports.ts:451).
+SEC-002,PASS,"Filenames rendered as React text (purchase-import-list.tsx:96, purchase-import-review.tsx)—no dangerouslySetInnerHTML in purchase-import components."
+SEC-003,PASS,Extracted descriptions in JSX text nodes (purchase-import/line-editor.tsx); no dangerouslySetInnerHTML under purchase-import/.
+SEC-004,BLOCKED,Prompt-injection outcome requires provider/stub behavioral test.
+SEC-005,PASS,Recent import search filters client-side over loaded rows (purchase-import-list.tsx:53-56)—no raw SQL from search string.
+SEC-006,BLOCKED,Formula injection on future CSV export needs export-path review (document-csv/export.ts).
+SEC-007,BLOCKED,Active PDF content handling needs security test fixture.
+SEC-008,BLOCKED,Decompression bomb limits need runtime/image pipeline test.
+SEC-009,BLOCKED,Zip/macro bomb needs upload fixture test.
+SEC-010,BLOCKED,Control-character CSV cells need import fixture test.
+SEC-011,PASS,pdf served inline with session auth; X-Frame-Options SAMEORIGIN in next.config.ts.
+SEC-012,PASS,Spreadsheet import ignores extra tenant columns; tenant from requireTenantId/session only (run-spreadsheet-import.ts:113+; db scopedWhere).
+LIST-001,PASS,Recent list loads PurchaseDocumentImport via listImports only (purchase-imports.ts:136-147)—sheet jobs do not create import rows.
+LIST-002,PASS,Server take:100 cap (purchase-imports.ts:146); UI shows Latest 100 imports (purchase-import-list.tsx:80).
+LIST-003,PASS,"Client filter matches fileName, partyName, documentNumber, type title (purchase-import-list.tsx:53-56)."
+LIST-004,PASS,Type and status filters AND with search (purchase-import-list.tsx:55).
+LIST-005,PASS,"PLATFORM_DEFAULT_PAGE_SIZE and 15/25/50/100 options (purchase-import-list.tsx:45,89; platform-list-toolbar)."
+LIST-006,PASS,Clear filters resets query/type/filter/page (purchase-import-list.tsx:94).
+LIST-007,PASS,Empty rows shows No imports yet (purchase-import-list.tsx:81).
+LIST-008,PASS,usePurchaseImportStatusPoll polls processing ids every 5s (use-import-status-poll.ts:7-41).
+LIST-009,PASS,canRetry prop from canUpload on page (sales/import/page.tsx:25); failed row Retry gated (purchase-import-list.tsx:75).
+LIST-010,PASS,"Linked rows use documentHref(type,{id,number}) (purchase-import-list.tsx:74)."
+LIST-011,PASS,"Mobile card article mirrors file, type, date, status, action (purchase-import-list.tsx:100)."
+LIST-012,PASS,importedDate uses timeZone Asia/Karachi (purchase-import-list.tsx:34).
+LIST-013,PASS,Search is local filter only—no debounced server polling (purchase-import-list.tsx:53-56).
+LOAD-001,BLOCKED,"Dual-agent confirm race needs synchronized harness; code has idempotent confirm path (purchase-imports.ts:439-448, documents.ts:255-261)."
+LOAD-002,BLOCKED,20-user parallel sheet test; reserveInvoiceNumbers non-atomic (run-spreadsheet-import.ts:89-101).
+LOAD-003,BLOCKED,200-row timing/SLO needs performance run.
+LOAD-004,BLOCKED,"45s wall clock in extract.ts:80-93,PURCHASE_IMPORT_EXTRACT_WALL_MS—needs latency fixture test."
+LOAD-005,BLOCKED,50k catalog combobox needs browser perf test.
+LOAD-006,BLOCKED,List render/N+1 profiling needs runtime measurement.
+LOAD-007,BLOCKED,Throttled network recovery needs browser test.
+LOAD-008,BLOCKED,Provider 429 backoff needs concurrent stub test (invoke.ts has rateLimited flag only).
+LOAD-009,BLOCKED,Worker restart reconciliation needs infra test.
+LOAD-010,BLOCKED,Mobile 100-line edit perf needs device test.
+REG-001,PASS,saveDocument works without sourceImportId; import only passes sourceImportId on confirm (documents.ts:229+).
+REG-002,PASS,"Import creates draft status only; FBR on form.action fiscalize in saveDocument (documents.ts:507-512), not import actions."
+REG-003,PASS,applyStock only when action post/fiscalize/offline (documents.ts:419-422).
+REG-004,PASS,No fiscalize in purchase-imports or run-spreadsheet-import; FBR remains editor post path.
+REG-005,PASS,Masters CSV at /import/masters separate from /sales/import (product doc SALES-AND-PURCHASE-DOCUMENT-UPLOAD.md Related uploads).
+REG-006,PASS,Document line CSV import separate module (document-csv/import.test.ts asserts no sourceImportId).
+REG-007,PASS,Collections uses collections-import-runner; separate from document-import-job (document-import-popup.tsx:19-20).
+REG-008,PASS,Import types exclude sale_return/nontax (constants.ts SALE_IMPORT_TYPES); manual routes unchanged.
+REG-009,PASS,insight-facts uses filterPurchaseSideImports for purchase import rows (insight-facts.ts:109).
+REG-010,PASS,Notes fallback Imported from fileName on confirm and sheet (purchase-imports.ts:548; run-spreadsheet-import.ts:221).
+REG-011,BLOCKED,Manual editor duplicate-line regression needs editor test outside import audit scope.
+REG-012,PASS,Import keys isolated in permissions catalog sales.import.* / purchases.import.* (catalog.ts:217-275).

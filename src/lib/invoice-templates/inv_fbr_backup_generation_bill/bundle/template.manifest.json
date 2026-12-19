@@ -1,0 +1,804 @@
+{
+  "key": "inv_fbr_backup_generation_bill",
+  "label": "Backup generation bill",
+  "version": "1.0.0",
+  "variables": [
+    {
+      "path": "seller.name",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.name"
+    },
+    {
+      "path": "seller.ntn",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.ntn"
+    },
+    {
+      "path": "seller.strn",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.strn"
+    },
+    {
+      "path": "seller.address",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.address"
+    },
+    {
+      "path": "seller.province",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.province"
+    },
+    {
+      "path": "seller.logoUrl",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.logoUrl"
+    },
+    {
+      "path": "seller.customerServicePhones",
+      "type": "array",
+      "itemType": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.customerServicePhones"
+    },
+    {
+      "path": "seller.complaintEmails",
+      "type": "array",
+      "itemType": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.complaintEmails"
+    },
+    {
+      "path": "buyer.name",
+      "type": "string",
+      "required": true,
+      "source": "party",
+      "from": "party.name"
+    },
+    {
+      "path": "buyer.cnicOrNtn",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.cnicOrNtn"
+    },
+    {
+      "path": "buyer.address",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.address"
+    },
+    {
+      "path": "buyer.tariffCategory",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.tariffCategory"
+    },
+    {
+      "path": "doc.number",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "Assigned by the document numbering service; SI-0024 is the supplied example."
+    },
+    {
+      "path": "doc.date",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "Invoice creation date; editable by the invoice creator."
+    },
+    {
+      "path": "doc.dueDate",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "doc.date plus company.dueDays; fallback 11 days; editable."
+    },
+    {
+      "path": "doc.billingPeriod",
+      "type": "string",
+      "required": true,
+      "source": "document",
+      "calculation": "Chosen billing month, formatted MMM-YY before rendering."
+    },
+    {
+      "path": "doc.readingDate",
+      "type": "string",
+      "required": true,
+      "source": "document"
+    },
+    {
+      "path": "doc.fbrInvoiceNumber",
+      "type": "string",
+      "required": false,
+      "source": "fbr",
+      "from": "doc.fbrResponse.invoiceNumber"
+    },
+    {
+      "path": "doc.fbrQrDataUrl",
+      "type": "string",
+      "required": false,
+      "source": "calculated",
+      "calculation": "Generate a version-2 PNG QR encoding the exact doc.fbrInvoiceNumber, then supply its PNG data URL.",
+      "constraints": {
+        "format": "png-data-url",
+        "qrVersion": 2,
+        "matrixModules": 25,
+        "quietZoneModules": 4,
+        "payloadFrom": "doc.fbrInvoiceNumber",
+        "printWidthMm": 25.4,
+        "printHeightMm": 25.4
+      }
+    },
+    {
+      "path": "meter.number",
+      "type": "string",
+      "required": true,
+      "source": "party",
+      "from": "party.meter.number"
+    },
+    {
+      "path": "meter.type",
+      "type": "string",
+      "required": false,
+      "source": "party",
+      "from": "party.meter.type"
+    },
+    {
+      "path": "meter.previousReading",
+      "type": "string",
+      "required": true,
+      "source": "party",
+      "from": "party.meter.previousReading"
+    },
+    {
+      "path": "meter.currentReading",
+      "type": "string",
+      "required": true,
+      "source": "document"
+    },
+    {
+      "path": "meter.consumedUnits",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Current reading minus previous reading. Validate nonnegative; rollover/replacement must be handled upstream."
+    },
+    {
+      "path": "lines",
+      "type": "array",
+      "required": true,
+      "source": "document"
+    },
+    {
+      "path": "lines.description",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.electricity.description"
+    },
+    {
+      "path": "lines.hsCode",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.electricity.hsCode"
+    },
+    {
+      "path": "lines.uom",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.electricity.uom"
+    },
+    {
+      "path": "lines.qty",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Use meter.consumedUnits times meter.multiplier (default 1) for the electricity line; additional line quantities are entered in the line editor."
+    },
+    {
+      "path": "lines.rate",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.electricity.rate"
+    },
+    {
+      "path": "lines.valueExSt",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Quantity times rate using the company rounding policy, or an authoritative imported value."
+    },
+    {
+      "path": "lines.taxRate",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.electricity.taxRate"
+    },
+    {
+      "path": "lines.salesTax",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Apply the company tax configuration to valueExSt, or use an authoritative imported amount."
+    },
+    {
+      "path": "lines.total",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "valueExSt plus salesTax using the company rounding policy."
+    },
+    {
+      "path": "totals.energyCharges",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Sum lines.valueExSt."
+    },
+    {
+      "path": "totals.gstAmount",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "Sum lines.salesTax."
+    },
+    {
+      "path": "totals.extraTax",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.incomeTax",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.currentBill",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "energyCharges + gstAmount + extraTax + furtherTax + incomeTax."
+    },
+    {
+      "path": "totals.arrears",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.adjustment",
+      "type": "string",
+      "required": false,
+      "source": "document"
+    },
+    {
+      "path": "totals.totalPayable",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "currentBill + arrears + adjustment. A negative adjustment reduces the balance."
+    },
+    {
+      "path": "totals.lateSurcharge",
+      "type": "string",
+      "required": false,
+      "source": "document",
+      "calculation": "Use doc.calculatedLateSurcharge from the company surcharge policy, otherwise enter it. No percentage is assumed."
+    },
+    {
+      "path": "totals.payableAfterDueDate",
+      "type": "string",
+      "required": true,
+      "source": "calculated",
+      "calculation": "totalPayable + lateSurcharge."
+    },
+    {
+      "path": "totals.amountInWords",
+      "type": "string",
+      "required": false,
+      "source": "calculated",
+      "calculation": "Convert totalPayable using the company locale, or leave empty when unavailable."
+    },
+    {
+      "path": "bank.accounts",
+      "type": "array",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts",
+      "fallback": "defaults.bank.accounts"
+    },
+    {
+      "path": "bank.accounts.bankName",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.bankName"
+    },
+    {
+      "path": "bank.accounts.accountTitle",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.accountTitle"
+    },
+    {
+      "path": "bank.accounts.branchCode",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.branchCode"
+    },
+    {
+      "path": "bank.accounts.accountNo",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.bank.accounts.accountNo"
+    },
+    {
+      "path": "bank.accounts.iban",
+      "type": "string",
+      "required": true,
+      "source": "company",
+      "from": "company.bank.accounts.iban"
+    },
+    {
+      "path": "payment.note",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.payment.note",
+      "fallback": "defaults.payment.note"
+    },
+    {
+      "path": "payment.disclaimer",
+      "type": "string",
+      "required": false,
+      "source": "company",
+      "from": "company.payment.disclaimer",
+      "fallback": "defaults.payment.disclaimer"
+    }
+  ],
+  "lists": [
+    {
+      "path": "lines",
+      "fields": [
+        "description",
+        "hsCode",
+        "uom",
+        "qty",
+        "rate",
+        "valueExSt",
+        "taxRate",
+        "salesTax",
+        "total"
+      ]
+    },
+    {
+      "path": "bank.accounts",
+      "fields": [
+        "bankName",
+        "accountTitle",
+        "branchCode",
+        "accountNo",
+        "iban"
+      ]
+    },
+    {
+      "path": "seller.customerServicePhones",
+      "itemType": "string",
+      "fields": []
+    },
+    {
+      "path": "seller.complaintEmails",
+      "itemType": "string",
+      "fields": []
+    }
+  ],
+  "inputs": [
+    {
+      "key": "doc.date",
+      "label": "Issue date",
+      "control": "date",
+      "required": true,
+      "section": "bill",
+      "auto": {
+        "from": "doc.creationDate"
+      }
+    },
+    {
+      "key": "doc.billingPeriod",
+      "label": "Billing period",
+      "control": "month",
+      "required": true,
+      "section": "bill"
+    },
+    {
+      "key": "doc.dueDate",
+      "label": "Due date",
+      "control": "date",
+      "required": true,
+      "section": "bill",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "doc.date",
+        "addDays": 15,
+        "companySetting": "dueDays"
+      }
+    },
+    {
+      "key": "doc.number",
+      "label": "Invoice number",
+      "control": "text",
+      "required": false,
+      "section": "bill"
+    },
+    {
+      "key": "doc.readingDate",
+      "label": "Reading date",
+      "control": "date",
+      "required": true,
+      "section": "meter"
+    },
+    {
+      "key": "meter.number",
+      "label": "Meter number",
+      "control": "text",
+      "required": true,
+      "section": "meter",
+      "auto": {
+        "from": "party.meter.number"
+      }
+    },
+    {
+      "key": "meter.multiplier",
+      "label": "Multiplying factor",
+      "control": "number",
+      "required": false,
+      "section": "meter",
+      "default": 1
+    },
+    {
+      "key": "meter.type",
+      "label": "Category",
+      "control": "select",
+      "optionsFrom": "invoiceCategories",
+      "required": false,
+      "section": "meter",
+      "auto": {
+        "from": "party.tariffCategory"
+      }
+    },
+    {
+      "key": "meter.previousReading",
+      "label": "Previous reading",
+      "control": "number",
+      "required": true,
+      "section": "meter",
+      "auto": {
+        "from": "party.meter.previousReading"
+      }
+    },
+    {
+      "key": "meter.currentReading",
+      "label": "Current reading",
+      "control": "number",
+      "required": true,
+      "section": "meter"
+    },
+    {
+      "key": "lines.qty",
+      "label": "Quantity",
+      "control": "number",
+      "required": true,
+      "section": "meter",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "doc.calculatedLine.qty"
+      },
+      "alwaysVisible": true
+    },
+    {
+      "key": "lines.description",
+      "label": "Description",
+      "control": "text",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.description"
+      }
+    },
+    {
+      "key": "lines.hsCode",
+      "label": "HS code",
+      "control": "text",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.hsCode"
+      }
+    },
+    {
+      "key": "lines.uom",
+      "label": "Unit of measure",
+      "control": "text",
+      "required": false,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.uom"
+      }
+    },
+    {
+      "key": "lines.taxRate",
+      "label": "Sales tax rate",
+      "control": "number",
+      "required": false,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "company.electricity.taxRate"
+      }
+    },
+    {
+      "key": "lines.valueExSt",
+      "label": "Value excluding sales tax",
+      "control": "money",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "default": 0,
+      "alwaysVisible": true
+    },
+    {
+      "key": "lines.salesTax",
+      "label": "Sales tax",
+      "control": "money",
+      "required": true,
+      "section": "charges",
+      "repeatFor": "lines",
+      "auto": {
+        "from": "doc.calculatedLine.salesTax"
+      },
+      "alwaysVisible": true
+    },
+    {
+      "key": "totals.extraTax",
+      "label": "Extra tax",
+      "control": "money",
+      "required": false,
+      "section": "charges",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "doc.calculatedExtraTax"
+      }
+    },
+    {
+      "key": "totals.furtherTax",
+      "label": "Further tax",
+      "control": "money",
+      "required": false,
+      "section": "charges",
+      "auto": {
+        "from": "company.furtherTax"
+      },
+      "alwaysVisible": true
+    },
+    {
+      "key": "totals.incomeTax",
+      "label": "Income tax",
+      "control": "money",
+      "required": false,
+      "section": "charges",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "doc.calculatedIncomeTax"
+      }
+    },
+    {
+      "key": "totals.arrears",
+      "label": "Arrears",
+      "control": "money",
+      "required": false,
+      "section": "amounts",
+      "default": 0
+    },
+    {
+      "key": "totals.adjustment",
+      "label": "Adjustment",
+      "control": "money",
+      "required": false,
+      "section": "amounts",
+      "default": 0
+    },
+    {
+      "key": "doc.dueDays",
+      "label": "Due days",
+      "control": "number",
+      "required": false,
+      "section": "bill",
+      "auto": {
+        "from": "company.dueDays"
+      }
+    },
+    {
+      "key": "totals.lateSurcharge",
+      "label": "Late payment surcharge",
+      "control": "money",
+      "required": false,
+      "section": "amounts",
+      "computed": true,
+      "auto": {
+        "from": "doc.calculatedLateSurcharge"
+      }
+    },
+    {
+      "key": "advance.bf",
+      "label": "Advance b/f",
+      "control": "number",
+      "required": false,
+      "section": "meter",
+      "default": 0
+    },
+    {
+      "key": "advance.cf",
+      "label": "Advance c/f",
+      "control": "number",
+      "required": false,
+      "section": "meter",
+      "default": 0
+    },
+    {
+      "key": "advance.unitsBf",
+      "label": "Units b/f",
+      "control": "number",
+      "required": false,
+      "section": "meter",
+      "default": 0
+    },
+    {
+      "key": "totals.adminFee",
+      "label": "Administrative fee (PKR)",
+      "control": "money",
+      "required": false,
+      "section": "meter",
+      "alwaysVisible": true,
+      "auto": {
+        "from": "company.adminFee"
+      }
+    },
+    {
+      "key": "history.0.month",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.0.month" },
+      "label": "History 1 month - year",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.0.pending",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.0.pending" },
+      "label": "History 1 pending (PKR)",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.0.units",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.0.units" },
+      "label": "History 1 units (kWh)",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.1.month",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.1.month" },
+      "label": "History 2 month - year",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.1.pending",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.1.pending" },
+      "label": "History 2 pending (PKR)",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.1.units",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.1.units" },
+      "label": "History 2 units (kWh)",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.2.month",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.2.month" },
+      "label": "History 3 month - year",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.2.pending",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.2.pending" },
+      "label": "History 3 pending (PKR)",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    },
+    {
+      "key": "history.2.units",
+      "alwaysVisible": true,
+      "auto": { "from": "party.history.2.units" },
+      "label": "History 3 units (kWh)",
+      "control": "text",
+      "required": false,
+      "section": "meter"
+    }
+  ],
+  "editableByCompany": [
+    "bank.accounts",
+    "seller.customerServicePhones",
+    "seller.complaintEmails",
+    "payment.note",
+    "payment.disclaimer"
+  ],
+  "defaults": {
+    "bank.accounts": [
+      {
+        "bankName": "Bank Al Habib Limited",
+        "accountTitle": "CDC - Trustee Lake City Mall Islamic Rental REIT",
+        "branchCode": "5001",
+        "accountNo": "5001-1865-0308-8401-7",
+        "iban": "PK19BAHL5001186503088401"
+      }
+    ],
+    "payment.note": "Please share deposit slip / ATM slip / Internet banking screen shot on Emails mentioned above",
+    "payment.disclaimer": "Lake City Mall Islamic Rental REIT and its Management has no nexus whatsoever with the attach advertisement (if any), hence can not be held responsible for any claim",
+    "seller.logoUrl": "assets/logo-lake-city.png"
+  },
+  "assets": [
+    "assets/logo-lake-city.png",
+    "assets/logo-fbr.png",
+    "assets/customer-service.png",
+    "assets/bank-stamp.png"
+  ]
+}

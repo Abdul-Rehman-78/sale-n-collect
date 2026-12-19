@@ -1,0 +1,212 @@
+/* Customizable 12-column widget dashboard grid */
+
+.dash-grid-root {
+  --dash-row-h: 76px;
+  --dash-gap: 16px;
+  position: relative;
+}
+
+.dash-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: var(--dash-row-h);
+  gap: var(--dash-gap);
+  position: relative;
+}
+
+.dash-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: var(--dash-row-h);
+  gap: var(--dash-gap);
+  position: relative;
+}
+
+/* Subtle cell guide matrix shown behind widgets in Customize mode */
+.dash-grid-guide {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: var(--dash-row-h);
+  gap: var(--dash-gap);
+  z-index: 0;
+}
+
+.dash-grid-guide-cell {
+  border-radius: 16px;
+  border: 1px dashed color-mix(in oklab, var(--color-ink) 10%, transparent);
+  background: color-mix(in oklab, var(--card) 35%, transparent);
+}
+
+.dark .dash-grid-guide-cell {
+  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Container-aware widget card surface */
+.dash-widget-card {
+  container-type: size;
+  container-name: widget;
+  border-radius: var(--radius-card);
+  box-shadow:
+    0 1px 2px rgba(19, 19, 19, 0.04),
+    0 0 0 1px var(--color-border-subtle);
+  transition-property: box-shadow, transform, opacity, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* On mobile stacked cards, measure inline-size only so card height fits content without clipping or dead voids */
+.dash-widget-card[data-mobile="true"] {
+  container-type: inline-size;
+  height: auto;
+}
+
+/* Paired 2-up mobile KPI cards stretch to match each other's row height */
+.dash-widget-card[data-mobile="true"][data-mobile-compact="true"] {
+  height: 100%;
+}
+
+.dark .dash-widget-card {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.35),
+    0 0 0 1px var(--color-border-subtle);
+}
+
+.dash-widget-card[data-interactive="true"]:hover {
+  box-shadow:
+    0 6px 18px -4px rgba(19, 19, 19, 0.08),
+    0 0 0 1px color-mix(in oklab, var(--color-ink) 14%, var(--color-border-subtle));
+}
+
+.dark .dash-widget-card[data-interactive="true"]:hover {
+  box-shadow:
+    0 8px 20px -4px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.dash-widget-card[data-editing="true"] {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+
+.dash-widget-card[data-editing="true"]:hover {
+  box-shadow:
+    0 8px 20px -6px rgba(39, 75, 63, 0.16),
+    0 0 0 1.5px color-mix(in oklab, var(--color-forest) 50%, transparent);
+}
+
+.dash-widget-card[data-dragging="true"] {
+  cursor: grabbing;
+  z-index: 40;
+  box-shadow:
+    0 24px 48px -12px rgba(19, 19, 19, 0.24),
+    0 0 0 2px var(--color-forest);
+  will-change: transform;
+}
+
+.dash-widget-card[data-resizing="true"] {
+  z-index: 40;
+  box-shadow:
+    0 18px 36px -10px rgba(39, 75, 63, 0.22),
+    0 0 0 2px var(--color-forest);
+}
+
+.dash-widget-card[data-highlighted="true"] {
+  box-shadow:
+    0 10px 26px -6px rgba(39, 75, 63, 0.26),
+    0 0 0 2px var(--color-forest);
+}
+
+/* Drop / resize ghost footprint */
+.dash-grid-ghost {
+  border-radius: var(--radius-card);
+  border: 2px dashed color-mix(in oklab, var(--color-forest) 55%, transparent);
+  background: color-mix(in oklab, var(--color-lime) 24%, transparent);
+  pointer-events: none;
+  z-index: 5;
+  transition-property: opacity, transform;
+  transition-duration: 140ms;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.dark .dash-grid-ghost {
+  border-color: color-mix(in oklab, var(--color-lime) 55%, transparent);
+  background: color-mix(in oklab, var(--color-forest) 26%, transparent);
+}
+
+/* Extended 40x40px hit areas on compact widget controls */
+.dash-hit-40 {
+  position: relative;
+}
+
+.dash-hit-40::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  min-width: 40px;
+  min-height: 40px;
+}
+
+/* Corner resize grip */
+.dash-resize-handle {
+  position: absolute;
+  inset-inline-end: 2px;
+  inset-block-end: 2px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 5px;
+  cursor: nwse-resize;
+  z-index: 20;
+  touch-action: none;
+}
+
+[dir="rtl"] .dash-resize-handle {
+  cursor: nesw-resize;
+}
+
+.dash-resize-handle::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+/* Sticky edit dock (frosted glass) */
+.dash-edit-dock {
+  /* Glass (tint + blur) comes from the same utilities as the app header; only the elevation lives here. */
+  box-shadow:
+    0 10px 28px -8px rgba(19, 19, 19, 0.12),
+    0 0 0 1px var(--color-border-subtle);
+}
+
+.dark .dash-edit-dock {
+  box-shadow:
+    0 12px 32px -8px rgba(0, 0, 0, 0.55),
+    0 0 0 1px var(--color-border-subtle);
+}
+
+/* Container-height aware helpers for compact widgets */
+@container widget (max-height: 176px) {
+  .dash-hide-short {
+    display: none;
+  }
+}
+
+@container widget (max-width: 260px) {
+  .dash-hide-narrow {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-widget-card,
+  .dash-grid-ghost {
+    transition: none !important;
+  }
+}

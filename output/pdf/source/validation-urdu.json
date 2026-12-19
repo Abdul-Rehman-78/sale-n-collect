@@ -1,0 +1,26 @@
+{
+  "pages": 4,
+  "format": "A4 portrait",
+  "bytes": 3822424,
+  "size_mb": 3.82,
+  "language": "Urdu",
+  "layout": "RTL; steps and document chain run from right to left",
+  "urdu_logical_unicode_spans": 95,
+  "missing_glyphs": 0,
+  "embedded_fonts": [
+    "/AAAAAA+Inter-Medium",
+    "/AAAAAA+Inter-SemiBold",
+    "/AAAAAA+NotoNaskhArabic-Regular"
+  ],
+  "contact_links": [
+    "https://jadeedx.com",
+    "https://wa.me/923392003691",
+    "https://youtu.be/aJ05oqcElac",
+    "mailto:support@erp.jadeedx.com"
+  ],
+  "layout_bounds": "pass",
+  "pricing": "34,999 Pakistani rupees per year, starting price",
+  "demo_video": "linked",
+  "product_captures": "Urdu UI with fictional Urdu demo data; capture-only translations for legacy labels",
+  "visual_review": "Full-size pages and phone-width previews reviewed"
+}

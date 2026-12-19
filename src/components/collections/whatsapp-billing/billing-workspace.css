@@ -1,0 +1,43 @@
+.billing-workspace { container: billing / inline-size; min-height: 0; }
+.billing-workspace > [data-slot="tabs"] { min-height: 0; }
+.billing-workspace [data-slot="tabs-content"] { min-height: 0; }
+.billing-workspace [data-billing-scroll] { overscroll-behavior: contain; touch-action: pan-y; }
+.billing-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+.billing-tabs .billing-tab { padding-inline: 6px; }
+.billing-tab-icon, .billing-tab-full { display: none; }
+.billing-tab-short { display: inline; }
+.billing-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.billing-metrics > :first-child { grid-column: 1 / -1; }
+.billing-metrics > :not(:first-child) { align-items: center; text-align: center; }
+/* Label, value, caption. The caption track stays even when the hint is blank, so values share one top edge. */
+.billing-kpi {
+  display: grid !important;
+  grid-template-rows: 2rem auto minmax(1rem, auto);
+  align-content: start;
+  align-items: start !important;
+  height: 100%;
+}
+.billing-kpi > :nth-child(2) {
+  line-height: 1;
+  white-space: nowrap;
+}
+.billing-metrics > :not(:first-child).billing-kpi { justify-items: center; }
+@container billing (min-width: 700px) {
+  .billing-tabs { display: flex; width: fit-content; }
+  .billing-tabs .billing-tab { flex: none; padding-inline: 20px; font-size: 14px; }
+  .billing-tab-icon, .billing-tab-full { display: inline; }
+  .billing-tab-short { display: none; }
+}
+@container billing (min-width: 640px) {
+  .billing-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .billing-metrics > :first-child { grid-column: auto; }
+  .billing-metrics > :not(:first-child) { align-items: stretch; text-align: left; }
+  .billing-metrics > :not(:first-child).billing-kpi { justify-items: stretch; }
+}
+.billing-drawer { max-height: 100dvh; }
+.billing-preview { max-width: 400px; margin-inline: auto; }
+.billing-preview > div { border-radius: 18px; }
+.billing-preview [class*="whitespace-pre-line"] { font-size: 13px; line-height: 1.5; }
+@media (prefers-reduced-motion: reduce) {
+  .billing-workspace *, .billing-drawer * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

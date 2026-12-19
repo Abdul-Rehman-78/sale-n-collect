@@ -1,0 +1,122 @@
+#1 · Post · HTTP 200 · 2026-09-25T22:44:59.155Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-25",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "1000000000000",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Unregistered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "0101.2100",
+      "productDescription": "Fabric Processing / Conversion",
+      "rate": "5%",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 8007,
+      "fixedNotifiedValueOrRetailPrice": 0,
+      "salesTaxApplicable": 400.35,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": 0,
+      "furtherTax": 0,
+      "sroScheduleNo": "",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Processing/Conversion of Goods",
+      "sroItemSerialNo": ""
+    }
+  ],
+  "scenarioId": "SN016"
+}
+
+Response
+{
+  "invoiceNumber": "3520114625239DIHJTLMW665705",
+  "dated": "2026-09-26 03:44:17",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "3520114625239DIHJTLMW665705-1",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}
+
+---
+
+#1 · Validate · HTTP 200 · 2026-09-25T22:44:58.202Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-25",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "1000000000000",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Unregistered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "0101.2100",
+      "productDescription": "Fabric Processing / Conversion",
+      "rate": "5%",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 8007,
+      "fixedNotifiedValueOrRetailPrice": 0,
+      "salesTaxApplicable": 400.35,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": 0,
+      "furtherTax": 0,
+      "sroScheduleNo": "",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Processing/Conversion of Goods",
+      "sroItemSerialNo": ""
+    }
+  ],
+  "scenarioId": "SN016"
+}
+
+Response
+{
+  "dated": "2026-09-26 03:42:17",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}

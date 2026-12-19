@@ -1,0 +1,22 @@
+/* First-paint defaults: visible without JS */
+[data-animate] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-reduced [data-animate],
+  .marketing-root [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .marketing-root *,
+  .marketing-root *::before,
+  .marketing-root *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,3 @@
+ALTER TABLE public."Party" ADD COLUMN IF NOT EXISTS "nameUr" text NOT NULL DEFAULT '';
+ALTER TABLE public."Item" ADD COLUMN IF NOT EXISTS "nameUr" text NOT NULL DEFAULT '';
+ALTER TABLE public."DocumentLine" ADD COLUMN IF NOT EXISTS "descriptionUr" text NOT NULL DEFAULT '';

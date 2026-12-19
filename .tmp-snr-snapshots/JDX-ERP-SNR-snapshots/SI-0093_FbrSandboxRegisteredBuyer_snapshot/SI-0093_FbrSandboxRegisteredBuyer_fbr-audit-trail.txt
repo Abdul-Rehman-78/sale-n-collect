@@ -1,0 +1,122 @@
+#1 · Post · HTTP 200 · 2026-09-25T22:29:22.513Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-25",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "2046004",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Registered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "0102.2930",
+      "productDescription": "Exempt Agricultural Produce",
+      "rate": "Exempt",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 700,
+      "fixedNotifiedValueOrRetailPrice": 700,
+      "salesTaxApplicable": 0,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": 0,
+      "furtherTax": 0,
+      "sroScheduleNo": "6th Schd Table I",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Exempt Goods",
+      "sroItemSerialNo": "100"
+    }
+  ],
+  "scenarioId": "SN006"
+}
+
+Response
+{
+  "invoiceNumber": "3520114625239DIHJ9IWB255044",
+  "dated": "2026-09-26 03:29:19",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "3520114625239DIHJ9IWB255044-1",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}
+
+---
+
+#1 · Validate · HTTP 200 · 2026-09-25T22:29:21.139Z
+
+Request
+{
+  "invoiceType": "Sale Invoice",
+  "invoiceDate": "2026-09-25",
+  "sellerNTNCNIC": "2248264",
+  "sellerBusinessName": "JadeedX",
+  "sellerProvince": "Punjab",
+  "sellerAddress": "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
+  "buyerNTNCNIC": "2046004",
+  "buyerBusinessName": "FERTILIZER MANUFAC IRS NEW",
+  "buyerProvince": "Sindh",
+  "buyerAddress": "Karachi",
+  "buyerRegistrationType": "Registered",
+  "invoiceRefNo": "",
+  "items": [
+    {
+      "hsCode": "0102.2930",
+      "productDescription": "Exempt Agricultural Produce",
+      "rate": "Exempt",
+      "uoM": "Numbers, pieces, units",
+      "quantity": 1,
+      "totalValues": 0,
+      "valueSalesExcludingST": 700,
+      "fixedNotifiedValueOrRetailPrice": 700,
+      "salesTaxApplicable": 0,
+      "salesTaxWithheldAtSource": 0,
+      "extraTax": 0,
+      "furtherTax": 0,
+      "sroScheduleNo": "6th Schd Table I",
+      "fedPayable": 0,
+      "discount": 0,
+      "saleType": "Exempt Goods",
+      "sroItemSerialNo": "100"
+    }
+  ],
+  "scenarioId": "SN006"
+}
+
+Response
+{
+  "dated": "2026-09-26 03:29:17",
+  "validationResponse": {
+    "statusCode": "00",
+    "status": "Valid",
+    "error": "",
+    "invoiceStatuses": [
+      {
+        "itemSNo": "1",
+        "statusCode": "00",
+        "status": "Valid",
+        "invoiceNo": "",
+        "errorCode": "",
+        "error": ""
+      }
+    ]
+  }
+}

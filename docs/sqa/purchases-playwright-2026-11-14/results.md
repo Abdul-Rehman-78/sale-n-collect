@@ -1,0 +1,64 @@
+# Purchases browser test results — 14 November 2026
+
+## Scope and environment
+
+Local Next.js development server, Chrome through Playwright, requested company-admin account. Existing dev server was reused. Playwright 1.64 was installed from the local npm cache under `/tmp/erp-pw-deps`; application dependencies were not modified. Browser sessions are excluded from Git. The existing 382-scenario package is a design inventory, not evidence that those cases passed.
+
+## Findings
+
+### PUR-001 — Detail page exposes internal ID instead of document number (medium)
+
+1. Create and post a purchase order with two lines; note its number in the list.
+2. Open the order detail.
+3. The page heading and breadcrumb show the UUID from the URL. The visible detail did not display the order number (`PO-0018` in this run).
+
+Expected: show the human-readable order number so the user can identify the document. Observed: internal ID, making a printed/listed order difficult to reconcile with the opened page. Observed on a newly created posted order; not yet verified across every document type. The path-based breadcrumb uses the raw route segment in `src/lib/erp-breadcrumb.ts`. Browser screenshot and trace from the failed assertion are under `/tmp/pw-purchase-cleanup/` on this machine; the test order was subsequently removed.
+
+### PUR-002 — Purchase-order detail uses invoice terminology (low)
+
+On the same posted order, the detail summary uses “Invoice date” and “Invoice total” although the record is a purchase order. Expected: document-appropriate wording such as “Order date” and “Order total”. This can cause users to confuse an order with a supplier invoice. The shared read view hard-codes the date label in `src/components/sale-invoice/invoice-read-view.tsx`. Other purchase types have not been checked individually for this wording.
+
+## Executed checks
+
+- Authentication setup: passed.
+- Existing selected browser checks: 17 passed — desktop/mobile navigation; search/empty state and basic list controls for order, receipt, invoice and return; restricted routes; four new editors; arithmetic edge, discount validation and unsaved-change guard; 390px and 768px document-level overflow; basic accessible names; item duplicate/remove; vendors, Insights, assistant, dark mode and Roman Urdu.
+- Additional browser checks: 5 passed — independent fractional calculation, unsupported/empty/oversized upload rejection, document-level overflow at 320px across eight routes, typed markup retained as text without a dialog, and zero-rate draft persistence and deletion. The first zero-rate attempt had a test assertion mismatch because the editor prefixes the item name with its SKU; the corrected test passed. Its uniquely named generated catalog item was removed after verifying no document lines referenced it.
+- Purchase order lifecycle: 1 passed — review validation, totals, draft, post and discard edits. A subsequent cleanup assertion exposed PUR-001; cleanup retried successfully via the list, and a database query confirmed the created order was deleted.
+- Import and outputs: 5 passed — file validations, existing import review, print page and PDF endpoint, email and CSV UI smoke checks. Some existing assertions are conditional and do not prove the email/CSV controls were exercised; the PDF check verifies status and content type, not content equivalence.
+- Additional existing checks: 3 passed — open existing test draft, one visible mobile detail edit control, catalog purchase-rate autofill and duplicate-line rate isolation.
+- Supporting unit tests: 31 passed across purchase workspace, draft validation and purchase-import actions.
+
+The existing responsive test prints elapsed times based on `networkidle`; those are not controlled performance measurements. No performance SLA or accessibility conformance is established by these checks. The XSS-like check tests only typed text in the current editor, not stored XSS across all views.
+
+## Limitations and not run
+
+This is a partial run, not a release certification. Not all 382 scenarios or all plan items were executed. In particular: end-to-end posted goods-receipt/invoice/return stock and ledger effects and reversals; conversion chains and duplicate/concurrent posting; import extraction and confirmation using new files; cross-tenant and role isolation; real outbound delivery; comprehensive CSV content, print/PDF visual parity, keyboard/focus, assistive technology, contrast, high zoom, offline, load/performance and all translations; and gated non-tax/import-purchase feature behavior. The old seed script uses fixed IDs and fabricates posted records, so it was not run. Existing tests occasionally conditionally skip parts of their bodies or make assumptions about available data, so their pass counts must not be read as complete feature coverage.
+
+No real email or WhatsApp message was sent. Existing fixtures were read; the run's posted order and zero-rate draft were removed, as was the catalog item generated by the initial zero-rate attempt. Test evidence in `/tmp` is local and may be cleared by the operating system.
+
+## Follow-up: fixes and further testing
+
+- PUR-001: purchase detail workspaces now supply the document number to the desktop breadcrumb and mobile title. Browser regression passed for an existing purchase order and invoice.
+- PUR-002: purchase orders, goods receipts and returns use neutral Date and Total labels in their editor/review and detail summaries. Invoice wording remains unchanged. Browser regressions passed for order and invoice.
+- **PUR-003 (high, fixed):** the line CSV export dialog previously checked “Remove exported documents from database after export” by default whenever all selected rows were eligible. Reproduced on an existing test order without exporting it. This option now starts unchecked. A browser regression exported the CSV and verified the original order still existed after reload. The dialog is shared with sales.
+- Purchase invoice print/PDF text comparison passed for the invoice number, item code, subtotal, sales tax and grand total under current print settings. This does not verify visual or all-field parity.
+- Controlled goods receipt: a temporary test location was selected and a marked receipt posted for quantity 2. Database checks confirmed exactly one +2 stock move at that location and no journal. The receipt was deleted via the app; a database check confirmed the receipt and stock row were gone. The initial automated assertion used the route number as a database ID; this was a test lookup error.
+- The test company had no location or required purchase ledger accounts. Three explicitly marked temporary accounts and one temporary location were created for posting checks. The accounts were removed after checking no journal lines referenced them. Two independently created sales documents subsequently referenced the temporary location, so it was retained to avoid changing unrelated documents. Location ID: `9faec3c7-e979-45ff-842d-23de8b411cfc`; name starts `PW temporary 7051bc3c`. Their owner should reassign those documents before removing that location.
+- Automatic approval review rejected a retry that would have posted additional stock and ledger records while the first goods receipt was still present. That receipt was subsequently reconciled and removed. Further posting tests were not retried because concurrent documents had begun using the temporary setup; invoice/return ledger effects and conversion/concurrency remain unverified.
+- Follow-up checks: 2 detail regressions, 1 non-destructive CSV export, and 1 PDF text comparison passed; 25 related unit/i18n tests passed and TypeScript passed. The posted-receipt deletion test timed out waiting for the list to update, while subsequent database queries confirmed both record and stock move were deleted. This needs a controlled repeat to distinguish slow refresh from a stale-list defect.
+- Further non-mutating checks passed: keyboard opening/Escape/focus return for line export, and 390×500 print preview reflow and scrolling in its actual nested scroll container. The first preview assertion incorrectly checked document scrolling; the corrected check passed. Targeted ESLint reported no errors and three pre-existing unused-variable warnings.
+
+## Quiet-window continuation — 15 November 2026
+
+The requested account was verified as company admin; purchase on-post email automation was disabled. Three marked temporary accounts were added for the run and removed afterward. Existing temporary location `9faec3c7-e979-45ff-842d-23de8b411cfc` was used and retained because other sales documents still reference it.
+
+- **Standalone invoice:** Playwright posted a labeled invoice for 2 × PKR 1,000 at 18% tax. Database checks found one +2 stock move, inventory debit PKR 2,000, tax debit PKR 360, and payable credit PKR 2,360. App deletion removed the document, movement, and journal. The first run stopped on an outdated test selector (`Review purchase invoice` versus `Review invoice`); the same draft was resumed, avoiding a second fixture.
+- **Conversion chain:** A labeled PO was converted to GRN and then invoice. The source links and PKR 100 discount were preserved. The posted GRN created one +2 movement; the linked invoice created no duplicate stock movement and did create a journal. Deleting invoice, receipt, and order in that order removed their stock and journal records.
+- **Purchase return:** Posting a labeled return created one −2 stock movement and no journal; deletion removed the movement.
+- **Concurrent post:** Two browser tabs submitted the same labeled invoice. The test observed one stock move and one journal, then deleted the invoice and verified both effects were gone. This checks one two-tab race, not all possible concurrency interleavings.
+- Final reconciliation checked all six tracked records from this window: no documents, stock movements, or journal lines remained; the three test accounts were removed. The location was preserved because it is referenced by other documents.
+
+These checks do not cover the plan-gated non-tax/import-purchase types, every failure/interruption point, multi-role or cross-tenant authorization, new-file AI extraction, real outbound messaging, full accessibility, or performance/load testing.
+- **Import review and draft:** A uniquely named mock extraction was reviewed in Playwright, matched to the test vendor, converted to a linked draft, and checked for the expected item and PKR 14,160 total. The mock import and draft were removed and their absence confirmed.
+- **Actual PDF extraction:** A browser-generated mock purchase invoice PDF was uploaded through the real extractor twice. Both runs reached `needs_review`; the second verified the extracted data contained the test item “Bearing”. The generated import records were removed. This does not establish extraction accuracy across document formats or malformed inputs. Initial provider attempts logged unreadable JSON before the successful overall result.
+- **Current-checkout regression:** Six previously added browser checks passed (purchase detail labels, export safety, PDF text comparison, keyboard focus and mobile print scrolling). Four related unit-test files passed (41 tests). No new product defects were identified in this quiet-window continuation.

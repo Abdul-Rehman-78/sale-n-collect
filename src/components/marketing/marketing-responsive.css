@@ -1,0 +1,272 @@
+/* Landing refinements. Keep phone layouts independent of the desktop product demos. */
+.marketing-root {
+  -webkit-font-smoothing: antialiased;
+}
+.marketing-root [id] { scroll-margin-top: 112px; }
+.marketing-root h1, .marketing-root h2, .marketing-root h3 { text-wrap: balance; }
+.marketing-root p { text-wrap: pretty; }
+.marketing-root .marketing-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--m-forest);
+  color: var(--m-on-forest);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+.marketing-root .marketing-cta:active,
+.marketing-root .nav-3-menu-button:active { transform: scale(.96); }
+.marketing-root .marketing-cta-secondary {
+  border-color: #274b3f26;
+  color: var(--m-forest);
+  background: transparent;
+}
+.marketing-root .marketing-hero-section { padding-block: 56px 48px; }
+.marketing-root .marketing-hero-eyebrow {
+  margin: 0 0 20px;
+  color: var(--m-forest);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.6;
+}
+.marketing-root .marketing-hero-section h1 > span:last-child { color: var(--m-forest); }
+.marketing-root .marketing-hero-section .marketing-hero-lead { max-width: 580px; }
+.marketing-root .marketing-hero-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.marketing-root .marketing-hero-reassurance { display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--m-muted); font-size: 12px; line-height: 1.6; margin-top: 14px; }
+.marketing-root .marketing-audience-tile.marketing-feature-card {
+  height: auto;
+  min-height: 280px;
+  max-height: none;
+}
+.marketing-root .marketing-feature-card--spread .marketing-feature-list { overflow: visible; flex: none; gap: 10px; margin-top: 18px; }
+.marketing-root .marketing-feature-card--spread .marketing-feature-list-item { display: block; overflow: visible; -webkit-line-clamp: unset; }
+.marketing-root .marketing-audience-row > .marketing-audience-tile:not(.marketing-feature-card) { height: auto; min-height: var(--marketing-audience-tile-h); max-height: none; }
+.marketing-root .marketing-price-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 64px; padding: 48px; background: var(--m-forest); color: var(--m-on-forest); }
+.marketing-root .marketing-price-eyebrow { color: var(--m-lime); font-size: 12px; font-weight: 600; margin: 0 0 20px; }
+.marketing-root .marketing-price-intro h2 { font-size: clamp(30px, 3vw, 42px); font-weight: 500; letter-spacing: -.035em; line-height: 1.15; }
+.marketing-root .marketing-price-intro > p:not(:first-child) { margin: 20px 0; color: var(--m-soft-forest); font-size: 14px; line-height: 1.75; }
+.marketing-root .marketing-price-included { display: flex; gap: 8px; align-items: center; color: var(--m-soft-forest); font-size: 12px; line-height: 1.7; }
+.marketing-root .marketing-price-offer { display: flex; flex-direction: column; justify-content: center; align-items: start; border-inline-start: 1px solid #ffffff30; padding-inline-start: 48px; }
+.marketing-root .marketing-price-offer > p:first-child { color: var(--m-soft-forest); font-size: 14px; }
+.marketing-root .marketing-stable-price { display: inline-block; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.marketing-root .marketing-stable-price--close { font-size: clamp(48px, 5vw, 70px); line-height: 1.2; font-weight: 600; letter-spacing: -.055em; margin-block: 14px 4px; }
+.marketing-root .marketing-stable-price > span { font-size: .38em; letter-spacing: -.02em; font-weight: 500; }
+.marketing-root .marketing-price-period { font-size: 15px; color: var(--m-lime); }
+.marketing-root .marketing-price-disclaimer { color: var(--m-soft-forest); font-size: 12px; line-height: 1.6; margin-top: 14px; }
+.marketing-root .marketing-price-offer .marketing-cta { background: var(--m-lime); color: var(--m-forest); width: 100%; margin-top: 24px; }
+.marketing-root .marketing-footer { border-radius: 32px 32px 0 0; padding-block: 40px calc(20px + env(safe-area-inset-bottom, 0px)); }
+.marketing-root .marketing-footer-inner { gap: 20px; }
+.marketing-root .marketing-footer-contact { text-align: center; }
+.marketing-root .marketing-footer-contact h2 { font-size: 26px; line-height: 1.25; font-weight: 500; letter-spacing: -.03em; }
+.marketing-root .marketing-footer-contact p { color: var(--m-soft-forest); font-size: 13px; line-height: 1.7; margin-top: 12px; }
+.marketing-root .marketing-footer-contact a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.marketing-root .marketing-footer-nav-link, .marketing-root .marketing-footer-link { display: inline-flex; min-height: 44px; align-items: center; }
+.marketing-root .marketing-footer-social-link, .marketing-root .marketing-footer-whatsapp-icon { width: 44px; height: 44px; }
+.marketing-root .marketing-footer-bar { padding-top: 20px; border-top: 1px solid #ffffff24; }
+.marketing-root .marketing-footer .marketing-focus-ring:focus-visible,
+.marketing-root .marketing-price-layout .marketing-focus-ring:focus-visible,
+.marketing-root .marketing-assistant-section .marketing-focus-ring:focus-visible { outline-color: var(--m-lime); }
+.marketing-root .marketing-mobile-languages { margin-block: auto 24px; padding-top: 24px; }
+.marketing-root .marketing-mobile-languages p { font-size: 12px; color: var(--m-muted); margin-bottom: 12px; }
+.marketing-root .marketing-mobile-languages > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.marketing-root .marketing-mobile-languages button { min-height: 44px; padding: 10px 13px; border-radius: 10px; border: 1px solid var(--m-border); font-size: 13px; background: white; color: var(--m-forest); }
+.marketing-root .marketing-mobile-languages button[aria-pressed="true"] { background: var(--m-forest); color: var(--m-on-forest); border-color: var(--m-forest); }
+.marketing-root .marketing-mobile-languages button[lang="ur"] { font-family: "Noto Naskh Arabic", serif; font-size: 17px; padding-block: 6px; }
+.marketing-root .nav-3-mobile-dialog { overscroll-behavior: contain; }
+.marketing-root .nav-3-mobile-dialog[open] { display: flex; flex-direction: column; }
+.marketing-root .nav-3-mobile-dialog .nav-3-btn { display: inline-flex; min-height: 48px; border-radius: 12px; }
+.marketing-root .nav-3-mobile-dialog .nav-3-mobile-link { min-height: 64px; font-size: 24px; font-weight: 500; }
+.marketing-root .nav-3-mobile-actions { flex-shrink: 0; }
+/* The menu stays available until all desktop links fit, including translated labels. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .marketing-root .nav-3-shell { grid-template-columns: 1fr auto; }
+  .marketing-root .nav-3-links { display: none; }
+  .marketing-root .nav-3-menu-button { display: inline-flex; }
+}
+@media (min-width: 1100px) {
+  .marketing-root .nav-3-shell { grid-template-columns: auto 1fr auto; }
+  .marketing-root .nav-3-link, .marketing-root .marketing-nav-lang--inline { padding-inline: 9px; font-size: 13px; }
+  .marketing-root .nav-3-links-list { display: flex; }
+}
+@media (max-width: 767px) {
+  .marketing-root .marketing-container { padding-inline: 20px; }
+  .marketing-root .marketing-section { padding-block: 48px; }
+  .marketing-root .marketing-section-stack { gap: 24px; }
+  .marketing-root [id] { scroll-margin-top: 84px; }
+  .marketing-root .nav-3 { top: max(12px, env(safe-area-inset-top, 0px)); width: calc(100% - 24px); }
+  .marketing-root .nav-3-shell { min-height: 64px; padding: 8px 12px; border-radius: 24px; border: 0; background: var(--m-white); box-shadow: 0 6px 30px rgb(16 19 19 / 6%); }
+  .marketing-root .nav-3-brand { font-size: 18px; gap: 6px; }
+  .marketing-root .nav-3-brand-icon { width: 29px; height: 29px; }
+  .marketing-root .nav-3 .nav-3-btn--ghost { display: inline-flex; min-height: 44px; padding-inline: 9px; font-size: 12px; }
+  .marketing-root .nav-3-actions { gap: 4px; }
+  .marketing-root .nav-3-menu-button { width: 44px; height: 44px; }
+  .marketing-root .nav-3-mobile-dialog { inset: 0; margin: 0; width: 100%; height: 100dvh; max-height: none; padding: max(16px, env(safe-area-inset-top, 0px)) 20px max(20px, env(safe-area-inset-bottom, 0px)); border-radius: 0; }
+  .marketing-root .nav-3-mobile-top { margin-bottom: 24px; }
+  .marketing-root .nav-3-mobile-links { margin-bottom: 24px; }
+  .marketing-root .nav-3-mobile-actions { flex-direction: column-reverse; }
+  .marketing-root .marketing-hero-section { padding-block: 32px 40px; }
+  .marketing-root .marketing-hero-stage::before { opacity: .35; background-size: 36px 36px; }
+  .marketing-root .marketing-hero-section .marketing-hero-centered { text-align: start; }
+  .marketing-root .marketing-hero-eyebrow { font-size: 9px; letter-spacing: .11em; margin-bottom: 18px; }
+  .marketing-root .marketing-hero-title { font-size: clamp(30px, 8.5vw, 38px); line-height: 1.13; letter-spacing: -.04em; }
+  .marketing-root .marketing-hero-section h1 { font-size: clamp(32px, 9vw, 44px); }
+  .marketing-root .marketing-hero-section .marketing-hero-lead { margin-top: 18px; font-size: 14px; line-height: 1.7; }
+  .marketing-root .marketing-hero-ctas { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 22px; }
+  .marketing-root .marketing-hero-ctas .marketing-cta { width: 100%; }
+  .marketing-root .marketing-hero-ctas .marketing-cta-secondary { min-height: 44px; border: 0; background: none; font-size: 12px; }
+  .marketing-root .marketing-hero-reassurance { display: none; }
+  .marketing-root .marketing-hero-reassurance svg { flex-shrink: 0; margin-top: 1px; }
+  .marketing-root .marketing-hero-dashboard { margin-top: 26px; }
+  .marketing-root .marketing-hero-dashboard .marketing-card { padding: 6px; border-radius: 18px; }
+  .marketing-root .marketing-hero-dashboard > p { font-size: 11px; line-height: 1.6; }
+  .marketing-root .marketing-mobile-overview { margin: 0; padding: 16px; border-radius: 20px; background: #fff; color: var(--m-forest); box-shadow: 0 2px 4px #13131304, 0 14px 40px #274b3f0a; outline: 1px solid #00000008; font-variant-numeric: tabular-nums; }
+  .marketing-root .marketing-overview-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; color: var(--m-muted); }
+  .marketing-root .marketing-overview-bar > span:first-child { display: inline-flex; align-items: center; gap: 6px; color: var(--m-forest); font-weight: 600; }
+  .marketing-root .marketing-overview-sales { display: flex; justify-content: space-between; gap: 8px; align-items: end; margin-top: 18px; }
+  .marketing-root .marketing-overview-sales > div > span { display: block; font-size: 11px; color: var(--m-muted); }
+  .marketing-root .marketing-overview-sales strong { display: block; font-size: clamp(24px, 7vw, 30px); font-weight: 600; letter-spacing: -.055em; line-height: 1.4; margin-top: 4px; text-align: start; }
+  .marketing-root .marketing-overview-growth { display: flex; align-items: center; gap: 1px; padding: 4px 5px; border-radius: 6px; background: var(--m-lime); font-size: 9px; margin-bottom: 4px; }
+  .marketing-root .marketing-overview-chart { width: 100%; height: 54px; margin-top: 14px; }
+  .marketing-root .marketing-overview-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--m-border); }
+  .marketing-root .marketing-overview-metrics > div { min-width: 0; }
+  .marketing-root .marketing-overview-metrics dt { font-size: 10px; color: var(--m-muted); }
+  .marketing-root .marketing-overview-metrics dd { font-size: 22px; letter-spacing: -.04em; font-weight: 500; margin: 3px 0 0; text-align: start; }
+  .marketing-root .marketing-mobile-overview figcaption { margin-top: 12px; color: var(--m-muted); font-size: 9px; text-align: center; }
+  .marketing-root .marketing-fbr-section { background: var(--m-white); }
+  .marketing-root .marketing-workflow-steps { gap: 0; }
+  .marketing-root .marketing-workflow-steps > article { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 6px 16px; padding: 20px 0; background: transparent; border-radius: 0; box-shadow: none; }
+  .marketing-root .marketing-workflow-steps > article:not(:last-child) { border-bottom: 1px solid var(--m-border); }
+  .marketing-root .marketing-workflow-steps > article > div { grid-row: 1 / span 2; width: 36px; height: 36px; border-radius: 11px; font-size: 12px; }
+  .marketing-root .marketing-workflow-steps h3 { margin: 4px 0 0; font-size: 17px; }
+  .marketing-root .marketing-workflow-steps p { grid-column: 2; margin: 0; font-size: 13px; line-height: 1.7; }
+  .marketing-root .marketing-workflow-steps > article:hover { transform: none; }
+  .marketing-root .marketing-mobile-features { display: flex; flex-direction: column; gap: 10px; }
+  .marketing-root .marketing-mobile-features details { background: var(--m-white); border-radius: 16px; }
+  .marketing-root .marketing-mobile-features summary { display: flex; align-items: center; gap: 12px; padding: 18px 16px; min-height: 82px; list-style: none; cursor: pointer; }
+  .marketing-root .marketing-mobile-features summary::-webkit-details-marker { display: none; }
+  .marketing-root .marketing-mobile-feature-icon { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 12px; color: var(--m-forest); background: #edf1e7; }
+  .marketing-root .marketing-mobile-features summary > span:nth-child(2) { flex: 1; min-width: 0; }
+  .marketing-root .marketing-mobile-features summary small { display: block; font-size: 9px; color: var(--m-muted); line-height: 1.6; letter-spacing: .04em; }
+  .marketing-root .marketing-mobile-features summary strong { display: block; margin-top: 3px; font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .marketing-root .marketing-mobile-features summary > svg { flex-shrink: 0; transition: transform 180ms ease; color: var(--m-forest); }
+  .marketing-root .marketing-mobile-features details[open] summary > svg { transform: rotate(180deg); }
+  .marketing-root .marketing-mobile-feature-body { padding: 0 18px 20px; }
+  .marketing-root .marketing-mobile-feature-body p { margin: 0 0 16px; font-size: 13px; line-height: 1.7; color: var(--m-muted); }
+  .marketing-root .marketing-mobile-feature-body ul { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; }
+  .marketing-root .marketing-mobile-feature-body li { display: flex; gap: 8px; align-items: start; font-size: 12px; line-height: 1.7; }
+  .marketing-root .marketing-mobile-feature-body li svg { flex-shrink: 0; margin-top: 3px; color: var(--m-forest); }
+  .marketing-root .marketing-documents-section { padding-top: 32px; }
+  .marketing-root .marketing-section-stack--heading-balance > header { margin-bottom: 0; }
+  .marketing-root .marketing-docs-sectors { padding: 22px 18px; }
+  .marketing-root .marketing-docs-sectors .marketing-body { font-size: 13px; }
+  .marketing-root .marketing-docs-sectors > ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 20px; }
+  .marketing-root .marketing-docs-sector-row { gap: 7px; padding: 8px; border-radius: 10px; background: #ffffff70; border-color: transparent; box-shadow: none; }
+  .marketing-root .marketing-docs-sector-row > span:last-child { font-size: 11px; }
+  .marketing-root .marketing-docs-sector-check { display: none; }
+  .marketing-root .marketing-docs-sectors > p:last-child { margin-top: 16px; font-size: 11px; }
+  .marketing-root .marketing-records-card { padding: 22px 18px; }
+  .marketing-root .marketing-records-card ul { gap: 12px; }
+  .marketing-root .marketing-records-card li { font-size: 12px; }
+  .marketing-root .marketing-assistant-section > .marketing-container { padding: 0; }
+  .marketing-root .marketing-assistant-section .marketing-card { border-radius: 0; padding: 40px 20px 32px; }
+  .marketing-root .marketing-assistant-intro { text-align: start; }
+  .marketing-root .marketing-assistant-intro .marketing-hero-title { font-size: 30px; line-height: 1.2; }
+  .marketing-root .marketing-assistant-intro .marketing-body { font-size: 13px; line-height: 1.75; }
+  .marketing-root .marketing-mobile-preview { width: 100%; }
+  .marketing-root .marketing-phone-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 4px; gap: 3px; background: #ffffff12; border-radius: 13px; margin-bottom: 24px; }
+  .marketing-root .marketing-phone-tabs button { min-width: 0; min-height: 44px; padding: 8px 4px; color: var(--m-soft-forest); background: transparent; border: 0; border-radius: 9px; font-size: 11px; line-height: 1.4; transition: background-color 180ms ease, color 180ms ease; }
+  .marketing-root .marketing-phone-tabs button[aria-selected="true"] { background: var(--m-lime); color: var(--m-forest); }
+  .marketing-root .marketing-selected-phone { width: 272px; max-width: 100%; border-width: 8px; border-radius: 30px; }
+  .marketing-root .marketing-selected-phone .marketing-phone-frame-screen { border-radius: 21px; }
+  .marketing-root .marketing-mobile-preview-panel { border-radius: 30px; }
+  .marketing-root .marketing-price-section { padding-top: 0; }
+  .marketing-root .marketing-price-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 28px 24px; }
+  .marketing-root .marketing-price-intro h2 { font-size: 29px; }
+  .marketing-root .marketing-price-intro > p:not(:first-child) { font-size: 13px; margin-block: 16px; }
+  .marketing-root .marketing-price-eyebrow { margin-bottom: 14px; }
+  .marketing-root .marketing-price-included { font-size: 10px; }
+  .marketing-root .marketing-price-offer { border-inline-start: 0; border-top: 1px solid #ffffff30; padding-inline-start: 0; padding-top: 24px; }
+  .marketing-root .marketing-stable-price--close { font-size: clamp(44px, 14vw, 64px); }
+  .marketing-root .marketing-price-disclaimer { font-size: 11px; }
+  .marketing-root .marketing-footer { padding-top: 32px; border-radius: 24px 24px 0 0; }
+  .marketing-root .marketing-footer-contact h2 { font-size: 25px; }
+  .marketing-root .marketing-footer-nav { gap: 0 20px; }
+  .marketing-root .marketing-footer-nav-link { font-size: 12px; }
+  .marketing-root .marketing-footer-bar { align-items: center; gap: 2px; }
+  .marketing-root .marketing-footer-copy { font-size: 11px; text-align: center; }
+  .marketing-root .marketing-footer-link { font-size: 11px; }
+}
+@media (max-width: 359px) {
+  .marketing-root .marketing-container { padding-inline: 16px; }
+  .marketing-root .nav-3-shell { padding-inline: 10px; }
+  .marketing-root .nav-3-brand { font-size: 16px; }
+  .marketing-root .marketing-hero-eyebrow { font-size: 8px; }
+  .marketing-root .marketing-overview-sales strong { font-size: 23px; }
+  .marketing-root .marketing-selected-phone { width: 248px; }
+  .marketing-root .marketing-phone-tabs button { font-size: 10px; }
+}
+html[dir="rtl"] .marketing-root .marketing-hero-title,
+html[dir="rtl"] .marketing-root .marketing-price-intro h2 { letter-spacing: 0; line-height: 1.5; }
+html[dir="rtl"] .marketing-root .marketing-hero-eyebrow { letter-spacing: 0; font-size: 13px; }
+html[dir="rtl"] .marketing-root .marketing-stable-price { font-family: Inter, sans-serif; }
+html[dir="rtl"] .marketing-root .marketing-overview-sales strong,
+html[dir="rtl"] .marketing-root .marketing-overview-metrics dd { text-align: end; }
+@media (hover: hover) {
+  .marketing-root .marketing-cta:hover { background: #1c3b30; }
+  .marketing-root .marketing-cta-secondary:hover { background: #e4e7dc; }
+  .marketing-root .marketing-price-offer .marketing-cta:hover { background: #e7f4d6; }
+  .marketing-root .marketing-mobile-features summary:hover { background: #274b3f04; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marketing-root *, .marketing-root *::before, .marketing-root *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+.marketing-root .nav-3-brand,
+.marketing-root .marketing-overview-sales strong,
+.marketing-root .marketing-overview-metrics dd,
+.marketing-root .marketing-overview-growth { font-family: Inter, Arial, sans-serif; }
+@media (min-width: 1024px) {
+  .marketing-root .marketing-hero-section { padding-block: 64px; }
+  .marketing-root .marketing-hero-stage > .marketing-container { display: grid; grid-template-columns: .9fr 1.2fr; align-items: center; gap: 40px; }
+  .marketing-root .marketing-hero-section .marketing-hero-centered { text-align: start; min-width: 0; }
+  .marketing-root .marketing-hero-section .marketing-hero-title { font-size: clamp(42px, 3.8vw, 54px); letter-spacing: -.045em; line-height: 1.08; }
+  .marketing-root .marketing-hero-section .marketing-hero-lead { margin-top: 24px; font-size: 16px; line-height: 1.75; }
+  .marketing-root .marketing-hero-ctas { justify-content: start; gap: 10px; }
+  .marketing-root .marketing-hero-ctas .marketing-cta { padding-inline: 18px; font-size: 13px; }
+  .marketing-root .marketing-hero-reassurance { justify-content: start; align-items: start; font-size: 11px; }
+  .marketing-root .marketing-hero-reassurance svg { flex-shrink: 0; margin-top: 2px; }
+  .marketing-root .marketing-hero-dashboard { margin-top: 0; min-width: 0; }
+  .marketing-root .marketing-hero-dashboard .marketing-card { padding: 10px; border-radius: 22px; box-shadow: 0 16px 48px #274b3f0b; }
+  .marketing-root .marketing-hero-dashboard > p { font-size: 11px; line-height: 1.7; }
+}
+.marketing-root .marketing-footer-contact > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; }
+.marketing-root .marketing-assistant-mobile-demo { display: flex; flex-direction: column; height: 100%; min-height: 0; padding: 24px 16px 16px; background: #f5f5f0; color: var(--m-forest); font-size: 12px; line-height: 1.65; }
+.marketing-root .marketing-assistant-mobile-demo > header { display: flex; align-items: center; gap: 8px; padding-bottom: 16px; border-bottom: 1px solid var(--m-border); }
+.marketing-root .marketing-assistant-mobile-demo > header strong { font-size: 12px; font-weight: 600; }
+.marketing-root .marketing-assistant-demo-question { margin-top: 22px; margin-inline-start: 16px; padding: 12px; border-radius: 13px 13px 3px 13px; background: #e3eacb; }
+.marketing-root .marketing-assistant-demo-answer { margin-top: 22px; }
+.marketing-root .marketing-assistant-demo-answer > p { margin-top: 8px; }
+.marketing-root .marketing-assistant-demo-answer ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; }
+.marketing-root .marketing-assistant-demo-answer li { display: flex; align-items: center; gap: 8px; padding: 10px; background: white; border-radius: 9px; }
+.marketing-root .marketing-assistant-demo-answer li strong { display: block; font-size: 11px; font-weight: 600; text-align: start; }
+.marketing-root .marketing-assistant-demo-answer li small { display: block; font-size: 9px; color: var(--m-muted); }
+.marketing-root .marketing-assistant-demo-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.marketing-root .marketing-assistant-demo-metrics > div { padding: 10px; background: #e9eddf; border-radius: 9px; }
+.marketing-root .marketing-assistant-demo-metrics dt { font-size: 9px; color: var(--m-muted); }
+.marketing-root .marketing-assistant-demo-metrics dd { margin: 2px 0 0; font-size: 22px; font-family: Inter, Arial, sans-serif; text-align: start; }
+.marketing-root .marketing-assistant-demo-note { margin-top: 14px; font-size: 8px; color: var(--m-muted); }
+.marketing-root .marketing-assistant-demo-composer { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 10px; border: 1px solid var(--m-border); border-radius: 12px; background: white; color: var(--m-muted); font-size: 10px; margin-top: auto; }
+@media (max-width: 359px) {
+  .marketing-root .marketing-assistant-mobile-demo { padding: 16px 12px 12px; font-size: 11px; }
+  .marketing-root .marketing-assistant-demo-question, .marketing-root .marketing-assistant-demo-answer { margin-top: 14px; }
+}
+.marketing-root .marketing-assistant-mobile-demo { overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
+.marketing-root .marketing-assistant-mobile-demo::-webkit-scrollbar { display: none; }

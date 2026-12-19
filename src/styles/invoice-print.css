@@ -1,0 +1,278 @@
+/* Tax invoice print layout — borders use explicit #ccc, not theme/currentColor */
+
+@page {
+  margin: 10mm;
+  size: A4;
+}
+
+[data-invoice-print]:not(.invoice-print--ur-ar),
+.print-document [data-invoice-print]:not(.invoice-print--ur-ar) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Arabic-script Urdu print — RTL page flow; en / Roman ur unchanged above */
+[data-invoice-print].invoice-print--ur-ar {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: "Noto Naskh Arabic", serif;
+}
+
+[data-invoice-print].invoice-print--ur-ar .inv-company-header,
+[data-invoice-print].invoice-print--ur-ar .inv-fbr-header {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[data-invoice-print].invoice-print--ur-ar table.inv-grid th {
+  text-align: right;
+}
+
+[data-invoice-print].invoice-print--ur-ar .inv-print-ltr-nums {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-invoice-print].invoice-print--ur-ar .inv-print-ltr-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+[data-invoice-print] {
+  color: #000;
+  color-scheme: light;
+  /* Fill the A4 content area (297mm − 2×10mm @page margins, 1mm slack avoids a
+     trailing blank page) as a flex column so the notes + footer group is pinned
+     to the page bottom instead of floating right after the totals. */
+  display: flex;
+  flex-direction: column;
+  min-height: 276mm;
+}
+
+/* Notes + company footer group, bottom-anchored on the page. On multi-page
+   invoices the free space is zero, so the group flows right after the totals. */
+[data-invoice-print] .inv-print-bottom {
+  margin-top: auto;
+  break-inside: avoid;
+}
+
+[data-invoice-print] .inv-rule {
+  border: 0;
+  border-top: 1px solid #cccccc;
+  margin: 0 0 0.75rem;
+}
+
+[data-invoice-print] .inv-frame {
+  border: 1px solid #cccccc;
+  padding: 0.5rem;
+}
+
+[data-invoice-print] table.inv-grid {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #cccccc;
+}
+
+[data-invoice-print] table.inv-grid th,
+[data-invoice-print] table.inv-grid td {
+  border-style: solid !important;
+  border-width: 1px !important;
+  border-color: #cccccc !important;
+  padding: 2px 4px;
+  vertical-align: top;
+  font-size: 10px;
+}
+
+[data-invoice-print] table.inv-grid th {
+  text-align: left;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+[data-invoice-print] table.inv-grid th.text-right,
+[data-invoice-print] table.inv-grid td.text-right {
+  text-align: right;
+}
+
+[data-invoice-print] .inv-col-hs {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-invoice-print] table.inv-grid thead tr {
+  background: #f5f5f5;
+}
+
+/* PRAL DI API v1.12 — QR code prints at 1.0 × 1.0 inch */
+[data-invoice-print] .inv-fbr-qr {
+  width: 1in;
+  height: 1in;
+}
+
+[data-invoice-print] .inv-fbr-logo {
+  height: 0.75in;
+  width: auto;
+  max-width: 1.1in;
+}
+
+[data-invoice-print] .inv-fbr-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+[data-invoice-print] .inv-fbr-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+[data-invoice-print] .inv-fbr-invoice-no {
+  display: block;
+  max-width: 2.4in;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.4;
+  overflow: visible;
+}
+
+[data-invoice-print] .inv-company-logo {
+  width: auto;
+  object-fit: contain;
+}
+
+[data-invoice-print] .inv-company-header {
+  position: relative;
+}
+
+[data-invoice-print] .inv-company-details h1 {
+  display: block;
+  line-height: 1.25;
+  margin: 0;
+}
+
+[data-invoice-print] .inv-company-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+[data-invoice-print] .inv-company-meta > span {
+  display: block;
+  line-height: 1.5;
+}
+
+[data-invoice-print] .inv-title-section {
+  position: relative;
+}
+
+@media screen {
+  .print-preview-scroll {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+
+  .print-preview-page {
+    /* Exact A4 sheet: 210 x 297 mm, centred in the preview. Longer invoices grow past one page, as they do when printed. */
+    width: 210mm;
+    min-width: 210mm;
+    max-width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    margin-left: auto;
+    margin-right: auto;
+    flex-shrink: 0;
+    background: #fff;
+    box-shadow: 0 8px 32px rgb(20 20 20 / 12%);
+  }
+
+  [data-invoice-print] table.inv-lines-table {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Mobile preview (below Tailwind md): PDF-style page that fits the phone width, scrolls vertically */
+@media screen and (max-width: 767.98px) {
+  .print-preview-scroll {
+    overflow-x: hidden;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .print-preview-frame {
+    padding: 16px 16px calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .print-preview-page {
+    /* Exact A4 portrait sheet (210 x 297 mm) */
+    min-height: 297mm;
+  }
+
+  .print-preview-page [data-invoice-print] {
+    /* Fill the preview page so the bottom-pinned footer touches the page bottom */
+    min-height: 297mm;
+  }
+}
+
+@media print {
+  .print-preview-scroll {
+    overflow: visible !important;
+  }
+
+  .print-preview-page {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-shadow: none !important;
+    zoom: 1 !important;
+  }
+  .dark [data-print-root],
+  .dark [data-print-root] [data-invoice-print] {
+    color-scheme: light !important;
+  }
+
+  [data-invoice-print] .inv-rule {
+    border-top-width: 0.5pt !important;
+    border-top-color: #cccccc !important;
+  }
+
+  [data-invoice-print] .inv-frame,
+  [data-invoice-print] table.inv-grid {
+    border-width: 0.5pt !important;
+    border-color: #cccccc !important;
+  }
+
+  [data-invoice-print] table.inv-grid th,
+  [data-invoice-print] table.inv-grid td {
+    border-width: 0.5pt !important;
+    border-color: #cccccc !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  [data-invoice-print] table.inv-grid thead tr {
+    background: #f5f5f5 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+.inv-print-ur {
+  font-family: "Noto Naskh Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+.inv-print-ur-inline {
+  font-family: "Noto Naskh Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  display: inline;
+}

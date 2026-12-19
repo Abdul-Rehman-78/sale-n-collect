@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backup Generation Bill - {{doc.number}}</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="sheet" data-invoice-print aria-label="Backup generation bill, three copies">
+
+<!-- CUSTOMER COPY -->
+<section class="customer" style="height:640px;display:flex;flex-direction:column;gap:6px" aria-label="Customer Copy">
+  <div style="display:flex;align-items:center;gap:10px;height:104px">
+    {{#seller.logoUrl}}<img src="{{seller.logoUrl}}" alt="{{seller.name}}" style="width:96px;height:96px;object-fit:contain;flex-shrink:0">{{/seller.logoUrl}}{{^seller.logoUrl}}<div style="width:96px;height:96px;flex-shrink:0"></div>{{/seller.logoUrl}}
+    <div style="flex:1;text-align:center">
+      <div style="font-size:16px;font-weight:bold;text-transform:uppercase">{{seller.name}}</div>
+      <div style="font-size:13px;font-weight:bold;margin-top:2px">NTN: {{seller.ntn}}</div>
+      <div style="font-size:16px;font-weight:bold;margin-top:2px">Back up Generation Bill</div>
+      <div style="font-size:13px;font-weight:bold">{{doc.billingPeriod}}</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-shrink:0">
+      <img src="assets/logo-fbr.png" alt="FBR Digital Invoicing System" style="width:96px;height:96px;object-fit:contain">
+      <div class="qr">{{#doc.fbrQrDataUrl}}<img src="{{doc.fbrQrDataUrl}}" alt="FBR invoice QR" style="width:96px;height:96px;display:block">{{/doc.fbrQrDataUrl}}{{^doc.fbrQrDataUrl}}FBR invoice QR<br>25.4 mm{{/doc.fbrQrDataUrl}}</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 2.2fr 1fr 1.6fr;gap:1px;background:#999;border:1.5px solid #222;border-radius:8px;overflow:hidden;flex-shrink:0;text-align:center;order:2">
+    <div style="background:#fff;padding:5px 8px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:bold;color:#444">Bank</div><div style="font-size:11px;color:#111">{{bank.first.bankName}}</div></div>
+    <div style="background:#fff;padding:5px 8px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:bold;color:#444">Account Title</div><div style="font-size:11px;color:#111">{{bank.first.accountTitle}}</div></div>
+    <div style="background:#fff;padding:5px 8px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:bold;color:#444">Branch Code</div><div style="font-size:11px;color:#111">{{bank.first.branchCode}}</div></div>
+    <div style="background:#fff;padding:5px 8px"><div style="font-size:9px;text-transform:uppercase;letter-spacing:.4px;font-weight:bold;color:#444">IBAN</div><div style="font-size:11px;color:#111">{{bank.first.iban}}</div></div>
+  </div>
+
+  <div style="order:1;border-radius:8px;overflow:hidden;border:1px solid #9a9a9a;flex-shrink:0">
+  <table class="tenant" style="table-layout:fixed">
+    <colgroup><col style="width:150px"><col style="width:80px"><col style="width:80px"><col style="width:140px"><col style="width:100px"><col style="width:100px"><col style="width:88px"></colgroup>
+    <tr>
+      <th colspan="2">Brand Name</th><th colspan="2">Outlet #</th><th>Invoice No</th><th colspan="2">FBR Invoice No</th>
+    </tr>
+    <tr>
+      <td colspan="2"><span class="val">{{buyer.name}}</span></td><td colspan="2">{{buyer.address}}</td><td class="val" style="text-align:center">{{doc.number}}</td><td colspan="2" style="text-align:center;word-break:break-all">{{doc.fbrInvoiceNumber}}</td>
+    </tr>
+    <tr>
+      <th colspan="2">Contact Person</th><th colspan="2">Meter No.</th><th>Reading Date</th><th>Issue Date</th><th>Due Date</th>
+    </tr>
+    <tr>
+      <td colspan="2"><span class="val">{{buyer.tenantName}}</span></td><td colspan="2" style="text-align:center">{{meter.number}}</td><td class="val" style="text-align:center">{{doc.readingDate}}</td><td class="val" style="text-align:center">{{doc.date}}</td><td class="val" style="text-align:center;color:#d00000;white-space:nowrap">{{doc.dueDate}}</td>
+    </tr>
+    <tr>
+      <th>GST</th><th>E. Tax</th><th>F. Tax</th><th>Income Tax</th><th>Previous Reading</th><th>Current Reading</th><th>Units Consumed</th>
+    </tr>
+    <tr>
+      <td class="val" style="text-align:center">{{totals.gstAmount}}</td><td style="text-align:center">{{totals.extraTax}}</td><td style="text-align:center">{{totals.furtherTax}}</td><td style="text-align:center">{{totals.incomeTax}}</td><td style="font-size:13px;text-align:center">{{meter.previousReading}}</td><td style="font-size:13px;text-align:center">{{meter.currentReading}}</td><td class="val strong" style="font-size:13px;text-align:center">{{meter.consumedUnits}}</td>
+    </tr>
+  </table>
+  </div>
+
+  <div style="order:3;display:flex;gap:18px;align-items:flex-start">
+    <div class="box" style="border-color:#9a9a9a;width:360px;position:relative;border-radius:3px;padding:5px 12px;display:flex;flex-direction:column;justify-content:flex-start;gap:4px;box-sizing:border-box">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; position: relative">
+        <div style="font-size:10px;line-height:1.4"><span style="font-weight:800;font-size:11px">{{card.securityTitle}}</span><br>{{card.securityPhones}}<br>{{card.securityHours}}<br><b>{{card.securityEmail}}</b></div>
+        <img src="assets/customer-service.png" alt="24/7 Customer Service" style="position:absolute;top:10px;right:12px;width:96px;height:auto">
+      </div>
+      <div style="font-size:10px;line-height:1.4"><span style="font-weight:800;font-size:11px">{{card.customerTitle}}</span>{{#seller.customerServicePhones}}<br>{{.}}{{/seller.customerServicePhones}}<br>{{card.billingLine}}</div>
+      <div style="background:#fff2a8;border:1px solid #222;border-radius:14px;padding:3px 10px;font-size:10px;line-height:1.35;text-align:center;box-sizing:border-box">{{#payment.note}}<b>Note:</b> {{payment.note}}{{/payment.note}}</div>
+    </div>
+    <div style="width:360px;box-sizing:border-box;border:1px solid #9a9a9a;border-radius:3px;background:#fff2a8;padding:8px 12px;display:flex;flex-direction:column;gap:4px">
+      <div dir="rtl" style="font-family:'Noto Naskh Arabic',Tahoma,Arial,sans-serif;font-size:11.5px;line-height:1.5;text-align:justify">
+        <div style="font-weight:bold;text-align:center;font-size:13px">{{payment.urduHeading}}</div>
+        {{payment.urduNotice}}
+      </div>
+      <div style="font-size:10.5px;line-height:1.35;color:#111;margin-top:4px">{{#payment.disclaimer}}<b>Disclaimer:</b> {{payment.disclaimer}}{{/payment.disclaimer}}</div>
+    </div>
+  </div>
+
+  <div style="order:4;margin-top:-18px;display:flex;justify-content:space-between;align-items:flex-start;gap:18px">
+    <div style="width:360px;margin-top:18px;display:flex;flex-direction:column;gap:4px">
+    <table class="stack-tbl" style="width:100%">
+      <tr><th style="text-align:center;padding:3px 4px">Advance b/f</th><th style="text-align:center;padding:3px 4px">Advance c/f</th><th style="text-align:center;padding:3px 4px">Units b/f</th></tr>
+      <tr><td style="text-align:center;padding:3px 4px">{{advance.bf}}</td><td style="text-align:center;padding:3px 4px">{{advance.cf}}</td><td style="text-align:center;padding:3px 4px">{{advance.unitsBf}}</td></tr>
+      <tr><th style="text-align:center;padding:3px 4px">Cost of units</th><th style="text-align:center;padding:3px 4px">Others</th><th style="text-align:center;padding:3px 4px">Current Bill</th></tr>
+      <tr><td class="val" style="text-align:center;padding:3px 4px">{{totals.energyCharges}}</td><td class="val" style="text-align:center;padding:3px 4px">{{totals.others}}</td><td class="val" style="text-align:center;padding:3px 4px">{{totals.currentBill}}</td></tr>
+      </table>
+      <table class="stack-tbl" style="width:100%;table-layout:fixed"><colgroup><col style="width:50%"><col style="width:50%"></colgroup>
+      <tr><th style="text-align:center;padding:2px 4px;font-size:9.5px">Month - Year</th><th style="text-align:center;padding:2px 4px;font-size:9.5px">Pending (PKR)</th></tr>
+      {{#history}}<tr><td style="text-align:center;padding:2px 4px;font-size:11px;font-weight:bold">{{month}}</td><td class="val" style="text-align:center;padding:2px 4px;font-size:11px;font-weight:bold">{{pending}}</td></tr>{{/history}}
+    </table>
+    </div>
+    <table class="totals-main tot" style="width:360px;height:141px;margin-top:22px;border-color:#9a9a9a;border-radius:3px">
+      <tr><td>Current Bill Payable</td><td class="num">{{totals.currentBill}}</td></tr>
+      <tr><td>Arrears</td><td class="num">{{totals.arrearsBalance}}</td></tr>
+      <tr><td>Adjustment</td><td class="num">{{totals.adjustment}}</td></tr>
+      <tr class="due"><td>Payable within due date</td><td class="num">{{totals.totalPayable}}</td></tr>
+      <tr><td>Administrative Fee</td><td class="num">{{totals.adminFee}}</td></tr>
+      <tr class="due"><td>Payable after due date</td><td class="num">{{totals.payableAfterDueDate}}</td></tr>
+    </table>
+  </div>
+</section>
+
+<div style="display:flex;align-items:center;gap:8px;height:14px;margin:2px 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="8.12" y1="8.12" x2="20" y2="20"></line><line x1="8.12" y1="15.88" x2="20" y2="4"></line></svg><div style="flex:1;border-top:2px dashed #222"></div></div>
+
+<!-- BANK COPY -->
+<section class="compact" style="height:205px;display:flex;gap:14px;position:relative" aria-label="Bank Copy">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:6px">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:bold"><span>Bank Copy</span><span style="font-size:11px;font-weight:bold">Invoice No: {{doc.number}}</span></div>
+      <div style="font-size:13px;font-weight:bold;margin-top:4px">{{buyer.name}} · {{buyer.address}}</div>
+    </div>
+    <table class="copy-tbl">
+      <tr><th>Outlet #</th><th>Meter No.</th><th>Bill Month</th></tr>
+      <tr><td>{{buyer.address}}</td><td>{{meter.number}}</td><td>{{doc.billingPeriod}}</td></tr>
+      <tr><th>Reading Date</th><th>Issue Date</th><th>Due Date</th></tr>
+      <tr><td>{{doc.readingDate}}</td><td>{{doc.date}}</td><td style="color:#d00000;font-weight:bold">{{doc.dueDate}}</td></tr>
+    </table>
+    <table class="copy-tbl bank-strip">
+      <tr><th style="width:22%">Bank</th><th style="width:38%">Account Title</th><th style="width:14%">Branch Code</th><th style="width:26%">IBAN</th></tr>
+      <tr><td style="font-weight:600">{{bank.first.bankName}}</td><td>{{bank.first.accountTitle}}</td><td>{{bank.first.branchCode}}</td><td>{{bank.first.iban}}</td></tr>
+    </table>
+  </div>
+  <div style="width:250px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end">
+    <div style="display:flex;gap:8px;align-items:flex-start;margin-right:40px">
+      <div class="qr" style="width:96px;height:96px">{{#doc.fbrQrDataUrl}}<img src="{{doc.fbrQrDataUrl}}" alt="FBR invoice QR" style="width:96px;height:96px;display:block">{{/doc.fbrQrDataUrl}}{{^doc.fbrQrDataUrl}}FBR invoice QR<br>25.4 mm{{/doc.fbrQrDataUrl}}</div>
+      <img src="assets/bank-stamp.png" alt="Bank stamp" style="width:82px;height:82px;object-fit:contain;opacity:.6">
+    </div>
+    <table class="totals-main tot" style="width:250px;height:104px">
+      <tr><td>Current Bill</td><td class="num">{{totals.currentBill}}</td></tr>
+      <tr><td>Administrative Fee</td><td class="num">{{totals.adminFee}}</td></tr>
+      <tr class="due"><td>Payable within due date</td><td class="num">{{totals.totalPayable}}</td></tr>
+      <tr class="due"><td>Payable after due date</td><td class="num">{{totals.payableAfterDueDate}}</td></tr>
+    </table>
+  </div>
+</section>
+
+<div style="display:flex;align-items:center;gap:8px;height:14px;margin:2px 0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="8.12" y1="8.12" x2="20" y2="20"></line><line x1="8.12" y1="15.88" x2="20" y2="4"></line></svg><div style="flex:1;border-top:2px dashed #222"></div></div>
+
+<!-- OFFICE COPY -->
+<section class="compact" style="height:205px;display:flex;gap:14px;position:relative" aria-label="Office Copy">
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-start;gap:6px">
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:bold"><span>Office Copy</span><span style="font-size:11px;font-weight:bold">Invoice No: {{doc.number}}</span></div>
+      <div style="font-size:13px;font-weight:bold;margin-top:4px">{{buyer.name}} · {{buyer.address}}</div>
+    </div>
+    <table class="copy-tbl">
+      <tr><th>Outlet #</th><th>Meter No.</th><th>Bill Month</th></tr>
+      <tr><td>{{buyer.address}}</td><td>{{meter.number}}</td><td>{{doc.billingPeriod}}</td></tr>
+      <tr><th>Reading Date</th><th>Issue Date</th><th>Due Date</th></tr>
+      <tr><td>{{doc.readingDate}}</td><td>{{doc.date}}</td><td style="color:#d00000;font-weight:bold">{{doc.dueDate}}</td></tr>
+      <tr><th>Previous Reading</th><th>Current Reading</th><th>Units Consumed</th></tr>
+      <tr><td>{{meter.previousReading}}</td><td>{{meter.currentReading}}</td><td class="strong">{{meter.consumedUnits}}</td></tr>
+    </table>
+    <table class="copy-tbl bank-strip">
+      <tr><th style="width:22%">Bank</th><th style="width:38%">Account Title</th><th style="width:14%">Branch Code</th><th style="width:26%">IBAN</th></tr>
+      <tr><td style="font-weight:600">{{bank.first.bankName}}</td><td>{{bank.first.accountTitle}}</td><td>{{bank.first.branchCode}}</td><td>{{bank.first.iban}}</td></tr>
+    </table>
+  </div>
+  <div style="width:250px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end">
+    <div style="display:flex;gap:8px;align-items:flex-start;margin-right:40px">
+      <div class="qr" style="width:96px;height:96px">{{#doc.fbrQrDataUrl}}<img src="{{doc.fbrQrDataUrl}}" alt="FBR invoice QR" style="width:96px;height:96px;display:block">{{/doc.fbrQrDataUrl}}{{^doc.fbrQrDataUrl}}FBR invoice QR<br>25.4 mm{{/doc.fbrQrDataUrl}}</div>
+      <img src="assets/bank-stamp.png" alt="Bank stamp" style="width:82px;height:82px;object-fit:contain;opacity:.6">
+    </div>
+    <table class="totals-main tot" style="width:250px;height:104px">
+      <tr><td>Current Bill</td><td class="num">{{totals.currentBill}}</td></tr>
+      <tr><td>Administrative Fee</td><td class="num">{{totals.adminFee}}</td></tr>
+      <tr class="due"><td>Payable within due date</td><td class="num">{{totals.totalPayable}}</td></tr>
+      <tr class="due"><td>Payable after due date</td><td class="num">{{totals.payableAfterDueDate}}</td></tr>
+    </table>
+  </div>
+</section>
+
+</div>
+
+</body>
+</html>

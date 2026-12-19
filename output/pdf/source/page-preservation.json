@@ -1,0 +1,49 @@
+{
+  "render_dpi": 130,
+  "original_pages_checked": 6,
+  "pixel_identical": true,
+  "pages": [
+    {
+      "edition": "English",
+      "page": 1,
+      "pixel_identical": true,
+      "original_rgb_sha256": "261455ef3f60c15e9580fd2da24c85036279411cf738459a02c1dd6f0f230b84",
+      "updated_rgb_sha256": "261455ef3f60c15e9580fd2da24c85036279411cf738459a02c1dd6f0f230b84"
+    },
+    {
+      "edition": "English",
+      "page": 2,
+      "pixel_identical": true,
+      "original_rgb_sha256": "ada31bda08430f2ebba9a0ff8701b977815706d3549186d96e7847dd61e6932f",
+      "updated_rgb_sha256": "ada31bda08430f2ebba9a0ff8701b977815706d3549186d96e7847dd61e6932f"
+    },
+    {
+      "edition": "English",
+      "page": 3,
+      "pixel_identical": true,
+      "original_rgb_sha256": "0aff67268eb97ae35b66d8382d132842c3f8f4387be2b93c1f552690bb6b1ea5",
+      "updated_rgb_sha256": "0aff67268eb97ae35b66d8382d132842c3f8f4387be2b93c1f552690bb6b1ea5"
+    },
+    {
+      "edition": "Urdu",
+      "page": 1,
+      "pixel_identical": true,
+      "original_rgb_sha256": "a71e0ccc58fc209a34e5f94175204c7a868c73b759a3d9be06a0608ba1d33ff4",
+      "updated_rgb_sha256": "a71e0ccc58fc209a34e5f94175204c7a868c73b759a3d9be06a0608ba1d33ff4"
+    },
+    {
+      "edition": "Urdu",
+      "page": 2,
+      "pixel_identical": true,
+      "original_rgb_sha256": "0a6e10e1cd0a0301d662055ff6d04ba0ae4bec756ada021cc54dccd562247dc7",
+      "updated_rgb_sha256": "0a6e10e1cd0a0301d662055ff6d04ba0ae4bec756ada021cc54dccd562247dc7"
+    },
+    {
+      "edition": "Urdu",
+      "page": 3,
+      "pixel_identical": true,
+      "original_rgb_sha256": "7deed02bd079f036d4a579ebf8f82a2c07c13ac707d5dc74aac98cd89f2a6045",
+      "updated_rgb_sha256": "7deed02bd079f036d4a579ebf8f82a2c07c13ac707d5dc74aac98cd89f2a6045"
+    }
+  ]
+}
