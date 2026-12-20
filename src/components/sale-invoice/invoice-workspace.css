@@ -348,7 +348,7 @@
   }
   .invoice-line-value .invoice-mobile-label { margin:0; width:100%; text-align:center; }
   .invoice-remove-line { position:absolute; right:0; top:20px; }
-  .invoice-line-container--duplicate .invoice-line-actions { position:absolute; right:0; top:12px; z-index:1; }
+  .invoice-line-container--duplicate .invoice-line-actions { position:absolute; right:0; top:20px; z-index:1; }
   .invoice-line-container--duplicate .invoice-remove-line { position:static; }
   .invoice-line-container--duplicate .invoice-line-field:first-child { padding-right:96px; }
   .invoice-line-container--duplicate .invoice-duplicate-line,

@@ -24,7 +24,11 @@ async function loadSaleInvoiceEditorDataImpl(documentId?: string) {
   const [lookups, fiscal] = await Promise.all([
     // The invoice party picker searches the server, so the full party list is not loaded.
     loadDocumentEditorLookups({ skipParties: true }),
-    loadFiscalEditorData(documentId, { syncIfMissing: false }),
+    // FBR reference lists can be missing (not synced yet). That must not block the item catalog.
+    loadFiscalEditorData(documentId, { syncIfMissing: false }).catch((error: unknown) => {
+      console.error("FBR editor data unavailable; loading catalog without it.", error);
+      return null;
+    }),
   ]);
   return { lookups, fiscal };
 }

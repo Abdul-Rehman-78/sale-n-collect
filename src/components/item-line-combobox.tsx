@@ -192,6 +192,18 @@ export function ItemLineCombobox({
 
   const showList = !disabled && !loading && open && (filtered.length > 0 || enableQuickAdd);
 
+  // Match the dropdown to the input's width, but never past the right edge of the invoice card.
+  const [popupWidth, setPopupWidth] = useState<number | null>(null);
+  useLayoutEffect(() => {
+    const anchor = anchorRef.current;
+    if (!showList || !anchor) return;
+    const rect = anchor.getBoundingClientRect();
+    const card = anchor.closest<HTMLElement>(".invoice-line-container");
+    const cardRight = card ? card.getBoundingClientRect().right : window.innerWidth - 16;
+    const room = cardRight - rect.left - 8;
+    setPopupWidth(Math.max(0, Math.min(rect.width, room)));
+  }, [showList]);
+
   useEffect(() => {
     if (!open) return;
     function onPointerDown(e: PointerEvent) {
@@ -387,7 +399,8 @@ export function ItemLineCombobox({
             ref={popupRef}
             initialFocus={false}
             finalFocus={false}
-            className="flex max-h-[min(22rem,var(--available-height))] w-[max(var(--anchor-width),min(24rem,calc(100vw-2rem)))] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg outline-none"
+            style={popupWidth ? { width: `${Math.min(popupWidth, window.innerWidth - 32)}px` } : undefined}
+            className="flex max-h-[min(22rem,var(--available-height))] max-w-[calc(100vw-24px)] flex-col overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg outline-none"
           >
             {/* Same menu as the client picker: a search field, a square plus button beside it, then the list. */}
             <div className="flex shrink-0 items-center gap-2 border-b border-border/70 p-2">
