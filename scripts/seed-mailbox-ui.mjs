@@ -247,7 +247,7 @@ let files = 0;
 for (let thread = 0; thread < cases.length; thread++) {
   const [name, address, subject, body, replies, isRead, attachments] =
     cases[thread];
-  const root = `<demo-${mailboxId}-${thread}@jadeedx.example.test>`;
+  const root = `<demo-${mailboxId}-${thread}@salesandcollect.example.test>`;
   for (let message = 0; message <= replies; message++) {
     const outgoing = replies === 2 && message === 1;
     const last = message === replies;
@@ -272,7 +272,7 @@ for (let thread = 0; thread < cases.length; thread++) {
       rfc =
         message === 0
           ? root
-          : `<demo-${mailboxId}-${thread}-${message}@jadeedx.example.test>`;
+          : `<demo-${mailboxId}-${thread}-${message}@salesandcollect.example.test>`;
     const actualAttachments = last ? attachments : [];
     const html = `<div dir="auto"><p>${content
       .split("\n\n")

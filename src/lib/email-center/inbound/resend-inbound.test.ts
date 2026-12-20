@@ -199,7 +199,7 @@ describe("processResendInboundEvent: body and keywords", () => {
     const d = deps();
     const outcome = await processResendInboundEvent({
       tenantId: TENANT,
-      payload: { ...payload, subject: "[JadeedX Email Diagnostic] tok-9" },
+      payload: { ...payload, subject: "[Amekit Sales and Collect Email Diagnostic] tok-9" },
       fetchBody: async () =>
         body({ headers: { "X-JadeedX-Email-Diagnostic": "tok-9" } }),
       deps: d,

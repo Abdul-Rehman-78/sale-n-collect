@@ -41,7 +41,7 @@ describe("startReceivingObservation", () => {
         lane: "system",
         purpose: "receiving_diagnostic",
         to: "receive@acme.com",
-        subject: "[JadeedX Email Diagnostic] tok-1",
+        subject: "[Amekit Sales and Collect Email Diagnostic] tok-1",
         headers: { "x-jadeedx-email-diagnostic": "tok-1" },
       }),
     ]);

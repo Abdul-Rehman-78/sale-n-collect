@@ -1190,7 +1190,7 @@ export function ReceivablesWorkspace({
           </div>
           <div className="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
             <div data-receivable-field="contactPhone">
-              <label htmlFor="receivable-whatsapp" className={RECEIVABLE_LABEL}>WhatsApp phone<RequiredTag /></label>
+              <label htmlFor="receivable-whatsapp" className={RECEIVABLE_LABEL}>Phone<RequiredTag /></label>
               <Input
                 id="receivable-whatsapp"
                 className={cn(RECEIVABLE_FIELD, "tabular-nums")}

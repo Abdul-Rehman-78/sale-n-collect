@@ -62,7 +62,7 @@ export function invitationStatusMessage(
     case "expired":
       return "This invitation has expired. Ask your company admin for a new link.";
     case "company_inactive":
-      return "This company is not active. Contact JadeedX support.";
+      return "This company is not active. Contact Amekit Sales and Collect support.";
     default:
       return "This invitation link is not valid. Check the link or ask for a new one.";
   }

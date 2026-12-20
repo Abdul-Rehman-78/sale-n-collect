@@ -30,23 +30,23 @@ function warningBannerCopy(s: CompanyStorageSummary): { title: string; detail: s
       return {
         title: `Storage limit reached (${pct}%) — new file uploads are paused.`,
         detail:
-          "Contact your JadeedX administrator to upgrade your plan or free up space. FBR invoice posting and viewing are not affected.",
+          "Contact your Amekit Sales and Collect administrator to upgrade your plan or free up space. FBR invoice posting and viewing are not affected.",
       };
     }
     return {
       title: `Storage limit reached (${pct}%).`,
-      detail: "Contact your JadeedX administrator to upgrade your plan or free up space.",
+      detail: "Contact your Amekit Sales and Collect administrator to upgrade your plan or free up space.",
     };
   }
   if (s.level === "critical") {
     return {
       title: `Storage is critically low (${pct}% used, ${remaining} left).`,
-      detail: "Contact your JadeedX administrator to upgrade your plan before new file uploads pause.",
+      detail: "Contact your Amekit Sales and Collect administrator to upgrade your plan before new file uploads pause.",
     };
   }
   return {
     title: `Approaching your storage limit (${pct}% used, ${remaining} left).`,
-    detail: "Contact your JadeedX administrator to upgrade your plan or review uploaded files.",
+    detail: "Contact your Amekit Sales and Collect administrator to upgrade your plan or review uploaded files.",
   };
 }
 

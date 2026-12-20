@@ -27,21 +27,21 @@ export function buildOnboardingWelcomeEmailContent(input: {
   const subject =
     input.override?.subject?.trim() ||
     (input.pendingApproval
-      ? `Welcome to JadeedX ERP — ${input.companyName}`
-      : `You're all set on JadeedX ERP`);
+      ? `Welcome to Amekit Sales and Collect — ${input.companyName}`
+      : `You're all set on Amekit Sales and Collect`);
   const headline = input.override?.headline?.trim() || "Congratulations";
 
   const approvalNote = input.pendingApproval
     ? `${renderSpacer(20)}
       <div class="erp-field" style="background-color:${EMAIL_COLORS.field};border-radius:16px;padding:14px 16px;">
-        ${renderMutedNote("Your company workspace is ready. A JadeedX administrator will activate your account shortly. We will email you when you can sign in.")}
+        ${renderMutedNote("Your company workspace is ready. A Amekit Sales and Collect administrator will activate your account shortly. We will email you when you can sign in.")}
       </div>`
     : `${renderSpacer(20)}
-      ${renderPrimaryPillButton({ href: input.signInUrl, label: "Sign in to JadeedX ERP" })}`;
+      ${renderPrimaryPillButton({ href: input.signInUrl, label: "Sign in to Amekit Sales and Collect" })}`;
 
   const textBody = input.pendingApproval
-    ? `Hi ${greeting},\n\nCongratulations — ${input.companyName} is registered on JadeedX ERP. Your account is pending platform approval; we'll notify you when you can sign in.\n`
-    : `Hi ${greeting},\n\nCongratulations on onboarding ${input.companyName} to JadeedX ERP. You can sign in anytime at ${input.signInUrl}\n`;
+    ? `Hi ${greeting},\n\nCongratulations — ${input.companyName} is registered on Amekit Sales and Collect. Your account is pending platform approval; we'll notify you when you can sign in.\n`
+    : `Hi ${greeting},\n\nCongratulations on onboarding ${input.companyName} to Amekit Sales and Collect. You can sign in anytime at ${input.signInUrl}\n`;
 
   const html = wrapEmailHtml({
     variant: "standard",

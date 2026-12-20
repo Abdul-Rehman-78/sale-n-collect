@@ -154,7 +154,7 @@ describe("toMailboxMessage / snapshot", () => {
     const snap = await platformSentSnapshot(ACTOR);
     expect(snap.sendOnly).toBe(true);
     expect(snap.accounts).toHaveLength(1);
-    expect(snap.accounts[0]).toMatchObject({ canSend: false, name: "JadeedX Email" });
+    expect(snap.accounts[0]).toMatchObject({ canSend: false, name: "Amekit Sales and Collect Email" });
     expect(snap.messages[0]).toMatchObject({
       folder: "sent",
       toEmails: ["buyer@example.test"],

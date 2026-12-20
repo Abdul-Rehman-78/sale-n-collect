@@ -30,7 +30,7 @@ const RULES_KEY = "document_email_automation_v1";
 const TEMPLATES_KEY = "document_email_templates_v1";
 
 export const DEFAULT_EMAIL_SETTINGS: TenantEmailSettings = {
-  senderName: "JadeedX ERP",
+  senderName: "Amekit Sales and Collect",
   senderEmail: "",
   smtpHost: "",
   smtpPort: 587,

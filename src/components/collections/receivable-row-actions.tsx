@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import type { ReactNode } from "react";
 import { Check, ChevronDown, MoreHorizontal } from "lucide-react";
 import type { ReceivableListRow } from "@/actions/collections";
@@ -242,7 +243,7 @@ export function ReceivableRowActions({
       >
         Send by email
       </DropdownMenuItem>,
-      <DropdownMenuItem
+      WHATSAPP_CHANNEL_ENABLED && <DropdownMenuItem
         disabled={disabled}
         key="send-whatsapp"
         className={cn(MENU_ITEM_CLASS, mobile && "min-h-11")}

@@ -1549,7 +1549,7 @@ async function postSampleNotice(args: {
   noticeType: string;
   companyName: string;
 }) {
-  const pdf = whatsappDocumentPdfFixtureBytes("JadeedX ERP sample collection invoice");
+  const pdf = whatsappDocumentPdfFixtureBytes("Amekit Sales and Collect sample collection invoice");
   return sendWithBackoff(() =>
     sendBillingPartyDocument({
       tenantId: args.tenantId,

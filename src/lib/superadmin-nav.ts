@@ -15,7 +15,6 @@ const VALID_TABS: CompanyTabId[] = [
   "templates",
   "fbr",
   "ai",
-  "whatsapp",
   "email",
 ];
 
@@ -43,6 +42,5 @@ export const COMPANY_TABS: { id: CompanyTabId; label: string }[] = [
   { id: "templates", label: "Templates" },
   { id: "fbr", label: "FBR" },
   { id: "ai", label: "AI" },
-  { id: "whatsapp", label: "WhatsApp" },
   { id: "email", label: "Email" },
 ];

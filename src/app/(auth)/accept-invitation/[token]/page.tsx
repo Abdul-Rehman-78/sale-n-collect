@@ -7,7 +7,7 @@ import { AUTH_DESKTOP_LAYOUT } from "@/lib/auth/auth-layout-mode";
 
 export const metadata: Metadata = {
   title: "Accept invitation",
-  description: "Join your company on JadeedX ERP.",
+  description: "Join your company on Amekit Sales and Collect.",
 };
 
 export default async function AcceptInvitationPage({

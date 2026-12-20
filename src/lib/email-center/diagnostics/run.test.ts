@@ -428,7 +428,7 @@ describe("startVerification for IMAP and receiving routes", () => {
         platformOnly: true,
         lane: "system",
         to: "inbox@acme.com",
-        subject: "[JadeedX Email Diagnostic] tok-1",
+        subject: "[Amekit Sales and Collect Email Diagnostic] tok-1",
       }),
     );
 

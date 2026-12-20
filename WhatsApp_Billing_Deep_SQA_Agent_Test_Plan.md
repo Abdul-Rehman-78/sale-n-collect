@@ -367,7 +367,7 @@ Tests must cover unit (pure functions), integration (real DB/actions), browser E
 | WAB-I030 | P1 | Meta responds rate-limit/transient 500, then succeeds on attempt 2 or 3. | At most three controlled retry attempts, one final sent log with provider ID; no extra DB rows. |
 | WAB-I031 | P1 | Meta keeps failing with retryable errors. | At most three tries; final failed status, bounded error text (<=300), failure result/audit; later messages continue. |
 | WAB-I032 | P1 | Meta returns non-retryable error. | No unnecessary retries; failed status and actionable sanitized reason. |
-| WAB-I033 | P0 | Own Meta account exists but connection health not ready. | No fallback to JadeedX platform number; fail with account readiness reason. |
+| WAB-I033 | P0 | Own Meta account exists but connection health not ready. | No fallback to Amekit Sales and Collect platform number; fail with account readiness reason. |
 | WAB-I034 | P1 | Platform account selected / own account ready. | Correct respective credential and sender ID from tenant resolver; no cross-account routing. |
 | WAB-I035 | P1 | Template not approved or WhatsApp disabled. | No false success; failed log with correct reason and no customer-visible sent status. |
 | WAB-I036 | P1 | Set `WHATSAPP_BILLING_DRY_RUN=true`, send test-only synthetic row. | DB says sent with `dryrun_...` ID, no Meta calls; tests never equate dry run with actual message delivery. |
@@ -416,7 +416,7 @@ Tests must cover unit (pure functions), integration (real DB/actions), browser E
 | WAB-K004 | P1 | Seed unrelated fourth notice / non-approved template record. | Not displayed/usable in this UI; action rejects it for send. |
 | WAB-K005 | P1 | Seed three notices with shared `erp_party_document` metaTemplateName. | Valid because metaTemplateName index is nonunique; no uniqueness/migration error. |
 | WAB-K006 | P2 | Click each row in left panel. | Selection/pill/check/`aria-pressed`; sample preview notice type changes. |
-| WAB-K007 | P2 | Compare sample preview fields against source §7. | Al-Noor Traders, COL-0011, 22/29 Oct 2026, 150,000, company or JadeedX fallback, expected filename. |
+| WAB-K007 | P2 | Compare sample preview fields against source §7. | Al-Noor Traders, COL-0011, 22/29 Oct 2026, 150,000, company or Amekit Sales and Collect fallback, expected filename. |
 | WAB-K008 | P1 | With ready Meta account fetch approved template body. | Uses live definition when loaded; correctly substitutes named params. |
 | WAB-K009 | P1 | Make Meta body read fail or account unready. | Preview falls back to `WHATSAPP_PARTY_DOCUMENT_BODY` without blocking legitimate local notice list. |
 | WAB-K010 | P1 | Click Use notice with no queue selection. | Switches to Pending cash, stores notice, toast instructs selection; no composer. |

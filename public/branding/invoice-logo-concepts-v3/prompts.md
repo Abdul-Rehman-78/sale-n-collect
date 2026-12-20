@@ -1,11 +1,11 @@
-# JadeedX ERP — meaningful 3D invoice icons
+# Amekit Sales and Collect — meaningful 3D invoice icons
 
 Generated using the built-in image_gen tool. Forest, lime, white, orange. Three functional concepts: verified tax invoice, digital submission, accurate invoice totals. Concept PNGs; active app assets have not been replaced.
 
 ## Version 1
 
 Use case: logo-brand.
-Asset type: meaningful premium 3D app icon for JadeedX ERP, a digital invoicing and tax compliance app.
+Asset type: meaningful premium 3D app icon for Amekit Sales and Collect, a digital invoicing and tax compliance app.
 Create ONE polished square app icon that explains its purpose at a glance through recognizable functional objects. Keep the attractive tactile 3D style but eliminate abstract ribbons, origami curls, meaningless geometric tokens, and decorative orbits.
 Color palette: deep forest green #274B3F dominant full-bleed opaque square background, porcelain white invoice, vivid lime #8BD450 supporting object, warm orange #FE8C4E clear action accent. Soft studio lighting, smooth satin finish, rounded bevels, restrained realistic depth, strong color separation. No grain or elaborate textures.
 Main invoice: clearly recognizable broad white invoice/receipt with folded top corner, three bold forest line-item rows with a short amount dash aligned at the right of each row, and a broad forest total bar below. Just simplified embossed/engraved shapes, NO legible numbers or text. These row-and-amount details distinguish an invoice from a generic document. Dominant invoice occupies most of central composition, companion object integrated at lower right or behind it. Aim for recognizable professional product icon, not a surreal sculpture. Balanced negative space, large simple forms, clean silhouette.
@@ -15,7 +15,7 @@ Concept 1 — Verified tax invoice. A white upright invoice with a subtle receip
 ## Version 2
 
 Use case: logo-brand.
-Asset type: meaningful premium 3D app icon for JadeedX ERP, a digital invoicing and tax compliance app.
+Asset type: meaningful premium 3D app icon for Amekit Sales and Collect, a digital invoicing and tax compliance app.
 Create ONE polished square app icon that explains its purpose at a glance through recognizable functional objects. Keep the attractive tactile 3D style but eliminate abstract ribbons, origami curls, meaningless geometric tokens, and decorative orbits.
 Color palette: deep forest green #274B3F dominant full-bleed opaque square background, porcelain white invoice, vivid lime #8BD450 supporting object, warm orange #FE8C4E clear action accent. Soft studio lighting, smooth satin finish, rounded bevels, restrained realistic depth, strong color separation. No grain or elaborate textures.
 Main invoice: clearly recognizable broad white invoice/receipt with folded top corner, three bold forest line-item rows with a short amount dash aligned at the right of each row, and a broad forest total bar below. Just simplified embossed/engraved shapes, NO legible numbers or text. These row-and-amount details distinguish an invoice from a generic document. Dominant invoice occupies most of central composition, companion object integrated at lower right or behind it. Aim for recognizable professional product icon, not a surreal sculpture. Balanced negative space, large simple forms, clean silhouette.
@@ -25,7 +25,7 @@ Concept 2 — Digital invoice submission. A white invoice stands slightly tilted
 ## Version 3
 
 Use case: logo-brand.
-Asset type: meaningful premium 3D app icon for JadeedX ERP, a digital invoicing and tax compliance app.
+Asset type: meaningful premium 3D app icon for Amekit Sales and Collect, a digital invoicing and tax compliance app.
 Create ONE polished square app icon that explains its purpose at a glance through recognizable functional objects. Keep the attractive tactile 3D style but eliminate abstract ribbons, origami curls, meaningless geometric tokens, and decorative orbits.
 Color palette: deep forest green #274B3F dominant full-bleed opaque square background, porcelain white invoice, vivid lime #8BD450 supporting object, warm orange #FE8C4E clear action accent. Soft studio lighting, smooth satin finish, rounded bevels, restrained realistic depth, strong color separation. No grain or elaborate textures.
 Main invoice: clearly recognizable broad white invoice/receipt with folded top corner, three bold forest line-item rows with a short amount dash aligned at the right of each row, and a broad forest total bar below. Just simplified embossed/engraved shapes, NO legible numbers or text. These row-and-amount details distinguish an invoice from a generic document. Dominant invoice occupies most of central composition, companion object integrated at lower right or behind it. Aim for recognizable professional product icon, not a surreal sculpture. Balanced negative space, large simple forms, clean silhouette.

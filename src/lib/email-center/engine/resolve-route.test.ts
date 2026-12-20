@@ -138,7 +138,7 @@ describe("resolveRoute: company routes", () => {
     }
   });
 
-  it("uses JadeedX-managed sending when the company has no active send route of its own", () => {
+  it("uses Amekit-managed sending when the company has no active send route of its own", () => {
     for (const lane of ["manual", "automation"] as const) {
       const route = resolveRoute(
         input({
@@ -161,7 +161,7 @@ describe("resolveRoute: company routes", () => {
     }
   });
 
-  it("uses JadeedX-managed sending for a company with no settings row yet", () => {
+  it("uses Amekit-managed sending for a company with no settings row yet", () => {
     const route = resolveRoute(
       input({ companySettings: null, companyTenantId: TENANT, platformProviders: { resend: PLATFORM_RESEND } }),
     );

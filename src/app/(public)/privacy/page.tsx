@@ -3,7 +3,7 @@ import { LegalDocumentView } from "@/components/legal/legal-document-view";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How JadeedX ERP collects, uses, and protects your business data.",
+  description: "How Amekit Sales and Collect collects, uses, and protects your business data.",
 };
 
 export default function PrivacyPage() {

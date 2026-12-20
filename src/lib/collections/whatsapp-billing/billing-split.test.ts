@@ -7,7 +7,7 @@ const memory = getBillingTestHarness().memory;
 const partySend = vi.hoisted(() => vi.fn(async () => ({ ok: true, providerMessageId: "wamid.x" })));
 
 vi.mock("@/lib/db", () => billingDbMockExports());
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/collections/whatsapp-billing/document-pdf", () => ({
   loadBillingDocumentPdf: async () => ({ ok: true, filename: "RCV.pdf", documentLabel: "Collection invoice", content: Buffer.from("p") }),
 }));

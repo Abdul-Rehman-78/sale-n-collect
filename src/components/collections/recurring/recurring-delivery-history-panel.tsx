@@ -317,7 +317,6 @@ export function RecurringDeliveryHistoryPanel() {
             options={[
               { value: "all", label: "Channel · Any", shortLabel: "Channel" },
               { value: "email", label: "Email" },
-              { value: "whatsapp", label: "WhatsApp" },
             ]}
             className={dropdownClass}
             matchTriggerWidth

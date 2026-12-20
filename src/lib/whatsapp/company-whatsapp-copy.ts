@@ -4,9 +4,9 @@ export const COMPANY_WHATSAPP_EN = {
   "company.whatsapp.subtitle":
     "Invites, welcome messages, document PDFs, and collection invoices use this account.",
   "company.whatsapp.source": "Sending account",
-  "company.whatsapp.platform": "JadeedX WhatsApp",
+  "company.whatsapp.platform": "Amekit Sales and Collect WhatsApp",
   "company.whatsapp.own": "This company's Meta account",
-  "company.whatsapp.platformSummary": "Sending from the JadeedX WhatsApp number.",
+  "company.whatsapp.platformSummary": "Sending from the Amekit Sales and Collect WhatsApp number.",
   "company.whatsapp.ownSummary": "Sending from this company's WhatsApp number.",
   "company.whatsapp.number": "Sending number",
   "company.whatsapp.wabaId": "WhatsApp Business Account ID",
@@ -31,7 +31,7 @@ export const COMPANY_WHATSAPP_EN = {
   "company.whatsapp.remove": "Remove saved account",
   "company.whatsapp.removeTitle": "Remove the saved Meta account?",
   "company.whatsapp.removeBody":
-    "Sends go back to JadeedX WhatsApp. The saved token is deleted.",
+    "Sends go back to Amekit Sales and Collect WhatsApp. The saved token is deleted.",
   "company.whatsapp.readOnly": "A platform administrator manages this WhatsApp account.",
   "company.whatsapp.readOnlyStaff": "You can view this WhatsApp account. A company admin can change it.",
   "company.whatsapp.templatesNote":

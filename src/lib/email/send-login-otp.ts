@@ -7,7 +7,7 @@ import { sendSystemMail, type SendMailResult } from "@/lib/email/company-mail";
 const EXPIRES_MINUTES = 15;
 
 export function buildLoginOtpEmailContent(code: string): EmailContent {
-  const subject = "Your JadeedX ERP sign-in code";
+  const subject = "Your Amekit Sales and Collect sign-in code";
   const text =
     `Your sign-in code is: ${code}\n\n` +
     `This code expires in ${EXPIRES_MINUTES} minutes. If you did not try to sign in, you can ignore this email.` +
@@ -19,7 +19,7 @@ export function buildLoginOtpEmailContent(code: string): EmailContent {
     headline: "Your sign-in code",
     preheader: `Sign-in code ${code}`,
     bodyHtml: `
-      ${renderParagraph("Use this code to sign in to JadeedX ERP:")}
+      ${renderParagraph("Use this code to sign in to Amekit Sales and Collect:")}
       ${renderSpacer(16)}
       ${renderOtpDigits(code)}
       ${renderSpacer(16)}

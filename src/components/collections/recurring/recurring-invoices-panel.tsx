@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { Fragment, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, ChevronRight, ExternalLink, Eye, Info, Loader2, Mail, Receipt, RefreshCw, RotateCw, ShieldAlert } from "lucide-react";
@@ -212,7 +213,6 @@ export function RecurringInvoicesPanel({
             onChange={(v) => onChannel(v as RecurringBillingChannel | "all")}
             options={[
               { value: "all", label: "Sends · Any", shortLabel: "Sends" },
-              { value: "whatsapp", label: "WhatsApp" },
               { value: "email", label: "Email" },
             ]}
             className={cn(COLLECTIONS_TOOLBAR_CONTROL, "w-auto min-w-28 flex-1 md:flex-none md:shrink-0")}
@@ -450,6 +450,7 @@ function InvoiceRowActions({
       >
         <Mail className="size-4" />
       </button>
+      {WHATSAPP_CHANNEL_ENABLED && (
       <button
         type="button"
         disabled={!canSendNow}
@@ -460,6 +461,7 @@ function InvoiceRowActions({
       >
         <WhatsAppGlyph className="size-4" />
       </button>
+      )}
     </div>
   );
 }

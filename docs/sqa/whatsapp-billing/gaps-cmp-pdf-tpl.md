@@ -43,7 +43,7 @@ Plan: `docs/sqa/whatsapp-billing/whatsapp_billing_sqa_test_plan.md` (CMP-001..03
 | PASS | PDF-006 | Tenant-scoped `resolveBillingDocument` |
 | PASS | PDF-007 | Fresh balance on send after preview |
 | PASS | PDF-008 | Param/filename caps for long unicode |
-| PASS | PDF-009 | Empty party → Customer; company `us`; UI JadeedX placeholder |
+| PASS | PDF-009 | Empty party → Customer; company `us`; UI Amekit Sales and Collect placeholder |
 | PASS | PDF-010 | `documentPdfCompanyParam` trailing period |
 | PASS | PDF-011 | Missing dates → Not available in preview |
 | PASS | PDF-012 | Three billing `notice_type` strings |

@@ -295,7 +295,7 @@ export async function notifyWhatsAppHandoff(tenantId: string, runId: string) {
     || decisionReason
     || "Needs human review."
   ).replace(/\s+/g, " ").trim().slice(0, 300);
-  const inboxUrl = "https://erp.jadeedx.com/whatsapp/inbox";
+  const inboxUrl = "https://erp.salesandcollect.com/whatsapp/inbox";
   const tasks: Array<() => Promise<void>> = [...new Set(recipients)].map((email) => async () => {
     await recordNotification({ tenantId, runId, channel: "email", recipient: email, send: async () => {
       const result = await sendSystemMail({

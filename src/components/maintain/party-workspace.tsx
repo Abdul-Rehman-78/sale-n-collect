@@ -115,7 +115,6 @@ export function PartyWorkspace({
         ...next,
         { name: "email", label: "Email" },
         { name: "ccEmails", label: "CC" },
-        { name: "whatsapp", label: "WhatsApp" },
       ];
     }
     if (showRentalColumns) return orderBillClientColumns(next);

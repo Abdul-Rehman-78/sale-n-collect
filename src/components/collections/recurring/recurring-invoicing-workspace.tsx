@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { Kpi, KpiRow } from "@/components/ui/kpi";
 import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -935,7 +936,6 @@ export function RecurringInvoicingWorkspace({
                 onChange={(v) => setChannel(v as typeof channel)}
                 options={[
                   { value: "all", label: "Sends · Any", shortLabel: "Sends" },
-                  { value: "whatsapp", label: "WhatsApp" },
                   { value: "email", label: "Email" },
                 ]}
                 className={cn(COLLECTIONS_TOOLBAR_CONTROL, "w-auto min-w-28 flex-1 md:flex-none md:shrink-0")}
@@ -943,6 +943,7 @@ export function RecurringInvoicingWorkspace({
                 compact
               />
               <span aria-hidden className={COLLECTIONS_TOOLBAR_DIVIDER} />
+              {WHATSAPP_CHANNEL_ENABLED && (
               <Button
                 variant="outline"
                 aria-label="WhatsApp template for recurring invoices"
@@ -952,6 +953,7 @@ export function RecurringInvoicingWorkspace({
               >
                 <WhatsAppGlyph className="size-4" />
               </Button>
+              )}
               <Button
                 variant="outline"
                 aria-label="Refresh recurring plans"
@@ -1208,7 +1210,6 @@ export function RecurringInvoicingWorkspace({
                 onChange={(v) => setChannel(v as typeof channel)}
                 options={[
                   { value: "all", label: "Sends · Any", shortLabel: "Sends" },
-                  { value: "whatsapp", label: "WhatsApp" },
                   { value: "email", label: "Email" },
                 ]}
                 className={cn(COLLECTIONS_TOOLBAR_CONTROL, "w-auto min-w-28 flex-1 md:flex-none md:shrink-0")}
@@ -1216,6 +1217,7 @@ export function RecurringInvoicingWorkspace({
                 compact
               />
               <span aria-hidden className={COLLECTIONS_TOOLBAR_DIVIDER} />
+              {WHATSAPP_CHANNEL_ENABLED && (
               <Button
                 variant="outline"
                 aria-label="WhatsApp template for recurring invoices"
@@ -1225,6 +1227,7 @@ export function RecurringInvoicingWorkspace({
               >
                 <WhatsAppGlyph className="size-4" />
               </Button>
+              )}
               <Button
                 variant="outline"
                 aria-label="Refresh recurring plans"
@@ -1402,7 +1405,6 @@ export function RecurringInvoicingWorkspace({
                 onChange={(v) => setChannel(v as typeof channel)}
                 options={[
                   { value: "all", label: "Sends · Any", shortLabel: "Sends" },
-                  { value: "whatsapp", label: "WhatsApp" },
                   { value: "email", label: "Email" },
                 ]}
                 className={cn(COLLECTIONS_TOOLBAR_CONTROL, "w-auto min-w-28 flex-1 md:flex-none md:shrink-0")}
@@ -1433,6 +1435,7 @@ export function RecurringInvoicingWorkspace({
               </Button>
 
               <span aria-hidden className={COLLECTIONS_TOOLBAR_DIVIDER} />
+              {WHATSAPP_CHANNEL_ENABLED && (
               <Button
                 variant="outline"
                 aria-label="WhatsApp template for recurring invoices"
@@ -1442,6 +1445,7 @@ export function RecurringInvoicingWorkspace({
               >
                 <WhatsAppGlyph className="size-4" />
               </Button>
+              )}
               <Button
                 variant="outline"
                 aria-label="Refresh recurring plans"

@@ -4,7 +4,7 @@ export type InboxListSnapshot = {
   conversations: Conversation[];
   hasMore: boolean;
   unread: number;
-  /** Company sends through the shared JadeedX number: read-only, replies are not received. */
+  /** Company sends through the shared Amekit Sales and Collect number: read-only, replies are not received. */
   sendOnly?: boolean;
   verified: boolean;
   ready: boolean;

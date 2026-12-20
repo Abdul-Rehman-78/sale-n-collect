@@ -183,9 +183,9 @@ export async function sendTestEmailAction(to: string): Promise<SendMailResult> {
     lane: "manual",
     purpose: "test",
     to,
-    subject: "JadeedX ERP — test email",
-    text: "This is a test message from your JadeedX ERP email settings.",
-    html: "<p>This is a test message from your <strong>JadeedX ERP</strong> email settings.</p>",
+    subject: "Amekit Sales and Collect — test email",
+    text: "This is a test message from your Amekit Sales and Collect email settings.",
+    html: "<p>This is a test message from your <strong>Amekit Sales and Collect</strong> email settings.</p>",
     sentByUserId: user.id,
   });
   return toMailResult(result);

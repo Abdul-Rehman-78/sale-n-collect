@@ -222,7 +222,7 @@ export function ReminderComposer({ selected, sendRoute, templates, templateId, c
           <p className="min-w-0 text-[13px] font-semibold">Message preview <span className="ms-1 font-medium text-muted-foreground">· {rows[0].partyName} · {rows[0].invoiceNo}</span></p>
           <BillingButton icon title="Send test to my number" aria-label="Send test to my number" onClick={onTest} className="rounded-full"><TestTube2 className="size-4" /></BillingButton>
         </div>
-        {preview ? <><div className="billing-preview"><WhatsAppChatPreview bodyText={preview.body} buttons={[]} businessName={companyName || "JadeedX"} documentFileName={preview.documentFileName} /></div><p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"><FileText className="mt-0.5 size-4 shrink-0" />Each recipient receives their own PDF in the selected invoice template, with their outstanding balance. Already-reminded invoices are skipped for this cycle.</p></> : !error ? <PreviewLoading /> : null}
+        {preview ? <><div className="billing-preview"><WhatsAppChatPreview bodyText={preview.body} buttons={[]} businessName={companyName || "Amekit Sales and Collect"} documentFileName={preview.documentFileName} /></div><p className="mt-3 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground"><FileText className="mt-0.5 size-4 shrink-0" />Each recipient receives their own PDF in the selected invoice template, with their outstanding balance. Already-reminded invoices are skipped for this cycle.</p></> : !error ? <PreviewLoading /> : null}
       </div>
     </> : !error ? <BillingState title="No eligible invoices remain" detail="Return to the queue to update contacts or select other invoices." /> : null}
   </ErpFormDialog>;

@@ -4,13 +4,13 @@
  * Challenge messages are sent by the platform to verify a connection. They are
  * consumed by the processor: never imported as mail, never create records.
  *
- * Ported from JadeedX lib/org-email-diagnostic-challenge-shared.ts.
+ * Ported from Amekit Sales and Collect lib/org-email-diagnostic-challenge-shared.ts.
  */
 
-export const MAILBOX_SYNC_CHALLENGE_SUBJECT = "[JadeedX] Mailbox sync check";
-export const DIAGNOSTIC_CHALLENGE_SUBJECT_PREFIX = "[JadeedX Email Diagnostic]";
+export const MAILBOX_SYNC_CHALLENGE_SUBJECT = "[Amekit Sales and Collect] Mailbox sync check";
+export const DIAGNOSTIC_CHALLENGE_SUBJECT_PREFIX = "[Amekit Sales and Collect Email Diagnostic]";
 export const DIAGNOSTIC_CHALLENGE_HEADER = "x-jadeedx-email-diagnostic";
-export const DELIVERY_CODE_SUBJECT_PREFIX = "[JadeedX] Your verification code:";
+export const DELIVERY_CODE_SUBJECT_PREFIX = "[Amekit Sales and Collect] Your verification code:";
 
 export const CHALLENGE_KINDS = [
   "mailbox_sync_check",

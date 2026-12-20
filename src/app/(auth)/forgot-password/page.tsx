@@ -6,7 +6,7 @@ import { AUTH_DESKTOP_LAYOUT } from "@/lib/auth/auth-layout-mode";
 
 export const metadata: Metadata = {
   title: "Reset password",
-  description: "Request a password reset link for your JadeedX ERP account.",
+  description: "Request a password reset link for your Amekit Sales and Collect account.",
 };
 
 export default function ForgotPasswordPage() {

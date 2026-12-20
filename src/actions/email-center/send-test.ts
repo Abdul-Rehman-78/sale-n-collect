@@ -30,7 +30,7 @@ import { currentTenantId } from "@/lib/tenant-scope";
 
 const SEND_KEY = "settings.email.send" as PermissionKey;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const TEST_SUBJECT = "JadeedX ERP email test";
+const TEST_SUBJECT = "Amekit Sales and Collect email test";
 
 /** Why a test was refused. The client maps each reason to its own copy. */
 export type SendTestReason =
@@ -109,7 +109,7 @@ function fromAddressFor(
 }
 
 function testBody(connectionKey: string): { html: string; text: string } {
-  const text = `This is a test email from JadeedX ERP, sent through the ${connectionKey} connection. No action is needed.`;
+  const text = `This is a test email from Amekit Sales and Collect, sent through the ${connectionKey} connection. No action is needed.`;
   return { html: `<p>${text}</p>`, text };
 }
 
@@ -167,7 +167,7 @@ export async function listReadySendRoutes(input?: { tenantId?: string }): Promis
     }))
     .sort((a, b) => Number(b.active) - Number(a.active));
 
-  // A company with no send route of its own sends through JadeedX-managed sending, so that route is testable too.
+  // A company with no send route of its own sends through Amekit-managed sending, so that route is testable too.
   if (tenantId !== PLATFORM_TENANT_ID && (await managedSendTestable(states, tenantId))) {
     routes.unshift({
       connectionKey: "managed_send",

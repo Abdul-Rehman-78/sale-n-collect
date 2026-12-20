@@ -17,7 +17,7 @@ import type { WhatsAppDailyCostPoint, WhatsAppMonthlyCostReport } from "./types"
 
 export type WhatsAppCostExportMeta = {
   companyName: string;
-  /** e.g. "Own WABA · +92 303 9742521" or "Shared JadeedX WhatsApp · Organization usage". */
+  /** e.g. "Own WABA · +92 303 9742521" or "Shared Amekit Sales and Collect WhatsApp · Organization usage". */
   accountLabel: string;
   /** Display timestamp, already in PKT. */
   generatedAt: string;
@@ -1161,7 +1161,7 @@ function buildMethodologySheet(
         : "Estimated from ERP message activity (billing reminders, inbox replies, document sends and alerts), deduplicated and priced at the published rate card.";
 
   const rows: Array<[string, string]> = [
-    ["Scope", `${meta.accountLabel}. ${report.accountSource === "own" ? "Usage of this company's own WhatsApp Business Account." : "Organization usage on the shared JadeedX WhatsApp number."}`],
+    ["Scope", `${meta.accountLabel}. ${report.accountSource === "own" ? "Usage of this company's own WhatsApp Business Account." : "Organization usage on the shared Amekit Sales and Collect WhatsApp number."}`],
     ["Cost source", sourceText],
     ["Billing currency", `${money.currency}${money.isUsd ? " (converted to PKR with the rate and tax above)" : ""}`],
     [
@@ -1418,7 +1418,7 @@ export function buildWhatsAppCostFindings(report: WhatsAppMonthlyCostReport): st
 }
 
 export function describeWhatsAppCostScope(report: WhatsAppMonthlyCostReport): string {
-  if (report.accountSource !== "own") return "Shared JadeedX WhatsApp · Organization usage";
+  if (report.accountSource !== "own") return "Shared Amekit Sales and Collect WhatsApp · Organization usage";
   return [
     "Own WABA",
     report.displayPhoneNumber || undefined,
@@ -1436,7 +1436,7 @@ export async function buildWhatsAppCostWorkbook(
     default: typeof import("exceljs");
   };
   const workbook = new imported.default.Workbook();
-  workbook.creator = "JadeedX ERP";
+  workbook.creator = "Amekit Sales and Collect";
   workbook.created = new Date();
 
   const money = moneyContext(report);

@@ -80,7 +80,7 @@ describe("resolveCompanySendIdentity (Reply-To regression)", () => {
   });
 
   it("uses the platform From for a public mail sender and keeps the company reply-to", async () => {
-    process.env.EMAIL_FROM = "JadeedX ERP <hi@moizdev.tech>";
+    process.env.EMAIL_FROM = "Amekit Sales and Collect <hi@moizdev.tech>";
     mocks.getCompanySettings.mockResolvedValue({ ...SETTINGS, senderEmail: "owner@gmail.com" });
 
     const identity = await resolveCompanySendIdentity({ tenantId: "tenant-a" });
@@ -116,7 +116,7 @@ describe("resolveCompanySendIdentity (Reply-To regression)", () => {
     const identity = await resolveCompanySendIdentity({ tenantId: "tenant-a" });
 
     expect(identity.from).toBe("hi@moizdev.tech");
-    expect(identity.replyTo).toBe("support@jadeedx.com");
+    expect(identity.replyTo).toBe("support@salesandcollect.com");
     expect(identity.replyTo).not.toBe(identity.from);
   });
 

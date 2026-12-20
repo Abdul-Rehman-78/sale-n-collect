@@ -19,7 +19,7 @@ import type {
 } from "./types";
 
 /**
- * Read-only view of customer mail a company sent through JadeedX-managed email, the email
+ * Read-only view of customer mail a company sent through Amekit-managed email, the email
  * counterpart of the WhatsApp send-only inbox (`accessSendOnly`). Rows come from the EmailMessage
  * transport ledger: outbound, platform route, manual and automation lanes only. System mail
  * (OTP, password, invitations) is excluded and never has a stored body.
@@ -76,7 +76,7 @@ function toRow(raw: Record<string, unknown>): PlatformSentRow {
   };
 }
 
-/** True when the company sends through JadeedX-managed email (it has no send route of its own). */
+/** True when the company sends through Amekit-managed email (it has no send route of its own). */
 export async function usesPlatformEmail(tenantId: string): Promise<boolean> {
   const states = await createEmailCenterStores().connections.listConnectionStates(tenantId);
   return !hasActiveCompanySendRoute(states, tenantId);
@@ -162,7 +162,7 @@ function platformAccount(actor: MailboxActor): MailboxAccount {
   return {
     id: PLATFORM_MAILBOX_ID,
     tenantId: actor.tenantId,
-    name: "JadeedX Email",
+    name: "Amekit Sales and Collect Email",
     address: "",
     provider: "imap",
     visibility: "shared",

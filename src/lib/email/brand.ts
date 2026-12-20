@@ -1,9 +1,9 @@
-/** JadeedX contact block shown in transactional email footers. */
+/** Amekit Sales and Collect contact block shown in transactional email footers. */
 export const JADEEDX_EMAIL_BRAND = {
-  productName: "JadeedX ERP",
-  headerTitle: "JADEEDX",
-  websiteUrl: "https://jadeedx.com",
-  websiteLabel: "jadeedx.com",
-  supportEmail: "support@jadeedx.com",
-  privacyEmail: "privacy@jadeedx.com",
+  productName: "Amekit Sales and Collect",
+  headerTitle: "AMEKIT SALES AND COLLECT",
+  websiteUrl: "https://salesandcollect.com",
+  websiteLabel: "salesandcollect.com",
+  supportEmail: "support@salesandcollect.com",
+  privacyEmail: "privacy@salesandcollect.com",
 } as const;

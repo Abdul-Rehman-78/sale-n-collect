@@ -23,7 +23,7 @@ const stored: CompanyEmailSettingsRow = {
   syncLookbackMinutes: 10080,
   syncKeywords: [],
   activeSendKey: "resend_send",
-  updatedBy: "root@jadeedx.test",
+  updatedBy: "root@salesandcollect.com",
   updatedAt: "2026-11-01T00:00:00.000Z",
 };
 
@@ -97,7 +97,7 @@ describe("settings row writes", () => {
     const next = withAccessPolicy(
       stored,
       { managementMode: "admin_managed", allowGmailOAuth: false, allowReadyRouteSelection: false },
-      "root@jadeedx.test",
+      "root@salesandcollect.com",
       "2026-11-07T10:00:00.000Z",
     );
     expect(next.managementMode).toBe("admin_managed");
@@ -108,7 +108,7 @@ describe("settings row writes", () => {
   });
 
   it("creates a default row with empty sender identity", () => {
-    const row = defaultCompanySettingsRow("acme", "root@jadeedx.test", "2026-11-07T10:00:00.000Z", {
+    const row = defaultCompanySettingsRow("acme", "root@salesandcollect.com", "2026-11-07T10:00:00.000Z", {
       managementMode: "admin_managed",
       allowGmailOAuth: false,
       allowReadyRouteSelection: false,

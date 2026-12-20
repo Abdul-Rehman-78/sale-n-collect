@@ -3,7 +3,7 @@ import type { AuthFlowMessages } from "@/lib/i18n/auth-flow-messages-en";
 /** Arabic-script Urdu (RTL) copy for the public sign-in flow. */
 export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
   brand: {
-    homeLabel: "JadeedX ERP کا ہوم",
+    homeLabel: "Amekit Sales and Collect کا ہوم",
     back: "واپس",
     languagesLabel: "دستیاب زبانیں",
     languageRomanUrdu: "Roman Urdu",
@@ -20,7 +20,7 @@ export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
   },
 
   switchLinks: {
-    notOnJadeedx: "ابھی تک JadeedX پر نہیں؟",
+    notOnJadeedx: "ابھی تک Amekit Sales and Collect پر نہیں؟",
     getAccess: "رسائی حاصل کریں",
     alreadyHaveAccount: "پہلے سے اکاؤنٹ ہے؟",
     signIn: "سائن ان کریں",
@@ -48,11 +48,11 @@ export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
       title: "اپنی کمپنی جوائن کریں",
       accent: "",
       description:
-        "آپ کو JadeedX ERP پر مدعو کیا گیا ہے۔ اپنی تفصیلات کی تصدیق کریں اور سائن ان کے لیے پاس ورڈ منتخب کریں۔",
+        "آپ کو Amekit Sales and Collect پر مدعو کیا گیا ہے۔ اپنی تفصیلات کی تصدیق کریں اور سائن ان کے لیے پاس ورڈ منتخب کریں۔",
       highlights: [
         "شمولیت مکمل کرنے کے لیے اپنا نام اور پاس ورڈ مقرر کریں",
         "آپ کی کمپنی کی ورک اسپیس پہلے سے تیار ہے",
-        "سائن ان کے بعد JadeedX ERP استعمال کرنا شروع کریں",
+        "سائن ان کے بعد Amekit Sales and Collect استعمال کرنا شروع کریں",
       ],
     },
     retired: {
@@ -122,13 +122,13 @@ export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
     resendIn: "{time} میں دوبارہ کوڈ بھیجیں",
     sendNewCode: "نیا کوڈ بھیجیں",
     differentIdentifier: "کوئی دوسری ای میل یا نمبر استعمال کریں",
-    neverShareCode: "یہ کوڈ کسی سے شیئر نہ کریں۔ JadeedX کا عملہ کال یا پیغام پر کبھی کوڈ نہیں مانگے گا۔",
+    neverShareCode: "یہ کوڈ کسی سے شیئر نہ کریں۔ Amekit Sales and Collect کا عملہ کال یا پیغام پر کبھی کوڈ نہیں مانگے گا۔",
     protectedSignIn: "Cloudflare Turnstile سے محفوظ",
     errorPasswordRequired: "پاس ورڈ ضروری ہے",
     errorCodeDigits: "6 ہندسوں کا کوڈ درج کریں۔",
     errorUnableSignIn: "سائن ان نہیں ہو سکا۔",
     errorUnableSendCode: "کوڈ نہیں بھیجا جا سکا۔",
-    minimalHeading: "JadeedX پر جاری رکھیں",
+    minimalHeading: "Amekit Sales and Collect پر جاری رکھیں",
     minimalSignInRequired: "جاری رکھنے کے لیے سائن ان ضروری ہے۔",
     minimalLoginCta: "لاگ ان",
     minimalSignupCta: "سائن اپ",
@@ -139,7 +139,7 @@ export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
   },
 
   forgot: {
-    eyebrow: "JadeedX ERP",
+    eyebrow: "Amekit Sales and Collect",
     title: "پاس ورڈ ری سیٹ کریں",
     descriptionEmail: "اپنی ورک ای میل درج کریں، ہم آپ کو 6 ہندسوں کا کوڈ بھیجیں گے۔",
     descriptionCode: "{email} پر بھیجا گیا کوڈ درج کریں اور نیا پاس ورڈ منتخب کریں۔",
@@ -165,19 +165,19 @@ export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
   access: {
     title: "رسائی حاصل کریں",
     subtitle: "وہ آپشن چنیں جو آپ پر پورا اترے۔",
-    existingTitle: "میری کمپنی پہلے سے JadeedX استعمال کرتی ہے",
+    existingTitle: "میری کمپنی پہلے سے Amekit Sales and Collect استعمال کرتی ہے",
     existingDescription: "اپنے ایڈمن کا بھیجا ہوا دعوت نامے کا لنک یہاں پیسٹ کریں۔",
     linkLabel: "دعوت نامے کا لنک",
-    linkPlaceholder: "https://erp.jadeedx.com/accept-invitation/…",
-    linkInvalid: "یہ JadeedX دعوت نامے کا لنک نہیں لگتا۔ پیغام سے پورا لنک کاپی کریں۔",
+    linkPlaceholder: "https://erp.salesandcollect.com/accept-invitation/…",
+    linkInvalid: "یہ Amekit Sales and Collect دعوت نامے کا لنک نہیں لگتا۔ پیغام سے پورا لنک کاپی کریں۔",
     continue: "آگے بڑھیں",
     noInvitePrefix: "دعوت نامہ نہیں؟ اپنی کمپنی کے ایڈمن سے کہیں کہ آپ کو",
     settingsUsers: "Settings → Users",
-    newTitle: "میری کمپنی JadeedX پر نئی ہے",
+    newTitle: "میری کمپنی Amekit Sales and Collect پر نئی ہے",
     newDescription:
       "ہم آپ کی کمپنی سیٹ اپ کریں گے، اسے FBR سے منسلک کریں گے اور آپ کے ساتھ پہلی انوائس پوسٹ کریں گے۔",
     whatsappCta: "WhatsApp پر ہم سے بات کریں",
-    minimalHeading: "JadeedX تک رسائی حاصل کریں",
+    minimalHeading: "Amekit Sales and Collect تک رسائی حاصل کریں",
     minimalOrNewCompany: "یا اس سے جاری رکھیں",
     minimalWhatsappOnboarding: "WhatsApp پر بات کریں",
   },
@@ -200,13 +200,13 @@ export const AUTH_FLOW_MESSAGES_UR_AR: AuthFlowMessages = {
   retired: {
     title: "یہ لنک اب استعمال نہیں ہوتا",
     body:
-      "اس صفحے سے نیا ٹیننٹ بنانے والے کمپنی رجسٹریشن کے لنکس اب ختم کر دیے گئے ہیں۔ انہیں یوزر دعوت ناموں میں تبدیل نہیں کیا جا سکتا۔ JadeedX پلیٹ فارم ٹیم سے کہیں کہ آپ کی کمپنی بنائے اور آپ کو ای میل پر دعوت دے، یا اگر آپ کا اکاؤنٹ پہلے سے ہے تو سائن ان کریں۔",
+      "اس صفحے سے نیا ٹیننٹ بنانے والے کمپنی رجسٹریشن کے لنکس اب ختم کر دیے گئے ہیں۔ انہیں یوزر دعوت ناموں میں تبدیل نہیں کیا جا سکتا۔ Amekit Sales and Collect پلیٹ فارم ٹیم سے کہیں کہ آپ کی کمپنی بنائے اور آپ کو ای میل پر دعوت دے، یا اگر آپ کا اکاؤنٹ پہلے سے ہے تو سائن ان کریں۔",
   },
 
   cookies: {
     title: "کوکی کا نوٹس",
     bodyBefore:
-      "JadeedX ERP آپ کو سائن ان رکھنے کے لیے ایک ضروری سیشن کوکی اور زبان کی ترجیح کے لیے ایک کوکی ({cookie}) استعمال کرتا ہے۔ تھیم اور دیگر UI ترجیحات آپ کے براؤزر میں لوکل طور پر محفوظ ہو سکتی ہیں۔ ہم فی الحال انیلیٹکس کوکیز استعمال نہیں کرتے۔ دیکھیں",
+      "Amekit Sales and Collect آپ کو سائن ان رکھنے کے لیے ایک ضروری سیشن کوکی اور زبان کی ترجیح کے لیے ایک کوکی ({cookie}) استعمال کرتا ہے۔ تھیم اور دیگر UI ترجیحات آپ کے براؤزر میں لوکل طور پر محفوظ ہو سکتی ہیں۔ ہم فی الحال انیلیٹکس کوکیز استعمال نہیں کرتے۔ دیکھیں",
     privacyLink: "رازداری کی پالیسی",
     accept: "قبول کریں",
   },

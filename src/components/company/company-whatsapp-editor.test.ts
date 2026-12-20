@@ -47,7 +47,7 @@ describe("CompanyWhatsAppEditor helpers", () => {
 
     expect(html).toContain("+92 335 4780345");
     expect(html).toContain("Not tested");
-    expect(html).toContain("JadeedX WhatsApp");
+    expect(html).toContain("Amekit Sales and Collect WhatsApp");
     expect(html).toContain("This company&#x27;s Meta account");
     expect(html).toContain("Who can edit");
     expect(html).toContain("Company admin");

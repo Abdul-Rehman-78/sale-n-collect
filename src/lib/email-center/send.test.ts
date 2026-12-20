@@ -3,16 +3,16 @@ import { splitPlatformFrom } from "./send";
 
 describe("splitPlatformFrom", () => {
   it("splits a named EMAIL_FROM into address and display name", () => {
-    expect(splitPlatformFrom("JadeedX ERP <hi@moizdev.tech>")).toEqual({
+    expect(splitPlatformFrom("Amekit Sales and Collect <hi@moizdev.tech>")).toEqual({
       address: "hi@moizdev.tech",
-      displayName: "JadeedX ERP",
+      displayName: "Amekit Sales and Collect",
     });
   });
 
   it("strips quotes around a quoted display name", () => {
-    expect(splitPlatformFrom('"JadeedX Mail" <noreply@jadeedx.com>')).toEqual({
-      address: "noreply@jadeedx.com",
-      displayName: "JadeedX Mail",
+    expect(splitPlatformFrom('"Amekit Sales and Collect Mail" <noreply@salesandcollect.com>')).toEqual({
+      address: "noreply@salesandcollect.com",
+      displayName: "Amekit Sales and Collect Mail",
     });
   });
 

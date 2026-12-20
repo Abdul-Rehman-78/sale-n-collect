@@ -146,17 +146,17 @@ describe("buildFromIdentity platform From name", () => {
   it("uses the platform route's stored name ahead of the company display name", () => {
     const identity = build({
       forcePlatformFrom: true,
-      platformFromName: "JadeedX Support",
+      platformFromName: "Amekit Sales and Collect Support",
       companySettings: COMPANY,
       companyName: "Acme",
     });
-    expect(identity.fromName).toBe("JadeedX Support");
+    expect(identity.fromName).toBe("Amekit Sales and Collect Support");
     expect(identity.from).toBe(PLATFORM);
-    expect(formatFromHeader(identity.fromName, identity.from)).toBe("JadeedX Support <hi@platform.test>");
+    expect(formatFromHeader(identity.fromName, identity.from)).toBe("Amekit Sales and Collect Support <hi@platform.test>");
   });
 
   it("keeps the platform display name when the route stores none", () => {
-    expect(build({ platformFromName: null, companyName: "JadeedX ERP" }).fromName).toBe("JadeedX ERP");
+    expect(build({ platformFromName: null, companyName: "Amekit Sales and Collect" }).fromName).toBe("Amekit Sales and Collect");
   });
 
   it("treats a blank stored name as absent", () => {
@@ -232,7 +232,7 @@ describe("buildFromIdentity: company Resend route owns its From", () => {
 describe("ownRouteFromEmail for SMTP mailboxes", () => {
   it("gives each SMTP mailbox its own saved From, and the company rule when none is saved", () => {
     const key = "smtp_send:11111111-2222-4333-8444-555555555555";
-    expect(ownRouteFromEmail(key, "info@jadeedx.com")).toBe("info@jadeedx.com");
+    expect(ownRouteFromEmail(key, "info@salesandcollect.com")).toBe("info@salesandcollect.com");
     expect(ownRouteFromEmail(key, "")).toBeUndefined();
     expect(ownRouteFromEmail("resend_send", "")).toBeNull();
   });
@@ -242,21 +242,21 @@ describe("buildFromIdentity: a route's own Reply-To", () => {
   it("keeps the route's saved Reply-To even when it equals the route's From", () => {
     const identity = buildFromIdentity({
       companySettings: { senderName: "", senderEmail: "", replyTo: "hi@moizdev.tech" } as never,
-      platformFromEmail: "support@erp.jadeedx.com",
-      supportEmail: "support@erp.jadeedx.com",
-      routeFromEmail: "info@jadeedx.com",
-      routeReplyTo: "info@jadeedx.com",
+      platformFromEmail: "support@erp.salesandcollect.com",
+      supportEmail: "support@erp.salesandcollect.com",
+      routeFromEmail: "info@salesandcollect.com",
+      routeReplyTo: "info@salesandcollect.com",
     });
-    expect(identity.from).toBe("info@jadeedx.com");
-    expect(identity.replyTo).toBe("info@jadeedx.com");
+    expect(identity.from).toBe("info@salesandcollect.com");
+    expect(identity.replyTo).toBe("info@salesandcollect.com");
   });
 
   it("falls back to the company Reply-To when the route has none", () => {
     const identity = buildFromIdentity({
       companySettings: { senderName: "", senderEmail: "", replyTo: "hi@moizdev.tech" } as never,
-      platformFromEmail: "support@erp.jadeedx.com",
-      supportEmail: "support@erp.jadeedx.com",
-      routeFromEmail: "info@jadeedx.com",
+      platformFromEmail: "support@erp.salesandcollect.com",
+      supportEmail: "support@erp.salesandcollect.com",
+      routeFromEmail: "info@salesandcollect.com",
       routeReplyTo: null,
     });
     expect(identity.replyTo).toBe("hi@moizdev.tech");

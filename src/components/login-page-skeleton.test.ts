@@ -13,7 +13,7 @@ describe("LoginPageSkeleton", () => {
     expect(html).toContain("sr-only");
     expect(html).toContain("data-login-page-skeleton");
     expect(html).not.toContain("data-loading-fallback");
-    expect(html).not.toContain("JadeedX");
+    expect(html).not.toContain("Amekit Sales and Collect");
     expect(html).not.toContain("<button");
     expect(html).not.toContain("<input");
     expect(html).not.toContain("<a ");

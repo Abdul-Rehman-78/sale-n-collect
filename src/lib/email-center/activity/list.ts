@@ -35,7 +35,7 @@ export type ActivityRow = {
   lane: string;
   purpose: string;
   connectionKey: string;
-  /** True when the message went out through the JadeedX platform route instead of the company's. */
+  /** True when the message went out through the Amekit Sales and Collect platform route instead of the company's. */
   usedPlatformFallback: boolean;
   status: string;
   fromEmail: string;

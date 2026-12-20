@@ -1198,7 +1198,7 @@ function MoveReasonDialog({ prompt, layout, reason, onReasonChange, busy, canSen
 
           {kind === "manual" ? (
             <p className="rounded-xl bg-[var(--color-field)] px-3.5 py-2.5 text-[13px] leading-snug text-muted-foreground">
-              No email or WhatsApp message goes out.
+              No email or message goes out.
             </p>
           ) : kind === "disputed" ? (
             <div className="flex items-start gap-3 rounded-2xl bg-amber-50 px-4 py-3 dark:bg-amber-950/40">

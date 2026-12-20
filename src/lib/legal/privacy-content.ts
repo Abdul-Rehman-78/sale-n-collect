@@ -4,7 +4,7 @@ export const PRIVACY_EN: LegalDocument = {
   title: "Privacy Policy",
   updated: "Last updated: 14 December 2026",
   summary:
-    "What JadeedX ERP collects, why, who else handles it, and how to ask for access, correction, or deletion.",
+    "What Amekit Sales and Collect collects, why, who else handles it, and how to ask for access, correction, or deletion.",
   highlights: [
     { label: "Your records", text: "Your company controls what it enters. Jadeedx hosts it." },
     { label: "Cookies", text: "No analytics or advertising cookies" },
@@ -13,11 +13,11 @@ export const PRIVACY_EN: LegalDocument = {
   ],
   sections: [
     {
-      title: "Who operates JadeedX ERP",
+      title: "Who operates Amekit Sales and Collect",
       blocks: [
         {
           kind: "p",
-          text: "**Jadeedx (PVT) Limited** operates **JadeedX ERP**, a cloud business application for Pakistani companies. Jadeedx runs the software, hosts your data, and decides how accounts and security work.",
+          text: "**Jadeedx (PVT) Limited** operates **Amekit Sales and Collect**, a cloud business application for Pakistani companies. Jadeedx runs the software, hosts your data, and decides how accounts and security work.",
         },
         {
           kind: "p",
@@ -75,7 +75,7 @@ export const PRIVACY_EN: LegalDocument = {
         },
         {
           kind: "p",
-          text: "**WhatsApp.** We send sign-in codes, password notices, document PDFs, and billing reminders through **Meta WhatsApp**, using either the JadeedX number or your company's own WhatsApp Business account (its access token is stored encrypted). If your company uses the WhatsApp inbox, we receive and store incoming customer messages, photos, documents, voice notes, and delivery and read status from Meta for your company's staff. WhatsApp delivery is best-effort and does not block email if it fails.",
+          text: "**WhatsApp.** We send sign-in codes, password notices, document PDFs, and billing reminders through **Meta WhatsApp**, using either the Amekit Sales and Collect number or your company's own WhatsApp Business account (its access token is stored encrypted). If your company uses the WhatsApp inbox, we receive and store incoming customer messages, photos, documents, voice notes, and delivery and read status from Meta for your company's staff. WhatsApp delivery is best-effort and does not block email if it fails.",
         },
       ],
     },
@@ -197,7 +197,7 @@ export const PRIVACY_EN: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "JadeedX ERP is not intended for anyone under 18. We do not sell personal data.",
+          text: "Amekit Sales and Collect is not intended for anyone under 18. We do not sell personal data.",
         },
       ],
     },
@@ -217,7 +217,7 @@ export const PRIVACY_UR: LegalDocument = {
   title: "Privacy Policy",
   updated: "Akhri tabdeeli: 14 December 2026",
   summary:
-    "JadeedX ERP kya data jama karta hai, kyun, us ko aur kon sambhalta hai, aur rasai, durustagi ya hazfi ki darkhast kaise karein.",
+    "Amekit Sales and Collect kya data jama karta hai, kyun, us ko aur kon sambhalta hai, aur rasai, durustagi ya hazfi ki darkhast kaise karein.",
   highlights: [
     { label: "Aap ke records", text: "Company jo darj karti hai us par us ka ikhtiyar hai. Jadeedx use host karti hai." },
     { label: "Cookies", text: "Analytics ya advertising cookies nahi" },
@@ -226,11 +226,11 @@ export const PRIVACY_UR: LegalDocument = {
   ],
   sections: [
     {
-      title: "JadeedX ERP kon chalata hai",
+      title: "Amekit Sales and Collect kon chalata hai",
       blocks: [
         {
           kind: "p",
-          text: "**Jadeedx (PVT) Limited** **JadeedX ERP** chalati hai, jo Pakistani companies ke liye aik cloud business application hai. Jadeedx software chalati hai, aap ka data host karti hai, aur accounts aur security ka tareeqa tay karti hai.",
+          text: "**Jadeedx (PVT) Limited** **Amekit Sales and Collect** chalati hai, jo Pakistani companies ke liye aik cloud business application hai. Jadeedx software chalati hai, aap ka data host karti hai, aur accounts aur security ka tareeqa tay karti hai.",
         },
         {
           kind: "p",
@@ -288,7 +288,7 @@ export const PRIVACY_UR: LegalDocument = {
         },
         {
           kind: "p",
-          text: "**WhatsApp.** Hum sign-in codes, password notices, document PDFs aur billing reminders **Meta WhatsApp** ke zariye bhejte hain, JadeedX ke number se ya aap ki company ke apne WhatsApp Business account se (us ka access token encrypted shakal mein mehfooz hota hai). Agar aap ki company WhatsApp inbox istemal karti hai to hum company ke staff ke liye Meta se aane wale customer messages, photos, documents, voice notes, aur delivery aur read status wasool aur mehfooz karte hain. WhatsApp delivery best-effort hai aur nakam ho to email ko nahi rokti.",
+          text: "**WhatsApp.** Hum sign-in codes, password notices, document PDFs aur billing reminders **Meta WhatsApp** ke zariye bhejte hain, Amekit Sales and Collect ke number se ya aap ki company ke apne WhatsApp Business account se (us ka access token encrypted shakal mein mehfooz hota hai). Agar aap ki company WhatsApp inbox istemal karti hai to hum company ke staff ke liye Meta se aane wale customer messages, photos, documents, voice notes, aur delivery aur read status wasool aur mehfooz karte hain. WhatsApp delivery best-effort hai aur nakam ho to email ko nahi rokti.",
         },
       ],
     },
@@ -410,7 +410,7 @@ export const PRIVACY_UR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "JadeedX ERP 18 saal se kam umar ke kisi bhi shakhs ke liye nahi hai. Hum personal data farokht nahi karte.",
+          text: "Amekit Sales and Collect 18 saal se kam umar ke kisi bhi shakhs ke liye nahi hai. Hum personal data farokht nahi karte.",
         },
       ],
     },
@@ -430,7 +430,7 @@ export const PRIVACY_UR_AR: LegalDocument = {
   title: "رازداری کی پالیسی",
   updated: "آخری ترمیم: 14 دسمبر 2026",
   summary:
-    "JadeedX ERP کیا ڈیٹا جمع کرتا ہے، کیوں، اسے اور کون سنبھالتا ہے، اور رسائی، درستگی یا حذف کی درخواست کیسے کریں۔",
+    "Amekit Sales and Collect کیا ڈیٹا جمع کرتا ہے، کیوں، اسے اور کون سنبھالتا ہے، اور رسائی، درستگی یا حذف کی درخواست کیسے کریں۔",
   highlights: [
     { label: "آپ کے ریکارڈ", text: "کمپنی جو کچھ درج کرتی ہے اس پر اسی کا اختیار ہے۔ Jadeedx اسے ہوسٹ کرتی ہے۔" },
     { label: "کوکیز", text: "انیلیٹکس یا اشتہاری کوکیز نہیں" },
@@ -439,11 +439,11 @@ export const PRIVACY_UR_AR: LegalDocument = {
   ],
   sections: [
     {
-      title: "JadeedX ERP کون چلاتا ہے",
+      title: "Amekit Sales and Collect کون چلاتا ہے",
       blocks: [
         {
           kind: "p",
-          text: "**Jadeedx (PVT) Limited** **JadeedX ERP** چلاتی ہے، جو پاکستانی کمپنیوں کے لیے ایک کلاؤڈ کاروباری ایپلیکیشن ہے۔ Jadeedx سافٹ ویئر چلاتی ہے، آپ کا ڈیٹا ہوسٹ کرتی ہے، اور اکاؤنٹس اور سیکیورٹی کا طریقہ طے کرتی ہے۔",
+          text: "**Jadeedx (PVT) Limited** **Amekit Sales and Collect** چلاتی ہے، جو پاکستانی کمپنیوں کے لیے ایک کلاؤڈ کاروباری ایپلیکیشن ہے۔ Jadeedx سافٹ ویئر چلاتی ہے، آپ کا ڈیٹا ہوسٹ کرتی ہے، اور اکاؤنٹس اور سیکیورٹی کا طریقہ طے کرتی ہے۔",
         },
         {
           kind: "p",
@@ -501,7 +501,7 @@ export const PRIVACY_UR_AR: LegalDocument = {
         },
         {
           kind: "p",
-          text: "**WhatsApp۔** ہم سائن ان کوڈز، پاس ورڈ کی اطلاعات، دستاویزی PDF اور بلنگ کی یاد دہانیاں **Meta WhatsApp** کے ذریعے بھیجتے ہیں، JadeedX کے نمبر سے یا آپ کی کمپنی کے اپنے WhatsApp Business اکاؤنٹ سے (اس کا ایکسیس ٹوکن انکرپٹڈ شکل میں محفوظ ہوتا ہے)۔ اگر آپ کی کمپنی WhatsApp ان باکس استعمال کرتی ہے تو ہم کمپنی کے عملے کے لیے Meta سے آنے والے گاہکوں کے پیغامات، تصاویر، دستاویزات، وائس نوٹس، اور ڈیلیوری اور ریڈ اسٹیٹس وصول اور محفوظ کرتے ہیں۔ WhatsApp ڈیلیوری بہترین کوشش پر مبنی ہے اور ناکامی کی صورت میں ای میل کو نہیں روکتی۔",
+          text: "**WhatsApp۔** ہم سائن ان کوڈز، پاس ورڈ کی اطلاعات، دستاویزی PDF اور بلنگ کی یاد دہانیاں **Meta WhatsApp** کے ذریعے بھیجتے ہیں، Amekit Sales and Collect کے نمبر سے یا آپ کی کمپنی کے اپنے WhatsApp Business اکاؤنٹ سے (اس کا ایکسیس ٹوکن انکرپٹڈ شکل میں محفوظ ہوتا ہے)۔ اگر آپ کی کمپنی WhatsApp ان باکس استعمال کرتی ہے تو ہم کمپنی کے عملے کے لیے Meta سے آنے والے گاہکوں کے پیغامات، تصاویر، دستاویزات، وائس نوٹس، اور ڈیلیوری اور ریڈ اسٹیٹس وصول اور محفوظ کرتے ہیں۔ WhatsApp ڈیلیوری بہترین کوشش پر مبنی ہے اور ناکامی کی صورت میں ای میل کو نہیں روکتی۔",
         },
       ],
     },
@@ -623,7 +623,7 @@ export const PRIVACY_UR_AR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "JadeedX ERP 18 سال سے کم عمر کسی کے لیے نہیں ہے۔ ہم ذاتی ڈیٹا فروخت نہیں کرتے۔",
+          text: "Amekit Sales and Collect 18 سال سے کم عمر کسی کے لیے نہیں ہے۔ ہم ذاتی ڈیٹا فروخت نہیں کرتے۔",
         },
       ],
     },

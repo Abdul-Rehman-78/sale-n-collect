@@ -7,7 +7,7 @@ import { GetAccessForm } from "@/components/get-access-form";
 import { LANDING_DEMO_HREF } from "@/components/landing/landing-content";
 import { useAuthFlow } from "@/lib/i18n/use-auth-flow";
 
-/** Body of the "Get access" page: join an existing company or bring a new one onto JadeedX. */
+/** Body of the "Get access" page: join an existing company or bring a new one onto Amekit Sales and Collect. */
 export function GetAccessPanel({ desktopMinimal = false }: { desktopMinimal?: boolean }) {
   const { copy } = useAuthFlow();
   const a = copy.access;

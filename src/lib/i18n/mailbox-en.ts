@@ -85,8 +85,8 @@ export const MAILBOX_0 = {
   "mailbox.autoSyncOff": "Auto-sync off · use refresh to check for new mail",
   "mailbox.demoHelp":
     "Demo inbox: sending is disabled. You can test reading, replies, and draft editing.",
-  "mailbox.sendOnlyBadge": "JadeedX Email · Send only",
-  "mailbox.sendOnlyEmpty": "Emails you send to customers from JadeedX will appear here.",
+  "mailbox.sendOnlyBadge": "Amekit Sales and Collect Email · Send only",
+  "mailbox.sendOnlyEmpty": "Emails you send to customers from Amekit Sales and Collect will appear here.",
   "mailbox.sendOnlyEmptyHelp": "This view is read-only. Mail is sent from invoices, documents and Collections.",
   "mailbox.contentNotStored": "The content of this email was not kept. Mail sent before this view was added shows recipients and status only.",
   "mailbox.status.queued": "Sending",

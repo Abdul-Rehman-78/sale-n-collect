@@ -5,7 +5,7 @@ import { useGlobalLoading } from "@/components/loading/loading-provider";
 import { AppLink as Link } from "@/components/loading/app-link";
 import { useEffect, useRef, useState, useTransition } from "react";
 import Image from "next/image";
-import { Lock, Mail, MessageCircle, ShieldCheck } from "lucide-react";
+import { Lock, Mail, ShieldCheck } from "lucide-react";
 import { login, requestLoginCode, verifyLoginCode } from "@/actions/auth";
 import { TurnstileField } from "@/components/turnstile-field";
 import { AuthFloatingField, SignInFloForm } from "@/components/ui/sign-in-flo";
@@ -222,17 +222,6 @@ export function LoginForm({
             <Lock className="size-[17px]" strokeWidth={2} aria-hidden="true" />
             {copy.login.tabPassword}
           </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={method === "otp"}
-            data-active={method === "otp" ? "true" : undefined}
-            disabled={pending}
-            onClick={() => switchMethod("otp")}
-          >
-            <MessageCircle className="size-[17px]" strokeWidth={2} aria-hidden="true" />
-            {copy.login.tabCode}
-          </button>
         </div>
       ) : null}
 
@@ -407,40 +396,6 @@ export function LoginForm({
         <TurnstileField />
       </SignInFloForm>
 
-      {method === "password" ? (
-        <>
-          {desktopMinimal ? (
-            <>
-              <div className="auth-minimal-divider">{copy.login.minimalOrContinueWith}</div>
-              <button
-                type="button"
-                className="auth-minimal-wa-btn"
-                disabled={pending}
-                onClick={() => switchMethod("otp")}
-              >
-                <span className="auth-minimal-wa-icon" aria-hidden="true">
-                  <Image src={AUTH_LOGOS.whatsappMono} alt="" width={25} height={25} unoptimized />
-                </span>
-                {copy.login.minimalWhatsappCta}
-              </button>
-            </>
-          ) : null}
-          <div className={desktopMinimal ? "auth-legacy-only" : undefined}>
-            <div className="auth-divider">{copy.login.noPasswordYet}</div>
-            <button
-              type="button"
-              className="auth-secondary-btn"
-              disabled={pending}
-              onClick={() => switchMethod("otp")}
-            >
-              <span className="auth-wa-glyph" aria-hidden="true">
-                <Image src={AUTH_LOGOS.whatsappMono} alt="" width={26} height={26} unoptimized />
-              </span>
-              {copy.login.getCodeCta}
-            </button>
-          </div>
-        </>
-      ) : null}
 
       {method === "otp" && desktopMinimal ? (
         <button

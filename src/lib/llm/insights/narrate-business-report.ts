@@ -51,7 +51,7 @@ function redactedReportJson(model: BusinessReportModel) {
 }
 
 function buildReportPrompt(model: BusinessReportModel): string {
-  return `You are a business analyst for a Pakistani SME using JadeedX ERP (FBR digital invoicing and purchases).
+  return `You are a business analyst for a Pakistani SME using Amekit Sales and Collect (FBR digital invoicing and purchases).
 Write an executive summary for a downloadable business analysis report using ONLY the JSON facts below.
 Use plain language for Pakistani SME owners; PKR amounts may be rounded.
 FBR open-queue metrics are all-time; period KPIs use the report date range only.

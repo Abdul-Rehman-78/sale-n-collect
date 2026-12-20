@@ -48,10 +48,10 @@ export function buildPasswordResetOtpEmailContent(input: {
   expiresInMinutes: number;
   override?: PlatformEmailCopyOverride;
 }): EmailContent {
-  const subject = input.override?.subject?.trim() || "Your JadeedX ERP password reset code";
+  const subject = input.override?.subject?.trim() || "Your Amekit Sales and Collect password reset code";
   const headline = input.override?.headline?.trim() || "Your reset code";
   const text =
-    `We received a request to reset your JadeedX ERP password.\n\n` +
+    `We received a request to reset your Amekit Sales and Collect password.\n\n` +
     `Your reset code is: ${input.code}\n\n` +
     `This code expires in ${input.expiresInMinutes} minutes. If you did not request a reset, you can ignore this email.` +
     plainFooterLines();
@@ -62,7 +62,7 @@ export function buildPasswordResetOtpEmailContent(input: {
     headline,
     preheader: `Password reset code ${input.code}`,
     bodyHtml: `
-      ${renderParagraph("Use this code to reset your JadeedX ERP password:")}
+      ${renderParagraph("Use this code to reset your Amekit Sales and Collect password:")}
       ${renderSpacer(16)}
       ${renderOtpDigits(input.code)}
       ${renderSpacer(16)}
@@ -79,9 +79,9 @@ export function buildPasswordChangedEmailContent(input: {
   override?: PlatformEmailCopyOverride;
 }): EmailContent {
   const intro = input.changedByAdmin
-    ? "Your company administrator reset your JadeedX ERP password."
-    : "Your JadeedX ERP password was changed successfully.";
-  const subject = input.override?.subject?.trim() || "Your JadeedX ERP password was updated";
+    ? "Your company administrator reset your Amekit Sales and Collect password."
+    : "Your Amekit Sales and Collect password was changed successfully.";
+  const subject = input.override?.subject?.trim() || "Your Amekit Sales and Collect password was updated";
   const headline = input.override?.headline?.trim() || "Password updated";
 
   const text =

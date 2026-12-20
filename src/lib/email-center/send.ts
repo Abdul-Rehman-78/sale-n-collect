@@ -16,9 +16,9 @@ import { getSupabaseServiceRole } from "@/lib/supabase/server";
 registerGmailAccessLoader(getGmailAccess);
 
 /** Platform fallback From when no EMAIL_FROM is set. Matches the existing ERP default. */
-const DEFAULT_PLATFORM_FROM = "JadeedX ERP <hi@moizdev.tech>";
-const DEFAULT_PLATFORM_DISPLAY_NAME = "JadeedX ERP";
-const SUPPORT_EMAIL = "support@jadeedx.com";
+const DEFAULT_PLATFORM_FROM = "Amekit Sales and Collect <hi@moizdev.tech>";
+const DEFAULT_PLATFORM_DISPLAY_NAME = "Amekit Sales and Collect";
+const SUPPORT_EMAIL = "support@salesandcollect.com";
 
 /**
  * Splits an EMAIL_FROM value ("Name <address>" or a bare address) so the gateway

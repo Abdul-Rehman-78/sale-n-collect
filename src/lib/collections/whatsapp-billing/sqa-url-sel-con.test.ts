@@ -7,7 +7,7 @@ import { TENANT_A, TENANT_B } from "@/lib/collections/whatsapp-billing/testing/a
 const sends = vi.hoisted(() => ({ count: 0 }));
 
 vi.mock("@/lib/db", () => billingDbMockExports());
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/collections/whatsapp-billing/document-pdf", () => ({
   loadBillingDocumentPdf: async () => ({
     ok: true,

@@ -17,7 +17,7 @@ const sends = vi.hoisted(() => ({ count: 0, failIds: new Set<string>(), to: [] a
 const memory = getBillingTestHarness().memory;
 
 vi.mock("@/lib/db", () => billingDbMockExports());
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/whatsapp/company-connection", () => ({
   resolveCompanyWhatsAppSendingAccount: async () =>
     process.env.SQA_ACCOUNT_UNREADY === "1"

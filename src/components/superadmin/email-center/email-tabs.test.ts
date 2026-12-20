@@ -89,7 +89,7 @@ describe("companyEmailHref", () => {
 });
 
 describe("templates tab", () => {
-  it("defaults the preview to the JadeedX follow-up email", () => {
+  it("defaults the preview to the Amekit Sales and Collect follow-up email", () => {
     expect(parseTemplatePreviewId(undefined)).toBe("document-followup");
     expect(parseTemplatePreviewId("nope")).toBe("document-followup");
     expect(parseTemplatePreviewId(" Document-WhatsApp ")).toBe("document-whatsapp");

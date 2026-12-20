@@ -4,10 +4,10 @@
  * layered on later without touching layout code.
  */
 
-export const LANDING_DEMO_HREF = "https://wa.me/923392003691?text=Hi%2C%20I%27d%20like%20a%20JadeedX%20ERP%20demo";
+export const LANDING_DEMO_HREF = "https://wa.me/923392003691?text=Hi%2C%20I%27d%20like%20a%20Amekit%20Sales%20and%20Collect%20demo";
 export const LANDING_WHATSAPP_HREF = "https://wa.me/923392003691";
 export const LANDING_WHATSAPP_DISPLAY = "+92 339 2003691";
-export const LANDING_EMAIL = "support@erp.jadeedx.com";
+export const LANDING_EMAIL = "support@erp.salesandcollect.com";
 
 export const LANDING_ASSETS = {
   logo: "/branding/jadeedx-erp-logo-dark.svg",
@@ -40,7 +40,6 @@ export const AVATARS = {
 export const NAV_LINKS = [
   { href: "#flow", label: "Platform" },
   { href: "#fbr", label: "FBR" },
-  { href: "#whatsapp", label: "WhatsApp" },
   { href: "#ai", label: "AI" },
   { href: "#email", label: "Email" },
   { href: "#hr", label: "HR & Payroll" },
@@ -55,7 +54,7 @@ export const FLOW_STEPS: { icon: FlowIcon; title: string; body: string }[] = [
   { icon: "create", title: "Create", body: "Customer, HS code and tax fill in as you type." },
   { icon: "validate", title: "Validate", body: "FBR checks it before anything is filed." },
   { icon: "fiscalize", title: "Fiscalize", body: "IRN and QR land on the PDF automatically." },
-  { icon: "deliver", title: "Deliver", body: "Sent by WhatsApp or your own email." },
+  { icon: "deliver", title: "Deliver", body: "Sent by email." },
   { icon: "collect", title: "Collect", body: "Reminders escalate until it is marked paid." },
   { icon: "report", title: "Report", body: "Stock, ledger and Insights update at once." },
 ];

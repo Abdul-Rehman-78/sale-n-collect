@@ -146,13 +146,13 @@ export async function access(send = false, fresh = send) {
 }
 export type Context = Awaited<ReturnType<typeof access>>;
 
-/** True for the read-only context of a company that sends through the shared JadeedX number. */
+/** True for the read-only context of a company that sends through the shared Amekit Sales and Collect number. */
 export function isSendOnlyContext(ctx: Context): boolean {
   return (ctx.row.accountSource as string) !== "own";
 }
 
 /**
- * Inbox access for a company on the shared JadeedX (platform) number. Those companies cannot receive replies
+ * Inbox access for a company on the shared Amekit Sales and Collect (platform) number. Those companies cannot receive replies
  * there, so they see what they sent. With `send`, they may send the platform apology templates and nothing else.
  * Returns null when the company has its own connected account (use `access`). Never grants assign or payment
  * confirmation, and never carries a company token: the shared number's credentials are read on each Meta call.
@@ -169,7 +169,7 @@ export async function accessSendOnly(send = false): Promise<Context | null> {
   if (row && row.accountSource === "own" && row.accessTokenEncrypted && row.phoneNumberId !== platformPhone) {
     return null;
   }
-  if (!platform) throw new Error("JadeedX WhatsApp is not configured.");
+  if (!platform) throw new Error("Amekit Sales and Collect WhatsApp is not configured.");
   return {
     user,
     tenant,
@@ -238,7 +238,7 @@ export function createInboxRealtimeToken(ctx: Context, now = Date.now()) {
   return `${content}.${signature}`;
 }
 export async function graph(ctx: Context, path: string, body?: unknown) {
-  // A send-only company reaches Meta only through the shared JadeedX number, for its apology templates.
+  // A send-only company reaches Meta only through the shared Amekit Sales and Collect number, for its apology templates.
   const token = ctx.sendOnly
     ? readPlatformWhatsAppCredentials()?.accessToken
     : ctx.account.status === "ready" && ctx.account.source === "own"
@@ -699,7 +699,7 @@ export async function send(
     throw new Error("Invalid request ID.");
   const p = input.payload;
   if (ctx.sendOnly && (p.type !== "template" || apologyFamilyOf(p.template?.name ?? "") !== "platform"))
-    throw new Error("Only apology templates can be sent from JadeedX WhatsApp.");
+    throw new Error("Only apology templates can be sent from Amekit Sales and Collect WhatsApp.");
   const [c, priorRes, latestInboundRes, replyRes] = await Promise.all([
     conversation(ctx, input.conversationId),
     sb()

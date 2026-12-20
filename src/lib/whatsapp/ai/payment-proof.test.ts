@@ -22,7 +22,7 @@ function makeExtraction(overrides: Partial<ExtractedPaymentProof> = {}): Extract
     transactionRef: "TID-998877",
     transactionDate: "2026-11-19",
     senderName: "Ali Traders",
-    receiverName: "JadeedX Solutions",
+    receiverName: "Amekit Sales and Collect Solutions",
     receiverAccountLast4: "4321",
     invoiceRefMentioned: null,
     confidence: 0.96,
@@ -290,7 +290,7 @@ describe("payment-proof-rules", () => {
   it("builds dynamic 24h full and partial replies across English, Roman Urdu, and Urdu script", () => {
     const fullEn = buildDynamicPaymentReply({
       customerName: "Ali Traders",
-      companyName: "JadeedX",
+      companyName: "Amekit Sales and Collect",
       amountPaid: 50_000,
       remainingBalance: 0,
       invoiceNo: "INV-0041",
@@ -302,7 +302,7 @@ describe("payment-proof-rules", () => {
 
     const partialEn = buildDynamicPaymentReply({
       customerName: "Ali Traders",
-      companyName: "JadeedX",
+      companyName: "Amekit Sales and Collect",
       amountPaid: 30_000,
       remainingBalance: 20_000,
       invoiceNo: "INV-0041",
@@ -314,7 +314,7 @@ describe("payment-proof-rules", () => {
 
     const partialUr = buildDynamicPaymentReply({
       customerName: "Ali Traders",
-      companyName: "JadeedX",
+      companyName: "Amekit Sales and Collect",
       amountPaid: 30_000,
       remainingBalance: 20_000,
       invoiceNo: "INV-0041",
@@ -326,7 +326,7 @@ describe("payment-proof-rules", () => {
 
     const partialUrAr = buildDynamicPaymentReply({
       customerName: "Ali Traders",
-      companyName: "JadeedX",
+      companyName: "Amekit Sales and Collect",
       amountPaid: 30_000,
       remainingBalance: 20_000,
       invoiceNo: "INV-0041",

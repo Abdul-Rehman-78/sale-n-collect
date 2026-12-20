@@ -103,7 +103,7 @@ The superadmin Templates page shows `erp_party_document` in the WhatsApp section
 ## Errors
 
 - Template not approved: **Send** disabled. The sheet says `erp_party_document` must be approved on this WhatsApp account.
-- Company own account not ready: **Send** disabled. No fallback to the JadeedX number.
+- Company own account not ready: **Send** disabled. No fallback to the Amekit Sales and Collect number.
 - Invalid phone: **Send** disabled until a valid Pakistan mobile is entered.
 - No posted documents: empty state.
 - PDF render failure or Meta error on one document: that row is **Failed**. The rest continue.

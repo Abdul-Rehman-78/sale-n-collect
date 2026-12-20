@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, User } from "lucide-react";
 import { toast } from "sonner";
@@ -407,6 +408,7 @@ export function AddToRecurringDialog({
                   <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">Sent to the client&apos;s email address.</span>
                 </span>
               </label>
+              {WHATSAPP_CHANNEL_ENABLED && (
               <label htmlFor="add-recurring-send-whatsapp" className="flex cursor-pointer items-center gap-3.5 border-t border-border px-4 py-3.5">
                 <Checkbox
                   id="add-recurring-send-whatsapp"
@@ -419,6 +421,7 @@ export function AddToRecurringDialog({
                   <span className="mt-0.5 block text-[12.5px] leading-snug text-muted-foreground">Sends the invoice PDF to the client&apos;s WhatsApp number.</span>
                 </span>
               </label>
+              )}
             </div>
 
             <div className={cn(GROUP_HEADING, "mt-1")}>

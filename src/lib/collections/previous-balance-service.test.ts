@@ -27,7 +27,7 @@ function invoice(previousBalanceItems: CollectionInvoicePrintData["previousBalan
     version: 1,
     status: "final",
     lines: [{ description: "Retainership Fee (Service period: December 2026)", qty: 1, rate: 7000, amount: 7000 }],
-    company: { name: "JadeedX", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
+    company: { name: "Amekit Sales and Collect", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
     layout: { ...DEFAULT_TEMPLATE_LAYOUT, showBankDetails: false, terms: "", headerText: "", footerText: "" },
     flyer: null,
   };

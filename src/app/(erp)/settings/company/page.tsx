@@ -7,7 +7,7 @@ import { CompanyWorkspaceSkeleton } from "@/components/company/company-workspace
 async function CompanySettingsContent({ rawTab }: { rawTab?: string }) {
   const data = await meterCpu("page:settings-company", () => loadCompanyWorkspace());
   const accountingAvailable = data.access.financialYearView || data.access.documentsView || data.access.collectionsView;
-  const whatsappAvailable = data.access.companyView && Boolean(data.whatsapp);
+  const whatsappAvailable = false; // WhatsApp removed from ERP for now
   const storageAvailable = Boolean(data.access.storageView && data.storage);
   let tab: CompanyTab = "details";
   if (rawTab === "accounting" && accountingAvailable) tab = "accounting";

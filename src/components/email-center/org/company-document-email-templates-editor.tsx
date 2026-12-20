@@ -197,7 +197,7 @@ export function CompanyDocumentEmailTemplatesEditor({
               )}
             >
               {readOnly
-                ? "Managed by JadeedX"
+                ? "Managed by Amekit Sales and Collect"
                 : selected.customized
                   ? "Customized by your company"
                   : "Using platform default"}
@@ -253,7 +253,7 @@ export function CompanyDocumentEmailTemplatesEditor({
             </Field>
             {readOnly ? (
               <p className="text-sm text-muted-foreground">
-                This email is sent automatically with matching bills. Its wording is managed by JadeedX.
+                This email is sent automatically with matching bills. Its wording is managed by Amekit Sales and Collect.
               </p>
             ) : null}
             <div className={cn("flex flex-wrap items-center gap-3", readOnly && "hidden")}>

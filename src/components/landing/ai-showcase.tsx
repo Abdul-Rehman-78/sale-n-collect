@@ -31,7 +31,7 @@ const ICONS: Record<AiCapIcon, LucideIcon> = {
 };
 
 const SCENE_LABELS = [
-  { label: "WhatsApp · Hamza", tag: "Sample" },
+  { label: "Email · Hamza", tag: "Sample" },
   { label: "Ask your data", tag: "Sample data" },
   { label: "Purchases · Import", tag: "Sample" },
   { label: "Insights · Business analysis", tag: "Sample data" },

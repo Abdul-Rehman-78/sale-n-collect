@@ -37,7 +37,7 @@ const TEMPLATE_KIND = "document_pdf" as const;
  * A real one-page PDF Meta will accept as a document-header sample.
  * The previous stub was only a `%PDF` header, so the media upload or the template send was rejected.
  */
-export function whatsappDocumentPdfFixtureBytes(title = "JadeedX ERP sample tax invoice"): Buffer {
+export function whatsappDocumentPdfFixtureBytes(title = "Amekit Sales and Collect sample tax invoice"): Buffer {
   const safe = title.replace(/[()\\]/g, " ").replace(/[^\x20-\x7E]/g, " ").slice(0, 70);
   const content = `BT /F1 16 Tf 72 720 Td (${safe}) Tj ET`;
   const objects = [

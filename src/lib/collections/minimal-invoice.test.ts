@@ -27,7 +27,7 @@ function invoice(overrides: Partial<CollectionInvoicePrintData> = {}): Collectio
     version: 1,
     status: "final",
     lines: [{ description: "Netflix (Service period: December 2026)", qty: 1, rate: 3400, amount: 3400 }],
-    company: { name: "JadeedX", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
+    company: { name: "Amekit Sales and Collect", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
     layout: { ...DEFAULT_TEMPLATE_LAYOUT },
     flyer: null,
     ...overrides,

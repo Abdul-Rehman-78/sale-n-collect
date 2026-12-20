@@ -13,7 +13,7 @@ test.describe("01 - Navigation, Shell, Responsive Layout & Non-Functional UI", (
     const telemetry = attachTelemetry(page);
 
     await gotoPartiesPage(page, "vendors", telemetry);
-    await expect(page.getByText(/JadeedX.*Vendors|Vendors/i).first()).toBeVisible();
+    await expect(page.getByText(/Amekit.*Vendors|Vendors/i).first()).toBeVisible();
 
     // Navigate via sidebar to Clients
     const clientsLink = page.locator('a[href="/maintain/clients"]').first();

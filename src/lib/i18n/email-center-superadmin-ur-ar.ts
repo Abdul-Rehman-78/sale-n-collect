@@ -414,7 +414,7 @@ export const EMAIL_CENTER_SUPERADMIN_UR_AR: Messages = {
   "emailSuper.tab.platform": "پلیٹ فارم",
   "emailSuper.tab.requests": "درخواستیں",
   "emailSuper.tab.templates": "ٹیمپلیٹس",
-  "emailSuper.templates.followup.name": "JadeedX فالو اپ ای میل",
+  "emailSuper.templates.followup.name": "Amekit Sales and Collect فالو اپ ای میل",
   "emailSuper.templates.granted_aria": "{total} میں سے {count} دیے گئے",
   "emailSuper.templates.isp.name": "ISP Engineering ای میل",
   "emailSuper.templates.list_title": "پلیٹ فارم ای میل ٹیمپلیٹس",

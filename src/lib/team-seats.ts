@@ -25,7 +25,7 @@ export function countTeamSeats(input: { activeMembers: number; pendingInvites: n
 }
 
 export const TEAM_ALLOWANCE_FULL_MESSAGE =
-  "Your team allowance is full. Pending invites reserve seats until they expire or the member signs up. Upgrade the plan or contact JadeedX to raise the limit.";
+  "Your team allowance is full. Pending invites reserve seats until they expire or the member signs up. Upgrade the plan or contact Amekit Sales and Collect to raise the limit.";
 
 export type SeatCheck =
   | { ok: true; used: number; limit: number | null }

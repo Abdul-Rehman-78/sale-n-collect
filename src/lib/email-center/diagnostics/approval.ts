@@ -42,8 +42,8 @@ export async function startReceivingObservation(
       to: address,
       subject: `${DIAGNOSTIC_CHALLENGE_SUBJECT_PREFIX} ${token}`,
       headers: { [DIAGNOSTIC_CHALLENGE_HEADER]: token },
-      html: "<p>This is a JadeedX ERP receiving check for the approved address. No action is needed.</p>",
-      text: "This is a JadeedX ERP receiving check for the approved address. No action is needed.",
+      html: "<p>This is a Amekit Sales and Collect receiving check for the approved address. No action is needed.</p>",
+      text: "This is a Amekit Sales and Collect receiving check for the approved address. No action is needed.",
       sentByUserId: args.actor.userId,
     });
   } catch {

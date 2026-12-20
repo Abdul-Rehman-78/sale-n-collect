@@ -27,7 +27,7 @@ export type BuildDocumentFollowupEmailPackageInput = {
   logoOverrideBytes?: Buffer | string | null;
   /** Hidden inbox preheader; defaults to trimmed subject when omitted. */
   preheader?: string;
-  /** Header shell. Defaults to the JadeedX follow-up card. */
+  /** Header shell. Defaults to the Amekit Sales and Collect follow-up card. */
   brand?: DocumentEmailBrandId;
 };
 

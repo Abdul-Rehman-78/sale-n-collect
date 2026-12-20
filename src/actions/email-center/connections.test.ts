@@ -69,7 +69,7 @@ import {
 } from "./connections";
 
 const ADMIN = { id: "u-admin", email: "admin@acme.com", name: "Admin", role: "admin", tenantId: "acme-tenant" };
-const SUPERADMIN = { id: "u-root", email: "root@jadeedx.test", name: "Root", role: "superadmin", tenantId: "platform" };
+const SUPERADMIN = { id: "u-root", email: "root@salesandcollect.com", name: "Root", role: "superadmin", tenantId: "platform" };
 
 function permissionsWith(keys: string[], isSuperadminBypass = false) {
   return { keys: new Set(keys), isSuperadminBypass };
@@ -162,7 +162,7 @@ describe("authorization guards", () => {
     expect(mocks.activateRoute).toHaveBeenCalledWith(
       "beta-tenant",
       "resend_send",
-      { userId: "u-root", email: "root@jadeedx.test" },
+      { userId: "u-root", email: "root@salesandcollect.com" },
       { replaceActive: false },
     );
   });

@@ -19,7 +19,7 @@ const SELLER = {
   invoiceType: "Sale Invoice" as const,
   invoiceDate: "2026-10-25",
   sellerNTNCNIC: "2248264",
-  sellerBusinessName: "JadeedX",
+  sellerBusinessName: "Amekit Sales and Collect",
   sellerProvince: "Punjab",
   sellerAddress: "Isp Engineering workshop, Band Road, Shadi Pura, Wagha Town, Lahore",
   invoiceRefNo: "",

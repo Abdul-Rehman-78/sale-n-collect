@@ -7,7 +7,7 @@
 
 - One `CompanyWhatsAppConnection` row per company. No row means the company admin manages it and sends use the platform Meta account.
 - Company choice covers invites, welcome, document PDF, and collections. Signup OTP, password reset, password-changed, and the superadmin template test always use the platform environment credentials.
-- A company’s own account is selected only after a Graph test succeeds. A failed first test leaves sends on the platform account and stores the entered credentials with a short failure message. After the source is `own`, a later failed test marks health as failing and those four sends stop. They do not fall back to the JadeedX number.
+- A company’s own account is selected only after a Graph test succeeds. A failed first test leaves sends on the platform account and stores the entered credentials with a short failure message. After the source is `own`, a later failed test marks health as failing and those four sends stop. They do not fall back to the Amekit Sales and Collect number.
 - `WHATSAPP_ENABLED` gates the platform account only. A ready company account still sends. `WHATSAPP_INVITES_ENABLED` gates platform invites only.
 - The company’s WABA must already have `jadeedx_invite`, `erp_welcome`, and `erp_document_pdf` approved. Template names stay the platform names.
 - No inbox, webhook, app secret, or verify token.

@@ -30,7 +30,7 @@ test.describe("Settings -> Email: Rules, Automation, Activity & Templates", () =
     // Valid update + CC chip add/remove
     const origReplyTo = await senderEmailInput.inputValue();
     await replyToInput.fill(origReplyTo || "hi@moizdev.tech");
-    const testSig = "Regards,\nJadeedX Accounts Team";
+    const testSig = "Regards,\nAmekit Sales and Collect Accounts Team";
     await signatureInput.fill(testSig);
 
     const ccInput = rulesCard.locator("#email-sender-cc");

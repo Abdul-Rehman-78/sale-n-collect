@@ -1,4 +1,4 @@
-# JadeedX ERP — Purchase Documents SQA summary
+# Amekit Sales and Collect — Purchase Documents SQA summary
 
 **Run date:** 2026-10-24  
 **Source package:** `JadeedX_Purchase_Documents_SQA_Package.zip` (382 designed scenarios).  

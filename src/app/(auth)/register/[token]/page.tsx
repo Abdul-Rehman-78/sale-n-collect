@@ -6,7 +6,7 @@ import { AUTH_DESKTOP_LAYOUT } from "@/lib/auth/auth-layout-mode";
 
 export const metadata: Metadata = {
   title: "Registration link retired",
-  description: "This registration flow no longer creates companies on JadeedX ERP.",
+  description: "This registration flow no longer creates companies on Amekit Sales and Collect.",
 };
 
 export default function InvitedRegisterPage() {

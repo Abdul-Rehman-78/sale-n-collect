@@ -13,7 +13,7 @@ describe("LlmSettingsSkeleton", () => {
     expect(html).toContain("sr-only");
     expect(html).toContain("data-llm-settings-skeleton");
     expect(html).not.toContain("data-loading-fallback");
-    expect(html).not.toContain("JadeedX");
+    expect(html).not.toContain("Amekit Sales and Collect");
   });
 
   it("matches the AI providers overview layout and surface tokens", () => {

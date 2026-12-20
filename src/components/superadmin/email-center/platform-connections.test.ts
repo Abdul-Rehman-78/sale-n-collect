@@ -27,8 +27,8 @@ describe("platform route keys", () => {
 
 describe("receivingWebhookUrl", () => {
   it("builds the inbound endpoint from the origin without a double slash", () => {
-    expect(receivingWebhookUrl("https://erp.jadeedx.com/")).toBe("https://erp.jadeedx.com/api/webhooks/resend-inbound");
-    expect(receivingWebhookUrl("https://erp.jadeedx.com")).toBe("https://erp.jadeedx.com/api/webhooks/resend-inbound");
+    expect(receivingWebhookUrl("https://erp.salesandcollect.com/")).toBe("https://erp.salesandcollect.com/api/webhooks/resend-inbound");
+    expect(receivingWebhookUrl("https://erp.salesandcollect.com")).toBe("https://erp.salesandcollect.com/api/webhooks/resend-inbound");
   });
 });
 
@@ -37,10 +37,10 @@ describe("draftStateRow", () => {
 
   it("starts a new route as needs verification and inactive", () => {
     const row = draftStateRow(null, "platform_resend_send", {
-      actorEmail: "root@jadeedx.test",
+      actorEmail: "root@salesandcollect.com",
       now,
       fingerprint: "abc123",
-      fromEmail: "hi@jadeedx.test",
+      fromEmail: "hi@salesandcollect.com",
     });
     expect(row).toMatchObject({
       tenantId: "platform",
@@ -49,25 +49,25 @@ describe("draftStateRow", () => {
       active: false,
       health: "needs_verification",
       credentialFingerprint: "abc123",
-      outboundIdentityEmail: "hi@jadeedx.test",
-      updatedByEmail: "root@jadeedx.test",
+      outboundIdentityEmail: "hi@salesandcollect.com",
+      updatedByEmail: "root@salesandcollect.com",
       updatedAt: now,
     });
   });
 
   it("keeps the route active flag and the stored From when the draft leaves it blank", () => {
     const base = draftStateRow(null, "platform_smtp_send", {
-      actorEmail: "root@jadeedx.test",
+      actorEmail: "root@salesandcollect.com",
       now,
       fingerprint: "old",
-      fromEmail: "hi@jadeedx.test",
+      fromEmail: "hi@salesandcollect.com",
     });
     const next = draftStateRow(
       { ...base, active: true, health: "ready", lastVerifiedAt: now, outboundIdentityVerifiedAt: now },
       "platform_smtp_send",
-      { actorEmail: "root@jadeedx.test", now, fingerprint: "new", fromEmail: null },
+      { actorEmail: "root@salesandcollect.com", now, fingerprint: "new", fromEmail: null },
     );
-    expect(next.outboundIdentityEmail).toBe("hi@jadeedx.test");
+    expect(next.outboundIdentityEmail).toBe("hi@salesandcollect.com");
     expect(next.outboundIdentityVerifiedAt).toBe(now);
     expect(next.credentialFingerprint).toBe("new");
     expect(next.health).toBe("needs_verification");
@@ -76,17 +76,17 @@ describe("draftStateRow", () => {
 
   it("clears the verified From when the From address changes", () => {
     const base = draftStateRow(null, "platform_resend_send", {
-      actorEmail: "root@jadeedx.test",
+      actorEmail: "root@salesandcollect.com",
       now,
       fingerprint: "old",
-      fromEmail: "hi@jadeedx.test",
+      fromEmail: "hi@salesandcollect.com",
     });
     const next = draftStateRow(
       { ...base, outboundIdentityVerifiedAt: now },
       "platform_resend_send",
-      { actorEmail: "root@jadeedx.test", now, fingerprint: "new", fromEmail: "team@jadeedx.test" },
+      { actorEmail: "root@salesandcollect.com", now, fingerprint: "new", fromEmail: "team@salesandcollect.com" },
     );
-    expect(next.outboundIdentityEmail).toBe("team@jadeedx.test");
+    expect(next.outboundIdentityEmail).toBe("team@salesandcollect.com");
     expect(next.outboundIdentityVerifiedAt).toBeNull();
   });
 });

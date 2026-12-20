@@ -12,7 +12,7 @@ import { receivablePageMode } from "@/lib/collections/receivable-open";
 import { buildReceivableSparkSeries } from "@/lib/collections/receivable-spark";
 import { businessDateIso } from "@/lib/collections/status";
 import { resolveTemplateGrants } from "@/lib/templates/service";
-import { BACKUP_BILL_TEMPLATE_ID, RENTAL_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
+import { RENTAL_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
 import { STANDARD_INVOICE_TEMPLATE_ID } from "@/lib/invoice-templates/registry";
 import { PLATFORM_TENANT, currentTenantId } from "@/lib/tenant-scope";
 
@@ -106,14 +106,14 @@ function loadBillColumns() {
     const grants = await resolveTemplateGrants(tenantId, [
       STANDARD_INVOICE_TEMPLATE_ID,
       RENTAL_BILL_TEMPLATE_ID,
-      BACKUP_BILL_TEMPLATE_ID,
     ]);
     return {
       standardGranted: Boolean(grants[STANDARD_INVOICE_TEMPLATE_ID]),
       // The retired electricity bill gets no column. Its saved receivables still appear in the list.
       billGranted: false,
       rentalGranted: Boolean(grants[RENTAL_BILL_TEMPLATE_ID]),
-      backupGranted: Boolean(grants[BACKUP_BILL_TEMPLATE_ID]),
+      // The backup generation bill is no longer an invoice template, so it gets no column.
+      backupGranted: false,
     };
   });
 }

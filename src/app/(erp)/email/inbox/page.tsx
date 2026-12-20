@@ -26,7 +26,7 @@ export default async function EmailInboxPage({
   try {
     const actor = await mailboxActor();
     tenantId = actor.tenantId;
-    // A company on JadeedX-managed email with no mailbox of its own gets a read-only view of what it sent
+    // A company on Amekit-managed email with no mailbox of its own gets a read-only view of what it sent
     // (the email counterpart of the WhatsApp send-only inbox). Everyone else keeps the full workspace.
     const platformSendOnly =
       (await usesPlatformEmail(actor.tenantId)) && (await accessibleAccounts(actor)).length === 0;

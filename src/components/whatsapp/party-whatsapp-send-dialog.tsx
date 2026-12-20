@@ -225,7 +225,7 @@ export function PartyWhatsAppSendButton({
               <div className="min-w-0 md:overflow-y-auto">
                 <p className="mb-2 text-xs font-medium text-muted-foreground">{t("partyWhatsapp.preview")}</p>
                 {focused ? (
-                  <WhatsAppChatPreview bodyText={preview} buttons={[]} businessName={sheet.companyName || "JadeedX ERP"} documentFileName={focused.fileName} />
+                  <WhatsAppChatPreview bodyText={preview} buttons={[]} businessName={sheet.companyName || "Amekit Sales and Collect"} documentFileName={focused.fileName} />
                 ) : null}
               </div>
             </div>

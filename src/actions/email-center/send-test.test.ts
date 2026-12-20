@@ -67,7 +67,7 @@ vi.mock("@/lib/email-center/connections/service", async (importOriginal) => {
 import { listReadySendRoutes, sendTestEmailVia } from "./send-test";
 
 const ADMIN = { id: "u-admin", email: "admin@acme.test", name: "Admin", role: "admin", tenantId: "acme" };
-const SUPERADMIN = { id: "u-root", email: "root@jadeedx.test", name: "Root", role: "superadmin", tenantId: "platform" };
+const SUPERADMIN = { id: "u-root", email: "root@salesandcollect.com", name: "Root", role: "superadmin", tenantId: "platform" };
 
 function route(connectionKey: string, overrides: Partial<ConnectionStateRow> = {}): ConnectionStateRow {
   return {
@@ -316,7 +316,7 @@ describe("sendTestEmailVia", () => {
       "platform",
       "platform_resend_send",
       "bob@example.test",
-      { userId: "u-root", email: "root@jadeedx.test" },
+      { userId: "u-root", email: "root@salesandcollect.com" },
     );
     expect(mocks.sendCompanyEmail).not.toHaveBeenCalled();
     expect(result).toEqual({ ok: true, connectionKey: "platform_resend_send", from: "hi@platform.test", to: "bob@example.test" });
@@ -346,12 +346,12 @@ describe("sendTestEmailVia", () => {
 
   it("names the saved SMTP mailbox provider for an SMTP route", async () => {
     asUser(ADMIN, [SEND_KEY], "acme");
-    mocks.smtpCredentials.set("acme:smtp", { credentials: { host: "smtp.hostinger.com", port: 465, username: "info@jadeedx.com" } });
-    mocks.states = [route("smtp_send", { active: true, outboundIdentityEmail: "info@jadeedx.com" })];
+    mocks.smtpCredentials.set("acme:smtp", { credentials: { host: "smtp.hostinger.com", port: 465, username: "info@salesandcollect.com" } });
+    mocks.states = [route("smtp_send", { active: true, outboundIdentityEmail: "info@salesandcollect.com" })];
 
     const result = await listReadySendRoutes();
 
-    expect(result).toMatchObject({ ok: true, routes: [{ connectionKey: "smtp_send", smtpHost: "smtp.hostinger.com", from: "info@jadeedx.com" }] });
+    expect(result).toMatchObject({ ok: true, routes: [{ connectionKey: "smtp_send", smtpHost: "smtp.hostinger.com", from: "info@salesandcollect.com" }] });
     mocks.smtpCredentials.clear();
   });
 });

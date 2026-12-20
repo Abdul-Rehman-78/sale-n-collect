@@ -157,7 +157,7 @@ async function applyWebhookStatusSeparately(input: WebhookStatusInput): Promise<
 }
 
 /**
- * Platform-number webhook: the shared JadeedX number serves every company, so the tenant is found from the send
+ * Platform-number webhook: the shared Amekit Sales and Collect number serves every company, so the tenant is found from the send
  * itself (its usage event, else its billing message). Updates only the inbox side (receipt, pricing, "Not on
  * WhatsApp"); the platform route already updates the usage event and billing message by message id.
  * Best-effort: a message that is not in any inbox (OTPs, invites) simply has no tenant and is skipped.

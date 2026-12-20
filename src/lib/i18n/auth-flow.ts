@@ -135,9 +135,9 @@ const SERVER_MESSAGE_TRANSLATIONS: Record<string, { ur: string; "ur-ar": string 
     ur: "Yeh invitation expire ho chuka hai. Company admin se naya link mangein.",
     "ur-ar": "یہ دعوت نامہ ختم ہو چکا ہے۔ کمپنی کے ایڈمن سے نیا لنک مانگیں۔",
   },
-  "This company is not active. Contact JadeedX support.": {
-    ur: "Yeh company active nahi hai. JadeedX support se rabta karein.",
-    "ur-ar": "یہ کمپنی فعال نہیں ہے۔ JadeedX سپورٹ سے رابطہ کریں۔",
+  "This company is not active. Contact Amekit Sales and Collect support.": {
+    ur: "Yeh company active nahi hai. Amekit Sales and Collect support se rabta karein.",
+    "ur-ar": "یہ کمپنی فعال نہیں ہے۔ Amekit Sales and Collect سپورٹ سے رابطہ کریں۔",
   },
 };
 

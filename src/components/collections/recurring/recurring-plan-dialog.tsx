@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { useEffect, useMemo, useRef, useState, type ComponentType } from "react";
 import {
   Check,
@@ -1073,6 +1074,7 @@ export function RecurringPlanDialog({
                   onChange={setSendEmailOnPost}
                   bordered={isSale}
                 />
+                {WHATSAPP_CHANNEL_ENABLED && (
                 <DeliveryRow
                   icon={WhatsAppGlyph}
                   title="Send on WhatsApp"
@@ -1088,6 +1090,7 @@ export function RecurringPlanDialog({
                   onChange={setSendWhatsAppOnPost}
                   bordered
                 />
+                )}
               </div>
             </div>
           </div>

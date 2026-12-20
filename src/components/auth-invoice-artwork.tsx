@@ -257,7 +257,7 @@ export function AuthInvoiceArtwork() {
               <Image src={AUTH_LOGOS.whatsappMono} alt="" width={26} height={26} unoptimized />
             </span>
             <span className="auth-wa-title">
-              <strong>JadeedX ERP</strong>
+              <strong>Amekit Sales and Collect</strong>
               <svg className="auth-wa-verified" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.45 15.5 A 4.1 4.1 0 0 1 15.5 20.45 A 4.1 4.1 0 0 1 8.5 20.45 A 4.1 4.1 0 0 1 3.55 15.5 A 4.1 4.1 0 0 1 3.55 8.5 A 4.1 4.1 0 0 1 8.5 3.55 A 4.1 4.1 0 0 1 15.5 3.55 A 4.1 4.1 0 0 1 20.45 8.5 A 4.1 4.1 0 0 1 20.45 15.5 Z" />
                 <path d="M8.5 12.2l2.3 2.3 4.8-4.8" fill="none" stroke="#fff" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />

@@ -1,6 +1,6 @@
 # Purchase document entry
 
-Use cases, user flow, screen interactions, and data flow for the purchase documents in JadeedX ERP.
+Use cases, user flow, screen interactions, and data flow for the purchase documents in Amekit Sales and Collect.
 
 This is the **New** screen under **Purchases** for every purchase type:
 
@@ -118,7 +118,7 @@ Each **New** screen starts a blank document. The editor does not copy lines from
 
 1. The user expands **Purchases** in the sidebar and chooses the type (soft lavender marks the active item).
 2. On the list, **New** opens `/docs/{type}/new`.
-3. The shell paints immediately: breadcrumb `JadeedX / Purchases / New {document}`, **Save draft**, and **Review …** in the top bar.
+3. The shell paints immediately: breadcrumb `Amekit Sales and Collect / Purchases / New {document}`, **Save draft**, and **Review …** in the top bar.
 4. The page scrolls to the top.
 5. Vendor, location, and the item field show **Loading…** while catalog items, vendors, and locations are fetched. The item menu stays closed so an empty catalog is not mistaken for “no items”.
 6. When the fetch finishes:
@@ -137,7 +137,7 @@ Desktop is a warm-grey page with white cards (24px radius). The sidebar stays fi
 
 ```text
 ┌ Sidebar ─┬──────────────────────────────────────────────────────┐
-│ Purchases│  ←  JadeedX / Purchases / New Purchase Invoice       │
+│ Purchases│  ←  Amekit Sales and Collect / Purchases / New Purchase Invoice       │
 │  · PO    │                          [ Save draft ] [ Review … ] │
 │  · GRN   │                                                      │
 │  · PI    │  ┌ Document / Invoice details ──────┐ ┌ Invoice total ┐
@@ -169,7 +169,7 @@ On a phone the same fields stack. The grand-total card moves above the details. 
 | **Discard edits** | Editing a posted document | Drops unsaved edits after a confirm if anything changed. |
 | **Update {document}** | Editing a posted document | Saves and reposts. It does not post a second time. |
 
-While review or save is running, the buttons disable. Post and update cover the page with the full-screen JadeedX loader.
+While review or save is running, the buttons disable. Post and update cover the page with the full-screen Amekit Sales and Collect loader.
 
 Leaving the page with unsaved edits asks the user to stay.
 

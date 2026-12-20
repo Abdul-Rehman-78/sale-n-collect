@@ -247,7 +247,7 @@ export async function queueMailboxSend(input: unknown, scheduledAt?: string) {
       payload: { ...draft, html: sanitizeHtml(draft.html) },
       subject: draft.subject,
       operationId: draft.id,
-      rfcMessageId: `<${id}@jadeedx.com>`,
+      rfcMessageId: `<${id}@salesandcollect.com>`,
       notBefore: notBefore.toISOString(),
     });
   check(result.error);

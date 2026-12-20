@@ -7,7 +7,7 @@ Party types on that list are **Company**, **Employee**, and **Individual**.
 ## Setup
 
 1. Apply `supabase/migrations/20261022120000_whatsapp_billing.sql` on the dev Supabase project before using the page.
-2. Approve the utility template `erp_party_document` on the WhatsApp account this company sends from (JadeedX platform number, or the company’s own Meta account when that connection is ready). Business-initiated messages cannot use free-form text. The three older names `jadeedx_billing_friendly`, `jadeedx_billing_overdue`, and `jadeedx_billing_final` are not used.
+2. Approve the utility template `erp_party_document` on the WhatsApp account this company sends from (Amekit Sales and Collect platform number, or the company’s own Meta account when that connection is ready). Business-initiated messages cannot use free-form text. The three older names `jadeedx_billing_friendly`, `jadeedx_billing_overdue`, and `jadeedx_billing_final` are not used.
 3. On Pending Cash, pick **Friendly reminder**, **Final notice**, or **Overdue notice**. That choice is the `notice_type` parameter. The Templates tab previews the approved wording. It does not edit a separate Meta body.
 4. Set these server environment variables (see `.env.example`). Do not commit real values. A company that uses its own number sends with the credentials saved on that company, not these platform variables.
 

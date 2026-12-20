@@ -12,6 +12,7 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { VerificationCodeInput } from "@/components/ui/verification-code-input";
 import { formatDisplayPhone, formatPhoneInputAsYouType } from "@/lib/phone";
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { cn } from "@/lib/utils";
 
 const rowBase =
@@ -113,6 +114,8 @@ export function ProfileSignInSection({
             <p className="mt-0.5 break-all text-sm text-[var(--color-ink)]">{email}</p>
           </div>
         </div>
+        {WHATSAPP_CHANNEL_ENABLED ? (
+        <>
         <div className={linked ? linkedRowClass : unlinkedRowClass}>
           <WhatsAppTile active={linked} />
           <div className="min-w-0 flex-1">
@@ -184,8 +187,12 @@ export function ProfileSignInSection({
             </Button>
           ) : null}
         </div>
+        </>
+        ) : null}
       </div>
 
+      {WHATSAPP_CHANNEL_ENABLED ? (
+      <>
       {confirmUnlink && linked ? (
         <div className={panelClass}>
           <p className="text-sm text-pretty text-muted-foreground">{t("profile.unlinkPhoneHint")}</p>
@@ -319,6 +326,8 @@ export function ProfileSignInSection({
           </Button>
         </form>
       ) : null}
+        </>
+        ) : null}
     </section>
   );
 }

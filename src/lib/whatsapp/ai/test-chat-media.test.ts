@@ -40,7 +40,7 @@ describe("simulatePaymentProofOutcome", () => {
       duplicateTransactionRef: false,
       mode: "assist_confirm",
       confidenceThreshold: 0.9,
-      companyName: "JadeedX Services",
+      companyName: "Amekit Sales and Collect Services",
       language: "en",
     });
 
@@ -65,7 +65,7 @@ describe("simulatePaymentProofOutcome", () => {
       duplicateTransactionRef: false,
       mode: "auto_record",
       confidenceThreshold: 0.9,
-      companyName: "JadeedX Services",
+      companyName: "Amekit Sales and Collect Services",
       language: "ur",
     });
 
@@ -95,7 +95,7 @@ describe("simulatePaymentProofOutcome", () => {
       duplicateTransactionRef: true,
       mode: "auto_record",
       confidenceThreshold: 0.9,
-      companyName: "JadeedX Services",
+      companyName: "Amekit Sales and Collect Services",
       language: "en",
     });
 
@@ -119,7 +119,7 @@ describe("simulatePaymentProofOutcome", () => {
       duplicateTransactionRef: false,
       mode: "auto_record",
       confidenceThreshold: 0.9,
-      companyName: "JadeedX Services",
+      companyName: "Amekit Sales and Collect Services",
       language: "en",
     });
 
@@ -141,7 +141,7 @@ describe("simulatePaymentProofOutcome", () => {
       duplicateTransactionRef: false,
       mode: "auto_record",
       confidenceThreshold: 0.9,
-      companyName: "JadeedX Services",
+      companyName: "Amekit Sales and Collect Services",
       language: "en",
     });
 

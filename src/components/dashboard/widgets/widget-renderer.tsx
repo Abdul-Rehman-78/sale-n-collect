@@ -19,7 +19,6 @@ import {
   CollectionsRemindersCtaWidget,
   CollectionsStageTrendWidget,
 } from "./collections-widgets";
-import { CommsWhatsAppDeliveryWidget } from "./comms-whatsapp-delivery-widget";
 import { OpsActionQueueWidget } from "./ops-widgets";
 import {
   PurchasesPayablesKpiWidget,
@@ -155,7 +154,7 @@ export function DashboardWidgetRenderer({
         <CollectionsRemindersCtaWidget
           collections={slices.collections.data}
           recurring={slices.recurring?.status === "ok" ? slices.recurring.data : null}
-          canWhatsApp={capabilities.canViewWhatsAppBilling}
+          canWhatsApp={false}
           canEmail={capabilities.canViewEmailBilling}
           ctx={ctx}
         />
@@ -187,9 +186,7 @@ export function DashboardWidgetRenderer({
       ) : null;
 
     case "comms-whatsapp-delivery":
-      return slices.whatsapp?.status === "ok" ? (
-        <CommsWhatsAppDeliveryWidget data={slices.whatsapp.data} ctx={ctx} />
-      ) : null;
+      return null; // WhatsApp is removed from the ERP for now
     case "ops-action-queue":
       return slices.operations?.status === "ok" ? (
         <OpsActionQueueWidget data={slices.operations.data} capabilities={capabilities} ctx={ctx} />

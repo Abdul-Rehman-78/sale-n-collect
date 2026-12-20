@@ -21,7 +21,7 @@ function footerHtml() {
 }
 
 /**
- * Wraps inner body HTML in the shared JadeedX ERP email shell.
+ * Wraps inner body HTML in the shared Amekit Sales and Collect email shell.
  * `eyebrow` is the lime category pill, `headline` the large title on the forest header.
  */
 export function wrapEmailHtml(input: {
@@ -35,7 +35,7 @@ export function wrapEmailHtml(input: {
   return renderEmailDocument({
     title: input.title ?? input.headline ?? JADEEDX_EMAIL_BRAND.productName,
     preheader: input.preheader,
-    eyebrow: input.eyebrow ?? "JadeedX ERP",
+    eyebrow: input.eyebrow ?? "Amekit Sales and Collect",
     headline: input.headline,
     bodyHtml: input.bodyHtml,
     footerHtml: footerHtml(),

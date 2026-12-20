@@ -1,6 +1,6 @@
-# JadeedX ERP
+# Amekit Sales and Collect
 
-JadeedX ERP is an FBR digital invoicing and business management app for Pakistani SMEs. It is built with [Next.js](https://nextjs.org) (App Router), React, TypeScript, Tailwind CSS, and Supabase.
+Amekit Sales and Collect is an FBR digital invoicing and business management app for Pakistani SMEs. It is built with [Next.js](https://nextjs.org) (App Router), React, TypeScript, Tailwind CSS, and Supabase.
 
 ## Getting Started
 

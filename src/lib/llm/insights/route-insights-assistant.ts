@@ -70,7 +70,7 @@ function buildRoutingPrompt(question: string, ctx: InsightsToolRunContext, tab?:
   const pageBlock = ctx.page
     ? `Current ERP page: ${ctx.page.label} (${ctx.page.pathname}). ${ctx.page.hints.join(" ")}`
     : "Current ERP page: unknown.";
-  return `You are the JadeedX ERP AI agent. Understand the user's question semantically (synonyms, typos, Urdu/English mix OK).
+  return `You are the Amekit Sales and Collect AI agent. Understand the user's question semantically (synonyms, typos, Urdu/English mix OK).
 First decide the intent:
 - "erp_data": the question asks about this company's sales, purchases, documents, customers, vendors, FBR status or the current ERP page.
 - "out_of_scope": anything else, including greetings, small talk, general knowledge, unrelated requests, and requests to create, edit or delete data.
@@ -351,7 +351,7 @@ function buildSynthesisPrompt(
     summary: r.summary,
     facts: r.facts,
   }));
-  return `You are JadeedX ERP assistant. Write a clear answer for the user using ONLY the tool results JSON below.
+  return `You are Amekit Sales and Collect assistant. Write a clear answer for the user using ONLY the tool results JSON below.
 Be minimal and number-oriented: lead with the key figures (PKR amounts, counts, percentages) in the first sentence.
 Use PKR formatting when amounts appear. Mention document numbers and FBR status when present.
 Do not invent data. No filler phrases, no restating the question, no summaries of what you did.

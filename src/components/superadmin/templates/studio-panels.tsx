@@ -36,7 +36,7 @@ export function StudioLibrary({ items, selectedId, search, onSearch, channel, on
   onSelectMeta: (item: SyncedMetaTemplate) => void;
 }) {
   const { t } = useI18n();
-  const channels = [["all", "email", "invoice"], ["whatsapp", "attention"]] as const;
+  const channels = [["all", "email", "invoice"], ["attention"]] as const;
   const labels = { all: t("studio.all"), email: "Email", whatsapp: "WhatsApp", invoice: t("studio.print"), attention: t("studio.attention") };
   const needsAttention = (id: TemplateId) => ["not_found", "pending", "rejected"].includes(approvals[id]?.state ?? "");
   const groups = [...new Set(items.map(item => `${item.channel}:${item.group}`))];

@@ -83,8 +83,8 @@ export const MAILBOX_2 = {
   "mailbox.autoSyncOff": "آٹو سنک بند ہے · نئی میل کے لیے ریفریش کریں",
   "mailbox.demoHelp":
     "نمونہ ان باکس: ای میل بھیجنا بند ہے۔ پڑھنے، جواب لکھنے اور مسودے میں ترمیم کو آزمائیں۔",
-  "mailbox.sendOnlyBadge": "JadeedX ای میل · صرف بھیجنا",
-  "mailbox.sendOnlyEmpty": "JadeedX سے کسٹمرز کو بھیجی گئی ای میلز یہاں ظاہر ہوں گی۔",
+  "mailbox.sendOnlyBadge": "Amekit Sales and Collect ای میل · صرف بھیجنا",
+  "mailbox.sendOnlyEmpty": "Amekit Sales and Collect سے کسٹمرز کو بھیجی گئی ای میلز یہاں ظاہر ہوں گی۔",
   "mailbox.sendOnlyEmptyHelp": "یہ صرف دیکھنے کے لیے ہے۔ ای میل انوائسز، دستاویزات اور کلیکشنز سے بھیجی جاتی ہے۔",
   "mailbox.contentNotStored": "اس ای میل کا متن محفوظ نہیں کیا گیا۔ اس ویو سے پہلے بھیجی گئی ای میل میں صرف وصول کنندگان اور حالت نظر آتی ہے۔",
   "mailbox.status.queued": "بھیجی جا رہی ہے",

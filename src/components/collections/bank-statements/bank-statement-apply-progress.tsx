@@ -131,7 +131,7 @@ export function BankStatementApplyProgress({
           </div>
           <div className="min-w-0 flex-1">
             <p className="flex items-baseline gap-1.5">
-              <span className="text-[15px] font-bold">JadeedX</span>
+              <span className="text-[15px] font-bold">Amekit Sales and Collect</span>
               <span className="text-[10px] tracking-[0.14em] text-muted-foreground">ERP</span>
             </p>
             {fileName ? <p className="mt-1 truncate text-xs text-muted-foreground" title={fileName}>{fileName}</p> : null}

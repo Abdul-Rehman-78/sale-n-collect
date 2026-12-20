@@ -11,7 +11,7 @@ import { useI18n } from "@/components/language-provider";
 export function WhatsAppChatPreview({
   bodyText,
   buttons,
-  businessName = "JadeedX ERP",
+  businessName = "Amekit Sales and Collect",
   documentFileName,
   headerText,
   headerFormat,

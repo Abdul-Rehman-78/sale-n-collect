@@ -149,7 +149,7 @@ describe("superadmin company send rows", () => {
   });
 
   it("shows the active managed platform row instead of the empty state when the company sends through it", () => {
-    const html = renderSending([], { fromEmail: "noreply@jadeedx.com" });
+    const html = renderSending([], { fromEmail: "noreply@salesandcollect.com" });
     expect(html).toContain("Managed platform route");
     expect(html).toContain(">Active<");
     expect(html).not.toContain("No email routes are set up for this company.");

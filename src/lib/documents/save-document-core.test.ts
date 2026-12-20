@@ -101,7 +101,7 @@ function makeAdminContext(overrides: Record<string, unknown> = {}) {
     company: {
       id: "co-1",
       tenantId: "tenant-1",
-      name: "JadeedX",
+      name: "Amekit Sales and Collect",
       ntn: "7654321",
       strn: "",
       address: "Lahore, Punjab",

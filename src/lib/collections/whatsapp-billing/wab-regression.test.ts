@@ -5,7 +5,7 @@ const memory = getBillingTestHarness().memory;
 const session = vi.hoisted(() => ({ tenantId: "tenant-a" }));
 
 vi.mock("@/lib/db", () => billingDbMockExports());
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/tenant-scope", () => ({
   requireTenantId: async () => session.tenantId,
   runUnscoped: (fn: () => unknown) => fn(),

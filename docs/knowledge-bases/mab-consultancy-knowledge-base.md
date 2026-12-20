@@ -33,7 +33,7 @@ Services include AML/CFT manuals and procedures, KYC and beneficial-owner screen
 MAB lists foreign branch or liaison-office registration, inbound investment and capital-remittance structuring, SBP foreign-investment compliance support, SIFC facilitation, and joint-venture structuring.
 
 ### Digital invoicing and FBR systems
-MAB offers FBR POS and digital-invoicing integration, cloud ERP billing customization, sales-tax invoice automation, customs and WEBOC facilitation, ATL status support, and FBR audit-notice assistance. Its JadeedX ERP product page describes sales and purchase tracking, invoice creation and review, FBR submission and response tracking, mobile access, inventory, and invoice sharing. Product demonstrations can be requested through the website's Book a demo link.
+MAB offers FBR POS and digital-invoicing integration, cloud ERP billing customization, sales-tax invoice automation, customs and WEBOC facilitation, ATL status support, and FBR audit-notice assistance. Its Amekit Sales and Collect product page describes sales and purchase tracking, invoice creation and review, FBR submission and response tracking, mobile access, inventory, and invoice sharing. Product demonstrations can be requested through the website's Book a demo link.
 
 ### HR consultancy
 MAB lists recruitment and executive search, employment agreements and HR policies, payroll administration and withholding, and provincial social-security and EOBI registration support.
@@ -52,7 +52,7 @@ Customers can request an advisory session at https://www.mabcmas.com/consultatio
 - For a specific tax amount, legal interpretation, deadline, penalty, eligibility question, or regulatory dispute, gather a short summary and offer to connect the customer with an MAB advisor. Tax laws and rates change; confirm current rules with an advisor before applying them to a customer's case.
 - Do not infer service fees, required documents, office addresses, staff availability, or turnaround times unless those details are confirmed by MAB.
 - For a consultation request, direct the customer to https://www.mabcmas.com/consultation or offer human follow-up.
-- Product demonstration requests for JadeedX may use the Book a demo link on https://www.mabcmas.com/fbr-digital-invoicing.
+- Product demonstration requests for Amekit Sales and Collect may use the Book a demo link on https://www.mabcmas.com/fbr-digital-invoicing.
 
 ## Sources
 

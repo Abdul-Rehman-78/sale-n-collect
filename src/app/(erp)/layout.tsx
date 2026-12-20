@@ -158,15 +158,14 @@ async function renderErpLayout({ children }: { children: React.ReactNode }) {
     whatsappConnection?.accountSource === "own" &&
     Boolean(whatsappConnection.accessTokenEncrypted) &&
     whatsappConnection.phoneNumberId !== process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
-  // Companies on the shared JadeedX number cannot receive replies, but still see what they sent (read-only).
+  // Companies on the shared Amekit Sales and Collect number cannot receive replies, but still see what they sent (read-only).
   const whatsappInboxSendOnly =
     !previewInboxUser &&
     !whatsappInboxRealtimeEnabled &&
     canViewWhatsAppInbox &&
     Boolean(tenantId) &&
     Boolean(process.env.WHATSAPP_PHONE_NUMBER_ID?.trim());
-  const whatsappInboxAvailable =
-    canViewWhatsAppInbox && (previewInboxUser || whatsappInboxRealtimeEnabled || whatsappInboxSendOnly);
+  const whatsappInboxAvailable = false; // WhatsApp removed from ERP for now
   // Live updates are paused unless WHATSAPP_INBOX_LIVE_UPDATES=on; the inbox itself stays available.
   const whatsappInboxLiveUpdates = whatsappInboxRealtimeEnabled && isWhatsAppInboxLiveUpdatesEnabled();
   const askAiAllowed = hasPermission("main.ai.ask" as PermissionKey, resolved);

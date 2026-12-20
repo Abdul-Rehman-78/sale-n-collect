@@ -15,7 +15,7 @@
 | Investigation ID | Severity | Class | Focus | Linked tests | Status |
 | --- | --- | --- | --- | --- | --- |
 | **WB-SPEC-001** | P1 | Confirmed specification inconsistency | Today summary claims delivery-today rows are included despite indexing only createdAt/sentAt | `HIS-016` | SPEC-DECISION |
-| **WB-SPEC-002** | P2 | Confirmed specification UX mismatch | Blank company name displays JadeedX in preview but sends “us” | `PDF-009` | SPEC-DECISION |
+| **WB-SPEC-002** | P2 | Confirmed specification UX mismatch | Blank company name displays Amekit Sales and Collect in preview but sends “us” | `PDF-009` | SPEC-DECISION |
 | **WB-RISK-001** | P0 | Unverified implementation / configuration risk | Webhook accepts unsigned POST if WHATSAPP_APP_SECRET is unset | `WH-005`, `RUN-022` | NOT REPRODUCED / NOT TESTED |
 | **WB-RISK-002** | P0 | Unverified scalability/data completeness risk | 20,000-open-receivable scan can silently omit real invoices | `SET-015`, `RUN-028`, `SEC-008` | NOT REPRODUCED / NOT TESTED |
 | **WB-RISK-003** | P0 | Unverified state recovery risk | A stuck queued message may never be retried | `CMP-029`, `SEC-023` | NOT REPRODUCED / NOT TESTED |
@@ -52,10 +52,10 @@
 - **Execution result:** NOT RUN. **Code locus:** determine by tracing `src/lib/collections/whatsapp-billing/service.ts`, related source-map file in §15, and API actions as appropriate.
 - **Status / owner / fix commit / retest evidence:** Unassigned / — / — / —.
 
-### WB-SPEC-002 — Blank company name displays JadeedX in preview but sends “us”
+### WB-SPEC-002 — Blank company name displays Amekit Sales and Collect in preview but sends “us”
 
 - **Priority/class:** P2 / Confirmed specification UX mismatch
-- **Source evidence:** §6.2 and §7 specify preview fallback JadeedX; §6.5 specifies actual company_name parameter fallback “us”.
+- **Source evidence:** §6.2 and §7 specify preview fallback Amekit Sales and Collect; §6.5 specifies actual company_name parameter fallback “us”.
 - **Controlled reproduction:** Configure company name blank; preview a reminder; send with mocked Meta and compare actual template parameter to chat bubble.
 - **Root cause / mechanism to verify:** Presentation and send fallback rules differ by specification. Whether that discrepancy is intentional must be confirmed with product owner.
 - **Recommended fix after verification:** Use the same fallback in actual filled preview and send, or clearly label the sample as illustrative; add exact equality assertion.

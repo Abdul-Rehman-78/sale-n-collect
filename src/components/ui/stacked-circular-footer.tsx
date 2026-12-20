@@ -8,7 +8,7 @@ import { MARKETING_EMAIL, MARKETING_WHATSAPP } from "@/components/marketing/mark
 const SUPPORT_EMAIL = MARKETING_EMAIL;
 const SUPPORT_PHONE_TEL = "+923392003691";
 const SUPPORT_WHATSAPP = MARKETING_WHATSAPP;
-const WEBSITE = "https://jadeedx.com";
+const WEBSITE = "https://salesandcollect.com";
 
 function WhatsAppIcon() {
   return (
@@ -108,7 +108,7 @@ export function StackedCircularFooter() {
           <p className="marketing-footer-copy">{t("landing.footer.copyright", { year })}</p>
           <div className="marketing-footer-links">
             <a href={WEBSITE} className="marketing-focus-ring marketing-footer-link">
-              jadeedx.com
+              salesandcollect.com
             </a>
             <Link href="/privacy" className="marketing-focus-ring marketing-footer-link">
               {t("landing.footer.privacy")}

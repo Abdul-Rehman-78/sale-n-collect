@@ -24,7 +24,7 @@ import {
 const TO = "+923001234567";
 
 describe("getWhatsAppTemplateName", () => {
-  it("uses JadeedX defaults when env is empty", () => {
+  it("uses Amekit Sales and Collect defaults when env is empty", () => {
     expect(getWhatsAppTemplateName("signup_otp", {})).toBe("salesflow_auth");
     expect(getWhatsAppTemplateName("invite", {})).toBe("jadeedx_invite");
     expect(getWhatsAppTemplateName("password_reset_otp", {})).toBe("salesflow_auth");
@@ -51,7 +51,7 @@ describe("document PDF template", () => {
     expect(WHATSAPP_DOCUMENT_PDF_BODY).toBe(
       "Please see the attached *{{document_label}}* *{{document_number}}* \n\nFrom *{{company_name}}*. \n\nTotal: *{{total_amount}}*. \n\nThank you for your business.",
     );
-    expect(WHATSAPP_DOCUMENT_PDF_FOOTER).toBe("JadeedX Document Delivery");
+    expect(WHATSAPP_DOCUMENT_PDF_FOOTER).toBe("Amekit Sales and Collect Document Delivery");
     expect(documentPdfTemplatePreviewBody()).toBe(
       `${WHATSAPP_DOCUMENT_PDF_BODY}\n\n${WHATSAPP_DOCUMENT_PDF_FOOTER}`,
     );
@@ -172,7 +172,7 @@ describe("template payloads", () => {
           {
             type: "text",
             parameter_name: "next_step",
-            text: "You can sign in to JadeedX ERP now.",
+            text: "You can sign in to Amekit Sales and Collect now.",
           },
         ],
       },
@@ -186,7 +186,7 @@ describe("template payloads", () => {
       templateName: "erp_welcome",
     });
     expect(JSON.stringify(pending)).toContain(
-      "A JadeedX administrator will activate your account before you can sign in.",
+      "A Amekit Sales and Collect administrator will activate your account before you can sign in.",
     );
   });
 

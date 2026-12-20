@@ -55,7 +55,6 @@ export const TEMPLATE_CATALOG = [
   // Invoice & Print Formats
   { id: "inv_fbr_tax_standard", channel: "invoice", group: "Sales Invoices", label: "Standard FBR Tax Invoice" },
   { id: "inv_fbr_rental_bill", channel: "invoice", group: "Sales Invoices", label: "Monthly Rental Bill" },
-  { id: "inv_fbr_backup_generation_bill", channel: "invoice", group: "Sales Invoices", label: "Backup Generation Bill" },
   { id: "inv_col_standard", channel: "invoice", group: "Collections Invoices", label: "Standard Tax Invoice (Collections)" },
   { id: "inv_col_payment_request", channel: "invoice", group: "Collections Invoices", label: "Payment Request (Collections)" },
   { id: "inv_col_statement", channel: "invoice", group: "Collections Invoices", label: "Consolidated Statement (Collections)" },

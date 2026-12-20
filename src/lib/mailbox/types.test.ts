@@ -102,7 +102,7 @@ describe("mailboxContact", () => {
     const sent = {
       ...mail,
       folder: "sent",
-      fromName: "JadeedX",
+      fromName: "Amekit Sales and Collect",
       fromEmail: "hi@moizdev.tech",
       toEmails: ["venus210897@gmail.com"],
     } as MailboxMessage;
@@ -116,12 +116,12 @@ describe("mailboxContact", () => {
     const sent = {
       ...mail,
       folder: "sent",
-      fromName: "JadeedX",
+      fromName: "Amekit Sales and Collect",
       fromEmail: "hi@moizdev.tech",
       toEmails: [],
     } as MailboxMessage;
     expect(mailboxContact(sent)).toEqual({
-      name: "JadeedX",
+      name: "Amekit Sales and Collect",
       email: "hi@moizdev.tech",
     });
   });

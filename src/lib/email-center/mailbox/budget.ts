@@ -1,7 +1,7 @@
 /**
  * Mailbox sync budgets and the run planner. Pure: no I/O, no clock reads.
  *
- * Ported from JadeedX lib/org-email-quota/constants.ts and lib/mailbox-sync/cursor.ts.
+ * Ported from Amekit Sales and Collect lib/org-email-quota/constants.ts and lib/mailbox-sync/cursor.ts.
  */
 
 /** UIDs fetched per batch (one UID range per batch). */

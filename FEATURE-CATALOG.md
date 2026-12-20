@@ -1,6 +1,6 @@
 # Feature Catalog
 
-Reusable business capabilities identified in the JadeedX ERP codebase. Reusability reflects how broadly a feature could be adapted to other products.
+Reusable business capabilities identified in the Amekit Sales and Collect codebase. Reusability reflects how broadly a feature could be adapted to other products.
 
 | Category | Feature Name | What It Does | Reusability |
 | --- | --- | --- | --- |

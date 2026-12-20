@@ -57,7 +57,7 @@ export function MarketingHeader() {
       brand={
         <>
           <JadeedXBrandIcon className="nav-3-brand-icon size-[34px] rounded-none" />
-          <span>JadeedX ERP</span>
+          <span>Amekit Sales and Collect</span>
         </>
       }
       links={links}

@@ -103,7 +103,7 @@ function PlatformSidebar({
   return (
     <SidebarNav
       className={drawer ? "erp-sidebar-panel--drawer h-full w-full border-none" : "h-full border-none"}
-      companyName="JadeedX ERP"
+      companyName="Sales n Collect"
       companyLogoUrl="/branding/jadeedx-erp-logo.svg"
       userId={userId}
       userName={userName}
@@ -333,7 +333,7 @@ export function SuperadminShell({
                 className="w-[min(92vw,320px)] max-w-full border-[var(--color-border-subtle)] p-0 shadow-[var(--drawer-shadow,0_12px_32px_rgb(20_20_20_/_16%))]"
               >
                 <SheetHeader className="sr-only">
-                  <SheetTitle>JadeedX</SheetTitle>
+                  <SheetTitle>Sales n Collect</SheetTitle>
                 </SheetHeader>
                 <PlatformSidebar {...sidebarProps} drawer onNavigate={() => setMobileNavOpen(false)} />
                 <SheetClose

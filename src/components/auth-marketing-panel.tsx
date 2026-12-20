@@ -72,7 +72,7 @@ export function AuthMarketingPanel({
   const accent = content.accent;
 
   return (
-    <section className="auth-brand-panel" aria-label="JadeedX ERP">
+    <section className="auth-brand-panel" aria-label="Amekit Sales and Collect">
       <div className="auth-brand-bg" aria-hidden="true" />
       <header className="auth-brand-header">
         <Link href="/" className="auth-wordmark" dir="ltr" aria-label={copy.brand.homeLabel}>

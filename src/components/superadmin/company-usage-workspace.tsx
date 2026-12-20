@@ -153,7 +153,6 @@ export function CompanyUsageWorkspace({
         {(
           [
             { id: "storage", label: "Storage & activity", short: "Storage", Icon: Database },
-            { id: "whatsapp", label: "WhatsApp API cost", short: "WhatsApp cost", Icon: CircleDollarSign },
           ] as const
         ).map(({ id, label, short, Icon }) => {
           const active = section === id;

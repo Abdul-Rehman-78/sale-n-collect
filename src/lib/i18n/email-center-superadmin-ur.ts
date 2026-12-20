@@ -414,7 +414,7 @@ export const EMAIL_CENTER_SUPERADMIN_UR: Messages = {
   "emailSuper.tab.platform": "Platform",
   "emailSuper.tab.requests": "Darkhastein",
   "emailSuper.tab.templates": "Templates",
-  "emailSuper.templates.followup.name": "JadeedX follow-up email",
+  "emailSuper.templates.followup.name": "Amekit Sales and Collect follow-up email",
   "emailSuper.templates.granted_aria": "{total} mein se {count} diye gaye",
   "emailSuper.templates.isp.name": "ISP Engineering email",
   "emailSuper.templates.list_title": "Platform ke email templates",

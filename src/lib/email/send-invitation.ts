@@ -47,22 +47,22 @@ export function buildInvitationEmailContent(input: {
 }): EmailContent {
   const expiresLabel = input.expiresAt.slice(0, 16).replace("T", " ");
   const subject =
-    input.override?.subject?.trim() || `JadeedX ERP: Set up your account for ${input.companyName}`;
+    input.override?.subject?.trim() || `Amekit Sales and Collect: Set up your account for ${input.companyName}`;
   const headline =
     input.override?.headline?.trim() || `Account setup for ${input.companyName}`;
   const text =
-    `${input.companyName} added you to JadeedX ERP.\n\n` +
+    `${input.companyName} added you to Amekit Sales and Collect.\n\n` +
     `Use this link once to choose your name and password (expires ${expiresLabel}):\n${input.acceptUrl}\n\n` +
     `If you were not expecting this email, you can ignore it.` +
     plainFooterLines();
 
   const html = wrapTransactionalEmailHtml({
     title: subject,
-    preheader: `Complete your JadeedX ERP account for ${input.companyName}. Link expires ${expiresLabel}.`,
+    preheader: `Complete your Amekit Sales and Collect account for ${input.companyName}. Link expires ${expiresLabel}.`,
     headline,
     bodyHtml: `
       ${renderParagraph(
-        `<strong class="erp-ink" style="color:${EMAIL_COLORS.ink};">${escapeHtml(input.companyName)}</strong> added you to JadeedX ERP. Use the button below to set your password and sign in.`,
+        `<strong class="erp-ink" style="color:${EMAIL_COLORS.ink};">${escapeHtml(input.companyName)}</strong> added you to Amekit Sales and Collect. Use the button below to set your password and sign in.`,
       )}
       ${renderSpacer(20)}
       ${renderSimpleActionButton({ href: input.acceptUrl, label: "Set up account" })}

@@ -17,7 +17,7 @@ const partySendSpy = vi.hoisted(() =>
 );
 
 vi.mock("@/lib/db", () => billingDbMockExports());
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/collections/whatsapp-billing/document-pdf", () => ({
   loadBillingDocumentPdf: async () => ({
     ok: true,

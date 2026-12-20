@@ -12,7 +12,7 @@ import { firecrawlFailureMessage, isPubliclyReachableUrl } from "@/lib/bank-stat
 
 describe("isPubliclyReachableUrl", () => {
   it("accepts public https and http hosts", () => {
-    expect(isPubliclyReachableUrl("https://erp.jadeedx.com/api/bank-statements/x/source?token=t")).toBe(true);
+    expect(isPubliclyReachableUrl("https://erp.salesandcollect.com/api/bank-statements/x/source?token=t")).toBe(true);
     expect(isPubliclyReachableUrl("https://fbr-erp.vercel.app/a")).toBe(true);
     expect(isPubliclyReachableUrl("https://fcbank.example/a")).toBe(true);
     expect(isPubliclyReachableUrl("https://8.8.8.8/a")).toBe(true);

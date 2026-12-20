@@ -20,7 +20,7 @@ const sample = {
   documentLabel: "Tax invoice",
   documentNumber: "SI-0024",
   documentDate: "22 Oct 2026",
-  companyName: "JadeedX.",
+  companyName: "Amekit Sales and Collect.",
   totalAmount: "PKR 125,000",
   dueDate: "31 Oct 2026",
   balanceAmount: "PKR 80,000",
@@ -38,7 +38,7 @@ describe("erp_party_document body", () => {
   it("fills the preview and the payload with the same values", () => {
     const text = fillPartyDocumentBody(sample);
     expect(text).toBe(
-      "Hello Acme Traders. This is your Document notice. Please find your Tax invoice number SI-0024 dated 22 Oct 2026 from JadeedX attached to this message. The total is PKR 125,000. The due date is 31 Oct 2026. The balance is PKR 80,000. Thank you for your business.",
+      "Hello Acme Traders. This is your Document notice. Please find your Tax invoice number SI-0024 dated 22 Oct 2026 from Amekit Sales and Collect attached to this message. The total is PKR 125,000. The due date is 31 Oct 2026. The balance is PKR 80,000. Thank you for your business.",
     );
     const payload = buildPartyDocumentPayload({
       to: "+923001234567",
@@ -55,7 +55,7 @@ describe("erp_party_document body", () => {
     expect(text).toContain(byName.document_number);
     expect(text).toContain(byName.due_date);
     expect(text).toContain(byName.balance_amount);
-    expect(byName.company_name).toBe("JadeedX");
+    expect(byName.company_name).toBe("Amekit Sales and Collect");
     expect(payload.template.name).toBe("erp_party_document");
   });
 
@@ -72,7 +72,7 @@ describe("erp_party_document body", () => {
     const text = fillPartyDocumentFirstNoticeBody(sample);
     expect(text).toContain("Respected *Acme Traders.*");
     expect(text).toContain("*Tax invoice*  Number *SI-0024*");
-    expect(text).toContain("From *JadeedX*.");
+    expect(text).toContain("From *Amekit Sales and Collect*.");
     expect(text).toContain("The total is *PKR 125,000*.");
     expect(text).not.toContain("due date");
     expect(text).not.toContain("{{");

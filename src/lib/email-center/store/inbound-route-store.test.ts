@@ -130,7 +130,7 @@ describe("route review transitions", () => {
   it("approves a pending route and activates it", async () => {
     fake.enqueue({ data: routeRow("pending") }, { data: [routeRow("approved")] });
 
-    const result = await approveRoute("route-1", "superadmin@jadeedx.test");
+    const result = await approveRoute("route-1", "superadmin@salesandcollect.com");
 
     const [, update] = queriesFor(fake, TABLE);
     expect(eqFilters(update)).toEqual(
@@ -142,7 +142,7 @@ describe("route review transitions", () => {
     expect(writePayload(update)).toMatchObject({
       requestStatus: "approved",
       active: true,
-      reviewedByEmail: "superadmin@jadeedx.test",
+      reviewedByEmail: "superadmin@salesandcollect.com",
     });
     expect(result.ok).toBe(true);
   });
@@ -150,7 +150,7 @@ describe("route review transitions", () => {
   it("refuses to approve a route that is not pending", async () => {
     fake.enqueue({ data: routeRow("approved") });
 
-    expect(await approveRoute("route-1", "superadmin@jadeedx.test")).toEqual({
+    expect(await approveRoute("route-1", "superadmin@salesandcollect.com")).toEqual({
       ok: false,
       reason: "invalid_transition",
     });
@@ -158,13 +158,13 @@ describe("route review transitions", () => {
   });
 
   it("reports not_found for an unknown route", async () => {
-    expect(await approveRoute("missing", "superadmin@jadeedx.test")).toEqual({ ok: false, reason: "not_found" });
+    expect(await approveRoute("missing", "superadmin@salesandcollect.com")).toEqual({ ok: false, reason: "not_found" });
   });
 
   it("reports invalid_transition when a concurrent reviewer moved the route first", async () => {
     fake.enqueue({ data: routeRow("pending") }, { data: [] });
 
-    expect(await approveRoute("route-1", "superadmin@jadeedx.test")).toEqual({
+    expect(await approveRoute("route-1", "superadmin@salesandcollect.com")).toEqual({
       ok: false,
       reason: "invalid_transition",
     });
@@ -173,7 +173,7 @@ describe("route review transitions", () => {
   it("rejects a pending route with a required reason", async () => {
     fake.enqueue({ data: routeRow("pending") }, { data: [routeRow("rejected", { reviewReason: "Not our domain" })] });
 
-    const result = await rejectRoute("route-1", "superadmin@jadeedx.test", " Not our domain ");
+    const result = await rejectRoute("route-1", "superadmin@salesandcollect.com", " Not our domain ");
 
     const [, update] = queriesFor(fake, TABLE);
     expect(writePayload(update)).toMatchObject({
@@ -185,7 +185,7 @@ describe("route review transitions", () => {
   });
 
   it("requires a reason to reject, and checks it before reading the route", async () => {
-    expect(await rejectRoute("route-1", "superadmin@jadeedx.test", "   ")).toEqual({
+    expect(await rejectRoute("route-1", "superadmin@salesandcollect.com", "   ")).toEqual({
       ok: false,
       reason: "reason_required",
     });
@@ -195,7 +195,7 @@ describe("route review transitions", () => {
   it("refuses to reject an approved route", async () => {
     fake.enqueue({ data: routeRow("approved") });
 
-    expect(await rejectRoute("route-1", "superadmin@jadeedx.test", "Too late")).toEqual({
+    expect(await rejectRoute("route-1", "superadmin@salesandcollect.com", "Too late")).toEqual({
       ok: false,
       reason: "invalid_transition",
     });
@@ -204,7 +204,7 @@ describe("route review transitions", () => {
   it("revokes an approved route and deactivates it", async () => {
     fake.enqueue({ data: routeRow("approved") }, { data: [routeRow("revoked")] });
 
-    const result = await revokeRoute("route-1", "superadmin@jadeedx.test", "Abuse report");
+    const result = await revokeRoute("route-1", "superadmin@salesandcollect.com", "Abuse report");
 
     const [, update] = queriesFor(fake, TABLE);
     expect(eqFilters(update)).toContainEqual(["requestStatus", "approved"]);
@@ -215,7 +215,7 @@ describe("route review transitions", () => {
   it("refuses to revoke a route that is only pending", async () => {
     fake.enqueue({ data: routeRow("pending") });
 
-    expect(await revokeRoute("route-1", "superadmin@jadeedx.test", "Abuse report")).toEqual({
+    expect(await revokeRoute("route-1", "superadmin@salesandcollect.com", "Abuse report")).toEqual({
       ok: false,
       reason: "invalid_transition",
     });
@@ -223,7 +223,7 @@ describe("route review transitions", () => {
   });
 
   it("requires a reason to revoke", async () => {
-    expect(await revokeRoute("route-1", "superadmin@jadeedx.test", "")).toEqual({
+    expect(await revokeRoute("route-1", "superadmin@salesandcollect.com", "")).toEqual({
       ok: false,
       reason: "reason_required",
     });

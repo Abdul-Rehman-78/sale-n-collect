@@ -250,7 +250,7 @@ describe("sendEmail: success path", () => {
     expect(result).toMatchObject({ ok: true, usedPlatformFallback: true, connectionKey: "platform_resend_send" });
     expect(h.rows[0]).toMatchObject({ tenantId: PLATFORM_TENANT_ID, status: "sent" });
     expect(h.resendSend.mock.calls[0]![0]).toMatchObject({
-      from: "JadeedX ERP <hi@platform.test>",
+      from: "Amekit Sales and Collect <hi@platform.test>",
       credentials: { apiKeys: ["re_platform_key_000000001"], source: "platform" },
     });
   });
@@ -301,12 +301,12 @@ describe("sendEmail: platform From name", () => {
   it("uses the stored From name on a company system fallback and keeps the company reply-to", async () => {
     const h = makeHarness({
       states: [state(ACME, "resend_send", { health: "degraded" }), state(PLATFORM_TENANT_ID, "platform_resend_send")],
-      platformResend: { ...PLATFORM_KEYS, fromName: "JadeedX Support" },
+      platformResend: { ...PLATFORM_KEYS, fromName: "Amekit Sales and Collect Support" },
     });
     const result = await sendEmail({ ...MANUAL, lane: "system", purpose: "invitation" }, h.deps);
     expect(result).toMatchObject({ ok: true, usedPlatformFallback: true });
     expect(h.resendSend.mock.calls[0]![0]).toMatchObject({
-      from: "JadeedX Support <hi@platform.test>",
+      from: "Amekit Sales and Collect Support <hi@platform.test>",
       replyTo: "help@acme.test",
     });
   });
@@ -314,7 +314,7 @@ describe("sendEmail: platform From name", () => {
   it("keeps the platform display name when the stored From name is blank", async () => {
     const h = makeHarness({ states: PLATFORM_ONLY, platformResend: { ...PLATFORM_KEYS, fromName: "   " } });
     await sendEmail(SYSTEM, h.deps);
-    expect(h.resendSend.mock.calls[0]![0]).toMatchObject({ from: "JadeedX ERP <hi@platform.test>" });
+    expect(h.resendSend.mock.calls[0]![0]).toMatchObject({ from: "Amekit Sales and Collect <hi@platform.test>" });
   });
 
   it("never applies a platform From name to company sends on the company route", async () => {
@@ -375,7 +375,7 @@ describe("sendEmail: idempotency", () => {
   it("does not replay a key across tenants", async () => {
     const h = makeHarness();
     const first = await sendEmail(MANUAL, h.deps);
-    // "other" has no route of its own, so it sends through JadeedX-managed sending: a new send, not a replay.
+    // "other" has no route of its own, so it sends through Amekit-managed sending: a new send, not a replay.
     const other = await sendEmail({ ...MANUAL, tenantId: "other" }, h.deps);
     expect(other).toMatchObject({ ok: true, connectionKey: "managed_send" });
     expect(other.messageId).not.toBe(first.messageId);
@@ -781,7 +781,7 @@ describe("sendEmail: system mail retries a refused company route on the platform
     subject: "Invite",
     html: "<p>Join</p>",
   };
-  const DOMAIN_UNVERIFIED = "The jadeedx.com domain is not verified. Please, add and verify your domain on https://resend.com/domains";
+  const DOMAIN_UNVERIFIED = "The salesandcollect.com domain is not verified. Please, add and verify your domain on https://resend.com/domains";
   const PLATFORM = state(PLATFORM_TENANT_ID, "platform_resend_send");
 
   /** Company key is refused for an unverified From domain; the platform key sends. */
@@ -864,7 +864,7 @@ describe("platform Resend fallback accounts", () => {
     { apiKeys: ["re_fallback_three_0000003"], fromEmail: "support@three.test" },
   ];
   const PLATFORM_RESEND = { apiKeys: ["re_platform_key_000000001"], fallbacks: FALLBACKS };
-  // "other" has no route of its own, so it sends on JadeedX-managed sending.
+  // "other" has no route of its own, so it sends on Amekit-managed sending.
   const MANAGED: SendEmailInput = { ...MANUAL, tenantId: "other" };
 
   const quotaExhausted = () =>
@@ -1055,7 +1055,7 @@ describe("remembering a platform Resend account that is out of quota", () => {
       platformResend: PLATFORM_RESEND,
       resendSend: async (input: unknown) => {
         if (keyOf(input) === PRIMARY) {
-          throw new EmailTransportHttpError({ httpStatus: 403, message: "The jadeedx.com domain is not verified" });
+          throw new EmailTransportHttpError({ httpStatus: 403, message: "The salesandcollect.com domain is not verified" });
         }
         return { providerMessageId: "pm_ok", rfcMessageId: "<ok@resend.test>" };
       },

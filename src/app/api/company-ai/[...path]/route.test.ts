@@ -164,7 +164,7 @@ describe("company AI synthetic test chat", () => {
       embeddingModel: "text-embedding-004",
     });
     loadCompanyBankDetailsMock.mockResolvedValue("");
-    resolveCompanyForTenantMock.mockResolvedValue({ id: "tenant-1", name: "JadeedX Consultancy" });
+    resolveCompanyForTenantMock.mockResolvedValue({ id: "tenant-1", name: "Amekit Sales and Collect Consultancy" });
     findOpenReceivablesForContactMock.mockResolvedValue([]);
     receivableFindManyMock.mockResolvedValue([]);
     rpcMock.mockResolvedValue({ data: [], error: null });
@@ -332,7 +332,7 @@ describe("company AI synthetic test chat", () => {
         transactionRef: "231620",
         transactionDate: "2026-11-20",
         senderName: "Moiz Khan",
-        receiverName: "JadeedX",
+        receiverName: "Amekit Sales and Collect",
         receiverAccountLast4: "0011",
         invoiceRefMentioned: null,
         confidence: 0.96,

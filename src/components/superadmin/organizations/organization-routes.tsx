@@ -338,7 +338,7 @@ function OrgSetupEntry({
 }
 
 /**
- * Small chip for JadeedX-managed sending: the platform mark and the address mail goes out from.
+ * Small chip for Amekit-managed sending: the platform mark and the address mail goes out from.
  * Shown when the company has no sending route of its own.
  */
 export function ManagedSenderChip({ email }: { email: string }) {
@@ -368,7 +368,7 @@ export function OrgSendingCard({
   managedByLabel: string;
   connections: ConnectionView[];
   providers: ProviderFlagsView[];
-  /** Set when the company sends through JadeedX-managed sending (no active route of its own). */
+  /** Set when the company sends through Amekit-managed sending (no active route of its own). */
   managedSend?: { fromEmail: string } | null;
   actions: OrgRouteActions;
 }) {

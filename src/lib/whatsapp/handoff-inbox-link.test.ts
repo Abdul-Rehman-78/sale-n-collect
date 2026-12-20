@@ -6,7 +6,7 @@ const conversationId = "f2b1b7ba-5ee1-41fe-80a9-c14dc2f9660d";
 describe("erp_ai_handoff inbox button", () => {
   it("builds the conversation deep link", () => {
     expect(whatsappInboxConversationLink(conversationId)).toBe(
-      `https://erp.jadeedx.com/whatsapp/inbox?conversation=${conversationId}`,
+      `https://erp.salesandcollect.com/whatsapp/inbox?conversation=${conversationId}`,
     );
   });
 

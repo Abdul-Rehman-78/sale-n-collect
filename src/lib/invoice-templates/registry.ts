@@ -1,5 +1,5 @@
 import type { InvoiceTemplateManifest } from "@/lib/invoice-templates/fields";
-import { BACKUP_BILL_MANIFEST, RENTAL_BILL_MANIFEST, UTILITY_BILL_MANIFEST } from "@/lib/invoice-templates/utility-bill/manifest";
+import { RENTAL_BILL_MANIFEST, UTILITY_BILL_MANIFEST } from "@/lib/invoice-templates/utility-bill/manifest";
 import { BACKUP_BILL_TEMPLATE_ID, RENTAL_BILL_TEMPLATE_ID, UTILITY_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
 
 export const STANDARD_INVOICE_TEMPLATE_ID = "inv_fbr_tax_standard";
@@ -12,7 +12,6 @@ export { BACKUP_BILL_TEMPLATE_ID, RENTAL_BILL_TEMPLATE_ID, UTILITY_BILL_TEMPLATE
 export const INVOICE_TEMPLATE_MANIFESTS: Record<string, InvoiceTemplateManifest> = {
   [UTILITY_BILL_TEMPLATE_ID]: UTILITY_BILL_MANIFEST,
   [RENTAL_BILL_TEMPLATE_ID]: RENTAL_BILL_MANIFEST,
-  [BACKUP_BILL_TEMPLATE_ID]: BACKUP_BILL_MANIFEST,
 };
 
 export function isInvoiceTemplateId(id: string): boolean {

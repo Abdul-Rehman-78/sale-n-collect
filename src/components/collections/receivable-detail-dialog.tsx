@@ -1,5 +1,6 @@
 "use client";
 
+import { Phone as PhoneIcon } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import { Building2, CalendarDays, ChevronDown, Copy, Download, Eye, FileText, IdCard, LoaderCircle, Mail, Pencil, Printer, Repeat, Wallet } from "lucide-react";
@@ -395,11 +396,11 @@ export function ReceivableDetailDialog({ returnFocus, detail, requestedInvoiceId
                     value={row.contactEmail ? <a href={`mailto:${row.contactEmail}`} className="min-w-0 truncate underline-offset-4 hover:underline">{row.contactEmail}</a> : null}
                   />
                   <DetailRow
-                    icon={<WhatsAppMonoIcon className="size-4" />}
-                    label="WhatsApp"
+                    icon={<PhoneIcon className="size-4" />}
+                    label="Phone"
                     empty={!row.contactPhone}
                     onAdd={editable}
-                    addLabel="WhatsApp"
+                    addLabel="phone"
                     value={<span className="tabular-nums">{row.contactPhone ? formatDisplayPhone(row.contactPhone) : null}</span>}
                   />
                 </DetailSection>

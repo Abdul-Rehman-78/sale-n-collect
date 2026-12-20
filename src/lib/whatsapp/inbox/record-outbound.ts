@@ -32,7 +32,7 @@ export async function recordBusinessSend(args: {
   mediaId?: string;
   attachmentSource?: InboxAttachmentSource;
 }) {
-  // "platform" sends (the shared JadeedX number) are recorded too, so the company can see what it sent in a
+  // "platform" sends (the shared Amekit Sales and Collect number) are recorded too, so the company can see what it sent in a
   // send-only inbox. Replies on that number are never received, so only outbound rows exist for it.
   if ((args.source !== "own" && args.source !== "platform") || !args.tenantId || !args.wamid) return;
   try {

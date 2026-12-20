@@ -20,7 +20,7 @@ vi.mock("@/lib/whatsapp/meta-message-templates", () => ({
         language: "en",
         status: "APPROVED",
         bodyText:
-          "Hello {{user_name}}, your {{company_name}} password was changed on JadeedX ERP. Contact your administrator if this was not you.",
+          "Hello {{user_name}}, your {{company_name}} password was changed on Amekit Sales and Collect. Contact your administrator if this was not you.",
         buttons: [],
       };
     }

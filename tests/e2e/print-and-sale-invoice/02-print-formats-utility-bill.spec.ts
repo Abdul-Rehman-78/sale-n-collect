@@ -103,7 +103,7 @@ test.describe("02 Print Formats — Electricity Backup Generation Bill (All Feat
 
       // 3. Bank accounts: invalid IBAN rejected -> valid IBAN accepted -> add bank & remove bank
       await banksBtn.click();
-      await page.locator("#bill-account-title").fill("JadeedX Utility Billing");
+      await page.locator("#bill-account-title").fill("Amekit Sales and Collect Utility Billing");
       await page.locator("#bank-iban-0").fill("INVALID-IBAN");
       await page.keyboard.press("Escape");
       await saveBtn.click();
@@ -113,7 +113,7 @@ test.describe("02 Print Formats — Electricity Backup Generation Bill (All Feat
       await page.locator("#bank-iban-0").fill("PK37SONE0030320007850547");
       await page.keyboard.press("Escape");
       const updatedBankText = await getIframeBodyText();
-      expect(updatedBankText).toContain("JadeedX Utility Billing");
+      expect(updatedBankText).toContain("Amekit Sales and Collect Utility Billing");
 
       // 4. Customer service numbers: invalid email rejected, valid phone/email reflected in preview
       await contactsBtn.click();
@@ -125,9 +125,9 @@ test.describe("02 Print Formats — Electricity Backup Generation Bill (All Feat
       await expect(panel.getByRole("alert")).toContainText(/valid complaint email/i);
 
       await contactsBtn.click();
-      await emailInputs.last().fill("pw-support@jadeedx.example");
+      await emailInputs.last().fill("pw-support@salesandcollect.com");
       await page.keyboard.press("Escape");
-      expect(await getIframeBodyText()).toContain("pw-support@jadeedx.example");
+      expect(await getIframeBodyText()).toContain("pw-support@salesandcollect.com");
 
       // 5. Payment note and disclaimer: edit and verify preview updates
       await paymentBtn.click();
@@ -148,7 +148,7 @@ test.describe("02 Print Formats — Electricity Backup Generation Bill (All Feat
       await page.getByRole("tab", { name: /electricity backup generation bill/i }).click();
       const persistedText = await getIframeBodyText();
       expect(persistedText).toContain("Backup Electricity Supply");
-      expect(persistedText).toContain("JadeedX Utility Billing");
+      expect(persistedText).toContain("Amekit Sales and Collect Utility Billing");
 
       // Reset button should now be enabled because company has override
       await expect(resetBtn).toBeEnabled();

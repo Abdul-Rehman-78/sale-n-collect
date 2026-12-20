@@ -3,20 +3,20 @@ import { detectChallenge } from "./challenge";
 
 describe("detectChallenge", () => {
   it("recognises the mailbox sync check subject", () => {
-    expect(detectChallenge({ subject: "[JadeedX] Mailbox sync check" })).toEqual({
+    expect(detectChallenge({ subject: "[Amekit Sales and Collect] Mailbox sync check" })).toEqual({
       kind: "mailbox_sync_check",
     });
   });
 
   it("recognises a delivery code subject and returns the code", () => {
-    expect(detectChallenge({ subject: "[JadeedX] Your verification code: 482901" })).toEqual({
+    expect(detectChallenge({ subject: "[Amekit Sales and Collect] Your verification code: 482901" })).toEqual({
       kind: "delivery_code",
       token: "482901",
     });
   });
 
   it("recognises the diagnostic subject and returns its token", () => {
-    expect(detectChallenge({ subject: "[JadeedX Email Diagnostic] abc123" })).toEqual({
+    expect(detectChallenge({ subject: "[Amekit Sales and Collect Email Diagnostic] abc123" })).toEqual({
       kind: "resend_receiving",
       token: "abc123",
     });

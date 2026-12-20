@@ -155,15 +155,6 @@ export const SYSTEM_COLLECTION_TEMPLATES: readonly SystemCollectionTemplate[] = 
     compact: false,
     layout: { ...DEFAULT_TEMPLATE_LAYOUT, showQtyRate: false, showBankDetails: false },
   },
-  {
-    id: "sales_backup",
-    name: "Backup Generation Bill",
-    type: "sales_backup",
-    titleText: "BACKUP GENERATION BILL",
-    description: "The backup generation bill from Sales with the company's saved card text, bank and contact settings.",
-    compact: false,
-    layout: { ...DEFAULT_TEMPLATE_LAYOUT, showQtyRate: false, showBankDetails: false },
-  },
 ] as const;
 
 export function systemTemplateById(id: string): SystemCollectionTemplate {

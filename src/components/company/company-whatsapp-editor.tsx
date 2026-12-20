@@ -172,7 +172,7 @@ export function CompanyWhatsAppEditor({
     });
   }
 
-  /** Switching to the shared JadeedX number saves straight away; own-account details keep their Save button. */
+  /** Switching to the shared Amekit Sales and Collect number saves straight away; own-account details keep their Save button. */
   function save2(next: WhatsAppAccountSource) {
     setBusyAction("save");
     start(async () => {
@@ -290,7 +290,7 @@ export function CompanyWhatsAppEditor({
                 <p className="mt-2 break-words text-xl font-semibold tracking-tight sm:text-2xl">{number}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">{labels.lastVerified}: {formatVerified(view.lastVerifiedAt, labels.neverVerified)}</p>
               </> : <>
-                <span className="inline-flex h-7 items-center rounded-full bg-[var(--color-violet-soft)] px-3 text-xs font-semibold">JadeedX number</span>
+                <span className="inline-flex h-7 items-center rounded-full bg-[var(--color-violet-soft)] px-3 text-xs font-semibold">Amekit Sales and Collect number</span>
                 <p className="mt-2 text-lg font-semibold tracking-tight sm:text-xl">Sending from the shared number</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">No setup needed.</p>
               </>}
@@ -303,7 +303,7 @@ export function CompanyWhatsAppEditor({
             <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--color-border-subtle)] pt-5">
               <div className="min-w-0 flex-1 sm:min-w-56"><p className="text-[15px] font-semibold">Send from</p><p className="mt-0.5 text-xs text-muted-foreground">Invites, document PDFs and collection invoices</p></div>
               <div role="group" aria-label={labels.source} className="flex w-full rounded-full bg-muted p-1 sm:inline-flex sm:w-auto">
-                {([["own", "My Meta account"], ["platform", "JadeedX number"]] as const).map(([value, text]) => (
+                {([["own", "My Meta account"], ["platform", "Amekit Sales and Collect number"]] as const).map(([value, text]) => (
                   <button key={value} type="button" aria-pressed={source === value} disabled={pending} onClick={() => { setSource(value); if (value === "platform") save2(value); }} className={cn("min-h-11 flex-1 rounded-full px-3 text-[13px] font-medium sm:flex-initial sm:px-5 sm:text-sm md:min-h-10", source === value ? "bg-card font-semibold shadow-sm" : "hover:bg-card/60")}>{text}</button>
                 ))}
               </div>

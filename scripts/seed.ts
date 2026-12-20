@@ -80,8 +80,8 @@ async function main() {
     {
       id: "u0",
       tenantId: "platform",
-      name: "JadeedX Superadmin",
-      email: "superadmin@jadeedx.com",
+      name: "Superadmin",
+      email: "superadmin@salesandcollect.com",
       role: "superadmin",
       active: true,
     },

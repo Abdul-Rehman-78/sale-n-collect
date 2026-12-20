@@ -51,4 +51,4 @@ images.forEach((buffer, index) => {
 });
 await writeFile(new URL("src/app/favicon.ico", root), Buffer.concat([header, ...images]));
 await writeFile(new URL("src/app/icon.svg", root), faviconSource);
-console.log(`Generated JadeedX ERP logo, favicon, Apple and PWA icons from ${fileURLToPath(new URL("public/branding/jadeedx-erp-logo.svg", root))}`);
+console.log(`Generated Amekit Sales and Collect logo, favicon, Apple and PWA icons from ${fileURLToPath(new URL("public/branding/jadeedx-erp-logo.svg", root))}`);

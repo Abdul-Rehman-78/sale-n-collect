@@ -6,7 +6,7 @@ import { createEmailCenterStores } from "@/lib/email-center/store";
 import { platformSendingFromEmail } from "@/lib/email-center/platform-send-accounts";
 import { JADEEDX_EMAIL_BRAND } from "@/lib/email/brand";
 
-const DEFAULT_PLATFORM_FROM = "JadeedX ERP <hi@moizdev.tech>";
+const DEFAULT_PLATFORM_FROM = "Amekit Sales and Collect <hi@moizdev.tech>";
 
 /** Bare platform address from EMAIL_FROM (strips a display name when present). */
 function platformFromAddress(): string {

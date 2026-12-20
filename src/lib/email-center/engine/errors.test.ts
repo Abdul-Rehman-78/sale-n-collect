@@ -55,7 +55,7 @@ describe("classifyTransportError (resend)", () => {
 
   it("maps a 403 for an unverified From domain to FROM_DOMAIN_UNVERIFIED, not a sign-in failure", () => {
     const error = http(403, {
-      message: "The jadeedx.com domain is not verified. Please, add and verify your domain on https://resend.com/domains",
+      message: "The salesandcollect.com domain is not verified. Please, add and verify your domain on https://resend.com/domains",
     });
     expect(classifyTransportError(error, "resend")).toMatchObject({
       code: "FROM_DOMAIN_UNVERIFIED",

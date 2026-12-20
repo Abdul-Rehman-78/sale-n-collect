@@ -77,7 +77,7 @@ function readCredentials(): { accessToken: string; phoneNumberId: string } | nul
   return readPlatformWhatsAppCredentials();
 }
 
-/** Must be an https origin with no path and no trailing slash, e.g. https://app.jadeedx.com */
+/** Must be an https origin with no path and no trailing slash, e.g. https://app.salesandcollect.com */
 function hasValidLinkUrlBase(): boolean {
   const raw = process.env.WHATSAPP_LINK_URL_BASE?.trim();
   if (!raw) {

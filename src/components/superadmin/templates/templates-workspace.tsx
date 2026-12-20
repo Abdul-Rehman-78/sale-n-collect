@@ -905,7 +905,7 @@ export function TemplatesWorkspace() {
   const busy = savingMaster || savingOrg;
   const previewStatus = previewLoading || detailLoading ? t("studio.updating") : dirty ? t("studio.draftPreview") : t("studio.savedPreview");
   const metaApproval = selectedMeta ? syncedTemplateApproval(selectedMeta) : waApprovals[selectedId];
-  const shownPreview = activeMeta ? syncedTemplatePreview(activeMeta, activeSnapshot?.account.companyName || "JadeedX ERP") : selectedId.startsWith("wa_") ? null : preview;
+  const shownPreview = activeMeta ? syncedTemplatePreview(activeMeta, activeSnapshot?.account.companyName || "Amekit Sales and Collect") : selectedId.startsWith("wa_") ? null : preview;
   const inspector = selectedMeta ? <div className="p-5 text-sm leading-relaxed text-muted-foreground">{t("studio.metaViewOnly")}</div> : <Tabs value={tab} onValueChange={value => { const next = String(value); if (next === "access" && tab !== "access") { if (selectedTenantId) setMatrixLoading(true); else setAssignmentsLoading(true); } setTab(next); }} className="min-h-0 flex-1 gap-0">
     <div className="shrink-0 border-b border-[var(--color-border-subtle)] px-5">
       <TabsList variant="line" className="h-14! w-full justify-start gap-4 p-0">

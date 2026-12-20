@@ -1,7 +1,7 @@
 import { readEnvResendApiKeys, type EnvBag } from "./engine/resolve-route";
 
 /**
- * JadeedX-managed sending is available when the platform Resend row is enabled with keys, or the
+ * Amekit-managed sending is available when the platform Resend row is enabled with keys, or the
  * RESEND_API_KEY env fallback exists. This matches the gateway's managed fallback in resolveRoute.
  */
 export function managedRouteAvailable(
@@ -13,7 +13,7 @@ export function managedRouteAvailable(
 }
 
 /**
- * A company sends through JadeedX-managed sending when the route is available and the company has
+ * A company sends through Amekit-managed sending when the route is available and the company has
  * no active send route of its own.
  */
 export function managedSendInUse(

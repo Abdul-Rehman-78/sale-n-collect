@@ -2,7 +2,6 @@ export type NavItem = { href: string; label: string };
 export type NavGroup = { id: string; label: string; items: NavItem[] };
 
 export const NAV_GROUPS: NavGroup[] = [
-  { id: "whatsapp", label: "WhatsApp Inbox", items: [{ href: "/whatsapp/inbox", label: "WhatsApp Inbox" }] },
   {
     id: "main",
     label: "Main",
@@ -80,7 +79,6 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/collections/board", label: "Collection Board" },
       { href: "/collections/parents", label: "Parent groups" },
       { href: "/collections/recurring", label: "Recurring Invoicing" },
-      { href: "/collections/whatsapp", label: "WhatsApp Billing" },
       { href: "/collections/email", label: "Email Billing" },
       { href: "/collections/import", label: "Import" },
       { href: "/collections/bank-statements", label: "Bank Statement" },

@@ -27,7 +27,7 @@ const LOGO_BY_VENDOR: Partial<Record<EmailProviderKey, { src: string; alt: strin
   outlook: { src: "/email-providers/outlook.svg", alt: "Outlook", framed: false },
   hostinger: { src: "/email-providers/hostinger.svg", alt: "Hostinger", framed: false },
   godaddy: { src: "/email-providers/godaddy.svg", alt: "GoDaddy", framed: false },
-  platform: { src: "/branding/jadeedx-erp-logo.svg", alt: "JadeedX ERP", framed: false },
+  platform: { src: "/branding/jadeedx-erp-logo.svg", alt: "Amekit Sales and Collect", framed: false },
 };
 
 const MONOGRAM: Record<EmailProviderKey, { text: string; surface: string }> = {

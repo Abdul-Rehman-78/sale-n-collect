@@ -17,7 +17,7 @@ const CARD =
   "min-w-0 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-card";
 
 const GRANT_LABELS: Record<MessageTemplateGrantId, string> = {
-  "document-followup": "JadeedX follow-up email",
+  "document-followup": "Amekit Sales and Collect follow-up email",
   "document-followup-isp": "ISP Engineering email",
   "document-whatsapp": "WhatsApp document PDF",
 };

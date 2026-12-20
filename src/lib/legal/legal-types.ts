@@ -20,5 +20,5 @@ export type LegalDocument = {
 
 export type LegalDocumentsByLocale = Record<AppLocale, LegalDocument>;
 
-export const LEGAL_SUPPORT_EMAIL = "support@erp.jadeedx.com";
+export const LEGAL_SUPPORT_EMAIL = "support@erp.salesandcollect.com";
 export const LEGAL_SUPPORT_PHONE = "+92 339 2003691";

@@ -97,7 +97,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     metaTemplateName: null,
     variables: ["code"],
     definition: {
-      subject: "Your JadeedX ERP verification code",
+      subject: "Your Amekit Sales and Collect verification code",
       headline: "Your verification code",
     },
     sortOrder: 10,
@@ -115,7 +115,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     metaTemplateName: null,
     variables: ["company_name", "accept_url", "expires_at", "role"],
     definition: {
-      subject: "JadeedX ERP: Set up your account for {{company_name}}",
+      subject: "Amekit Sales and Collect: Set up your account for {{company_name}}",
       headline: "Account setup for {{company_name}}",
     },
     sortOrder: 20,
@@ -133,7 +133,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     metaTemplateName: null,
     variables: ["code", "expires_in_minutes"],
     definition: {
-      subject: "Your JadeedX ERP password reset code",
+      subject: "Your Amekit Sales and Collect password reset code",
       headline: "Your reset code",
     },
     sortOrder: 30,
@@ -151,7 +151,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     metaTemplateName: null,
     variables: ["sign_in_url"],
     definition: {
-      subject: "Your JadeedX ERP password was updated",
+      subject: "Your Amekit Sales and Collect password was updated",
       headline: "Password updated",
     },
     sortOrder: 40,
@@ -169,7 +169,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     metaTemplateName: null,
     variables: ["name", "company_name", "sign_in_url"],
     definition: {
-      subject: "You're all set on JadeedX ERP",
+      subject: "You're all set on Amekit Sales and Collect",
       headline: "Congratulations",
     },
     sortOrder: 50,
@@ -187,7 +187,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     metaTemplateName: null,
     variables: ["name", "company_name", "sign_in_url"],
     definition: {
-      subject: "Welcome to JadeedX ERP — {{company_name}}",
+      subject: "Welcome to Amekit Sales and Collect — {{company_name}}",
       headline: "Congratulations",
     },
     sortOrder: 60,
@@ -201,7 +201,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     module: "sales",
     category: "followup_shell",
     name: "Document follow-up (branded)",
-    description: "JadeedX branded HTML shell with company print logo and footer for manual document sends.",
+    description: "Amekit Sales and Collect branded HTML shell with company print logo and footer for manual document sends.",
     grantPolicy: "explicit_grant",
     companyEditable: true,
     metaTemplateName: null,
@@ -774,7 +774,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     variables: ["company_name", "role", "invite_token"],
     definition: {
       bodyText:
-        "You have been invited to join {{company_name}} as {{role}} on JadeedX ERP. Tap the button below to accept and set up your account.",
+        "You have been invited to join {{company_name}} as {{role}} on Amekit Sales and Collect. Tap the button below to accept and set up your account.",
     },
     sortOrder: 210,
     isActive: true,
@@ -792,7 +792,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     variables: ["user_name", "company_name"],
     definition: {
       bodyText:
-        "Hello {{user_name}}, the password for your {{company_name}} JadeedX ERP account was updated. If this was not you, contact your administrator.",
+        "Hello {{user_name}}, the password for your {{company_name}} Amekit Sales and Collect account was updated. If this was not you, contact your administrator.",
     },
     sortOrder: 215,
     isActive: true,
@@ -810,7 +810,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     variables: ["user_name", "company_name", "next_step"],
     definition: {
       bodyText:
-        "Hi {{user_name}}, welcome to {{company_name}} on JadeedX ERP. Next step: {{next_step}} We are glad to have you.",
+        "Hi {{user_name}}, welcome to {{company_name}} on Amekit Sales and Collect. Next step: {{next_step}} We are glad to have you.",
     },
     sortOrder: 220,
     isActive: true,
@@ -829,7 +829,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     definition: {
       bodyText:
         "Please see the attached *{{document_label}}* *{{document_number}}* \n\nFrom *{{company_name}}*. \n\nTotal: *{{total_amount}}*. \n\nThank you for your business.",
-      footerText: "JadeedX Document Delivery",
+      footerText: "Amekit Sales and Collect Document Delivery",
     },
     sortOrder: 225,
     isActive: true,
@@ -972,7 +972,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
     variables: ["customer_name", "handoff_reason"],
     definition: {
       bodyText:
-        "Client: {{customer_name}}\nAsked: {{handoff_reason}}\nOpen inbox: https://erp.jadeedx.com/whatsapp/inbox",
+        "Client: {{customer_name}}\nAsked: {{handoff_reason}}\nOpen inbox: https://erp.salesandcollect.com/whatsapp/inbox",
     },
     sortOrder: 245,
     isActive: true,
@@ -1115,9 +1115,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
       heading: "BACKUP GENERATION BILL",
       dueDays: 11,
       lateSurchargePercent: 8.5,
-      bankAccounts: [
-        { bankName: "Bank Al Habib Limited", accountTitle: "CDC - Trustee Lake City Mall Islamic Rental REIT", branchCode: "5001", accountNo: "5001-1865-0308-8401-7", iban: "PK19BAHL5001186503088401" },
-      ],
+      bankAccounts: [],
       customerServicePhones: ["0301 4911067", "0423-5322555", "0308-4449696", "0317-4215976", "111-000-096 Ext-157 & 192"],
       complaintEmails: ["qazal@thelakecity.com.pk", "faizan@thelakecity.com.pk"],
       payment: {
@@ -1156,9 +1154,7 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
       heading: "MONTHLY RENTAL BILL",
       dueDays: 11,
       lateSurchargePercent: 8.5,
-      bankAccounts: [
-        { bankName: "Bank Al Habib Limited", accountTitle: "CDC - Trustee Lake City Mall Islamic Rental REIT", branchCode: "5001", accountNo: "5001-1865-0308-8401-7", iban: "PK19BAHL5001186503088401" },
-      ],
+      bankAccounts: [],
       customerServicePhones: ["0301 4911067", "0423-5322555", "0308-4449696", "0317-4215976", "111-000-096 Ext-157 & 192"],
       complaintEmails: ["qazal@thelakecity.com.pk", "faizan@thelakecity.com.pk"],
       payment: {
@@ -1167,47 +1163,6 @@ export const CANONICAL_PLATFORM_TEMPLATES: CanonicalTemplateSeed[] = [
       },
     },
     sortOrder: 306,
-    isActive: true,
-  },
-  {
-    id: "inv_fbr_backup_generation_bill",
-    channel: "invoice",
-    module: "sales",
-    category: "fbr_utility_bill",
-    name: "Backup Generation Bill",
-    description: "FBR sales invoice for backup generation charges: tenant and outlet, meter readings, tax breakdown, advance, due dates, bank accounts and three printed copies.",
-    grantPolicy: "explicit_grant",
-    companyEditable: true,
-    metaTemplateName: null,
-    variables: [
-      "doc_number",
-      "doc_date",
-      "doc_due_date",
-      "billing_period",
-      "fbr_invoice_no",
-      "buyer_name",
-      "buyer_cnic_or_ntn",
-      "buyer_address",
-      "seller_name",
-      "seller_ntn",
-      "seller_address",
-    ],
-    definition: {
-      templateKey: "utility_bill",
-      heading: "BACKUP GENERATION BILL",
-      dueDays: 15,
-      lateSurchargePercent: 10,
-      bankAccounts: [
-        { bankName: "Bank Al Habib Limited", accountTitle: "CDC - Trustee Lake City Mall Islamic Rental REIT", branchCode: "5001", accountNo: "5001-1865-0308-8401-7", iban: "PK19BAHL5001186503088401" },
-      ],
-      customerServicePhones: ["0308-4449696", "0317-4215794", "111-000-096 (Ext-157)"],
-      complaintEmails: ["qazal@thelakecity.com.pk", "faizan@thelakecity.com.pk"],
-      payment: {
-        note: "Please share deposit slip / ATM slip / Internet banking screen shot on Emails mentioned above",
-        disclaimer: "Lake City Mall Islamic Rental REIT and its Management has no nexus whatsoever with the attach advertisement (if any), hence can not be held responsible for any claim",
-      },
-    },
-    sortOrder: 307,
     isActive: true,
   },
   {

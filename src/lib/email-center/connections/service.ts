@@ -35,7 +35,7 @@ import { EmailStoreError } from "@/lib/email-center/store";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_RESEND_KEYS = 10;
-const TEST_SUBJECT = "JadeedX ERP email test";
+const TEST_SUBJECT = "Amekit Sales and Collect email test";
 
 export type ConnectionActor = { userId: string; email: string };
 
@@ -236,10 +236,10 @@ async function prepareDraft(
 
   if (connectionKey === "managed_send") {
     if (input.credentials || input.resendApiKeys || input.smtp || input.mailbox || input.receiving) {
-      fieldErrors.connection = "JadeedX-managed sending uses JadeedX's own keys. Only the From address can change.";
+      fieldErrors.connection = "Amekit-managed sending uses Amekit Sales and Collect's own keys. Only the From address can change.";
       return null;
     }
-    return { payload: {}, redactedIdentity: "JadeedX managed sending", persist: async () => undefined };
+    return { payload: {}, redactedIdentity: "Amekit Sales and Collect managed sending", persist: async () => undefined };
   }
 
   if (connectionKey === "resend_send") {
@@ -813,7 +813,7 @@ export async function disconnectRoute(
 }
 
 function testBody(connectionKey: string): { html: string; text: string } {
-  const text = `This is a test email from JadeedX ERP, sent through the ${connectionKey} connection. No action is needed.`;
+  const text = `This is a test email from Amekit Sales and Collect, sent through the ${connectionKey} connection. No action is needed.`;
   return { html: `<p>${text}</p>`, text };
 }
 

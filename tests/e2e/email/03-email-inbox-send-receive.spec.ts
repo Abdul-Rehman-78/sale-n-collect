@@ -20,8 +20,8 @@ test.describe("Email Inbox (/email/inbox): Accounts, Sync, Read, Compose, Drafts
       console.log("[INFO] Inbox account dropdown options:", opts);
       const joined = opts.join(" | ");
       expect(joined).toContain("a.mughal2003@gmail.com");
-      expect(joined).toContain("moiz@jadeedx.com");
-      expect(joined).toContain("info@jadeedx.com");
+      expect(joined).toContain("moiz@salesandcollect.com");
+      expect(joined).toContain("info@salesandcollect.com");
       await page.keyboard.press("Escape");
     }
 
@@ -120,7 +120,7 @@ test.describe("Email Inbox (/email/inbox): Accounts, Sync, Read, Compose, Drafts
 
     const editor = composer.locator(".mail-editor, .ProseMirror").first();
     await editor.click();
-    await editor.fill("Automated Playwright test email from JadeedX Inbox.");
+    await editor.fill("Automated Playwright test email from Amekit Sales and Collect Inbox.");
 
     // Minimize / Maximize toggles
     await composer.getByRole("button", { name: /^Minimize$/i }).click();

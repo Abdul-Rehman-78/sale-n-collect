@@ -320,7 +320,7 @@ export function FbrSettingsForm({
               <p className="font-medium">Production invoicing</p>
               <p className="mt-2 text-[var(--color-muted-on-field)]">
                 Sale invoices in this company always post to FBR production. Sandbox testing and PRAL scenarios are
-                configured in JadeedX Platform for your company.
+                configured in Amekit Sales and Collect Platform for your company.
               </p>
             </div>
           ) : (
@@ -501,7 +501,7 @@ export function FbrSettingsForm({
                   {productionTokenConfigured ? <TokenSavedPill /> : null}
                 </div>
                 <p className="mt-2 text-[var(--color-muted-on-field)]">
-                  Shared for your company (one token per tenant). JadeedX Platform may have already
+                  Shared for your company (one token per tenant). Amekit Sales and Collect Platform may have already
                   saved it — you only need to paste a token here if your administrator asks you to
                   update it.
                 </p>

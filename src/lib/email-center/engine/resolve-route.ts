@@ -7,7 +7,7 @@
  *  3. System lane only: environment variables (migration), source "env".
  *
  * manual and automation lanes never fall back to the platform route rows or env routes. A company
- * with no active send route of its own uses JadeedX-managed sending (platform Resend keys), the
+ * with no active send route of its own uses Amekit-managed sending (platform Resend keys), the
  * route Settings → Email shows as active. An active company route that is not ready, or no platform
  * Resend key, returns null and the caller maps it to EMAIL_ROUTE_NOT_READY.
  *
@@ -270,7 +270,7 @@ function credentialsForRow(
       return resolveResendCredentials(company.resend, platform.resend, ctx.env);
     case "managed_send":
     case "platform_resend_send":
-      // JadeedX-managed and platform sends never use the company's own key.
+      // Amekit-managed and platform sends never use the company's own key.
       return resolveResendCredentials(null, platform.resend, ctx.env);
     case "smtp_send":
       return resolveSmtpCredentials(company.smtp, platform.smtp, ctx.env);
@@ -360,7 +360,7 @@ function platformFromNameOf(route: ResolvedRouteCore, ctx: RouteContext): string
 }
 
 /**
- * JadeedX-managed sending for a company that has not turned on a send route of its own.
+ * Amekit-managed sending for a company that has not turned on a send route of its own.
  * Settings → Email shows this route as the active one in that case (effectiveActiveSendKey),
  * so manual and automation sends use it too: platform Resend keys, the platform From address,
  * and the company's display name and Reply-To. A company that has an active route of its own

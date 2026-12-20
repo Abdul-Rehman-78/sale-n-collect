@@ -5,7 +5,7 @@ import { useI18n } from "@/components/language-provider";
 import { cn } from "@/lib/utils";
 
 export const MARKETING_WHATSAPP = "https://wa.me/923392003691";
-export const MARKETING_EMAIL = "support@erp.jadeedx.com";
+export const MARKETING_EMAIL = "support@erp.salesandcollect.com";
 
 export function MarketingContactLink({ className }: { className?: string }) {
   const { t } = useI18n();

@@ -11,7 +11,7 @@ import { requireSessionPermissions } from "@/lib/permissions/session-guard";
 import { requireTenantId } from "@/lib/tenant-scope";
 
 export const metadata = {
-  title: "Insights · JadeedX ERP",
+  title: "Insights · Amekit Sales and Collect",
   description: "Dynamic cross-company operations, finance, cashflow, delivery, storage, and activity hub.",
 };
 

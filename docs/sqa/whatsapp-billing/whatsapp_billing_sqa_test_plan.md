@@ -281,7 +281,7 @@ Inspect `src/actions/whatsapp-billing.ts` first to enumerate **all** exported ac
 | **PDF-006** | P0 | Tenant A and B each have same invoice number | Render A PDF in A and B contexts | Content and branding never cross company boundaries. | — | NOT RUN |
 | **PDF-007** | P1 | Receivable modified after preview before send | Update amountPaid/company/party metadata then send | Sent PDF and template current data consistent, not obsolete preview snapshot. | — | NOT RUN |
 | **PDF-008** | P1 | Long party name (200 chars), long invoice number, unicode Urdu characters | Preview and send | Parameter limits 100/40 applied, unicode preserved safely and PDF name sanitized. | — | NOT RUN |
-| **PDF-009** | P1 | Party name empty, company name empty | Build preview and actual send | Sent params Customer/us; UI placeholder JadeedX; no empty template arguments. | — | NOT RUN |
+| **PDF-009** | P1 | Party name empty, company name empty | Build preview and actual send | Sent params Customer/us; UI placeholder Amekit Sales and Collect; no empty template arguments. | — | NOT RUN |
 | **PDF-010** | P1 | Company display name ends in multiple periods/whitespace | Render template payload | Trailing period removed as required; punctuation not duplicated in approved sentence. | — | NOT RUN |
 | **PDF-011** | P1 | Null/unparseable invoiceDate and dueDate | Render message | Not available literal for missing dates; no blank payload or invalid date. | — | NOT RUN |
 | **PDF-012** | P1 | All three notice types | Build payload for each | notice_type exactly Friendly reminder, Overdue notice, Final notice; no Document notice from Billing. | — | NOT RUN |

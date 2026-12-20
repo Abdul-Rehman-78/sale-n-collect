@@ -31,10 +31,10 @@ function row(id: string, requestStatus: RequestStatus, reviewedByEmail = ""): Re
 
 const rows: RequestQueueRow[] = [
   row("a", "pending"),
-  row("bb", "approved", "owner@jadeedx.test"),
+  row("bb", "approved", "owner@salesandcollect.com"),
   row("ccc", "approved"),
-  row("dddd", "rejected", "owner@jadeedx.test"),
-  row("eeeee", "revoked", "owner@jadeedx.test"),
+  row("dddd", "rejected", "owner@salesandcollect.com"),
+  row("eeeee", "revoked", "owner@salesandcollect.com"),
 ];
 
 describe("filterRequestRows", () => {
@@ -117,9 +117,9 @@ describe("review reason and legacy confirmation", () => {
   });
 
   it("records the reviewer and keeps the address out of the update", () => {
-    const values = legacyConfirmation(" owner@jadeedx.test ", "2026-11-07T10:00:00.000Z");
+    const values = legacyConfirmation(" owner@salesandcollect.com ", "2026-11-07T10:00:00.000Z");
     expect(values).toEqual({
-      reviewedByEmail: "owner@jadeedx.test",
+      reviewedByEmail: "owner@salesandcollect.com",
       reviewedAt: "2026-11-07T10:00:00.000Z",
       reviewReason: "",
       updatedAt: "2026-11-07T10:00:00.000Z",

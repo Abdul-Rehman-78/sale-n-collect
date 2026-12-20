@@ -28,6 +28,7 @@ async function isAuthorizedPreviewUser() {
 }
 
 export default async function InboxPage({ searchParams }: { searchParams: Promise<{ conversation?: string }> }) {
+  redirect("/");
   return meterCpu("page:whatsapp-inbox", () => renderInboxPage({ searchParams }));
 }
 
@@ -42,7 +43,7 @@ async function renderInboxPage({ searchParams }: { searchParams: Promise<{ conve
   let ctx: Awaited<ReturnType<typeof access>>;
   let sendOnly = false;
   try {
-    // Companies on the shared JadeedX number get a read-only view of what they sent.
+    // Companies on the shared Amekit Sales and Collect number get a read-only view of what they sent.
     const readOnly = await accessSendOnly();
     sendOnly = readOnly !== null;
     ctx = readOnly ?? (await access());

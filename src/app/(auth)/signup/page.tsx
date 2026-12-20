@@ -6,7 +6,7 @@ import { AUTH_DESKTOP_LAYOUT } from "@/lib/auth/auth-layout-mode";
 
 export const metadata: Metadata = {
   title: "Get access",
-  description: "Join your company on JadeedX ERP with an invitation, or bring your company onto JadeedX.",
+  description: "Join your company on Amekit Sales and Collect with an invitation, or bring your company onto Amekit Sales and Collect.",
 };
 
 export default function SignupPage() {

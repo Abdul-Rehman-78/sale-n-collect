@@ -128,7 +128,7 @@ describe("handoff-assist-core (cycle scoping)", () => {
       handoffReason: "Customer asks about their pending balance.",
       billingSnapshot: snapshot,
       language: "ur",
-      companyName: "JadeedX",
+      companyName: "Amekit Sales and Collect",
     });
     expect(fallbackUr.suggestedReplies.length).toBeGreaterThanOrEqual(2);
     expect(fallbackUr.suggestedReplies[0]?.text).toContain("PKR 50,000");

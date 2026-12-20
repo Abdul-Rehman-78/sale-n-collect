@@ -40,7 +40,7 @@ const sessionActor = vi.hoisted(() => ({
 vi.mock("@/lib/db", () => billingDbMockExports());
 vi.mock("@/lib/company-context", () => ({
   resolveCompanyForTenant: async (tenantId: string) =>
-    tenantId === "tenant-empty" ? { name: "" } : { name: "JadeedX" },
+    tenantId === "tenant-empty" ? { name: "" } : { name: "Amekit Sales and Collect" },
 }));
 vi.mock("@/lib/tenant-scope", () => ({
   requireTenantId: async () => sessionActor.tenantId,
@@ -560,7 +560,7 @@ describe("WhatsApp Billing SQA CMP / PDF / TPL", () => {
       documentLabel: "Payment request",
       documentNumber: memory.rows.receivable[0]!.referenceNo as string,
       documentDate: "Not available",
-      companyName: "JadeedX",
+      companyName: "Amekit Sales and Collect",
       totalAmount: "PKR 1",
       dueDate: "Not available",
       balanceAmount: "PKR 1",
@@ -589,11 +589,11 @@ describe("WhatsApp Billing SQA CMP / PDF / TPL", () => {
       balanceAmount: "PKR 5,000",
     });
     expect(params.party).toBe("Customer");
-    expect(source("src/components/collections/whatsapp-billing/templates-panel.tsx")).toContain('companyName || "JadeedX"');
+    expect(source("src/components/collections/whatsapp-billing/templates-panel.tsx")).toContain('companyName || "Amekit Sales and Collect"');
   });
 
   it("PDF-010 trims trailing period from company parameter", () => {
-    expect(documentPdfCompanyParam("JadeedX Traders.")).toBe("JadeedX Traders");
+    expect(documentPdfCompanyParam("Amekit Sales and Collect Traders.")).toBe("Amekit Sales and Collect Traders");
   });
 
   it("PDF-011 missing dates render Not available in preview body", async () => {

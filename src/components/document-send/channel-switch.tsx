@@ -3,7 +3,7 @@
 import { Mail } from "lucide-react";
 import { WhatsAppGlyph } from "@/components/collections/recurring/recurring-invoice-actions";
 import { ErpAsideSegments } from "@/components/ui/erp-dialog-aside";
-import type { ChannelAvailability, SendChannelMode } from "./send-channel";
+import { WHATSAPP_CHANNEL_ENABLED, type ChannelAvailability, type SendChannelMode } from "./send-channel";
 
 /**
  * Email | WhatsApp | Both, on the forest panel. A channel that cannot be used is disabled with the reason as its
@@ -28,7 +28,8 @@ export function SendChannelSwitch({
   whatsappLabel?: string;
   bothLabel?: string;
 }) {
-  const bothOk = allowBoth && availability.email.available && availability.whatsapp.available;
+  const whatsappOn = WHATSAPP_CHANNEL_ENABLED;
+  const bothOk = whatsappOn && allowBoth && availability.email.available && availability.whatsapp.available;
   const options: { value: SendChannelMode; label: React.ReactNode; disabled?: boolean; title?: string }[] = [
     {
       value: "email",
@@ -36,14 +37,16 @@ export function SendChannelSwitch({
       disabled: !availability.email.available,
       title: availability.email.reason,
     },
-    {
+  ];
+  if (whatsappOn) {
+    options.splice(1, 0, {
       value: "whatsapp",
       label: <><WhatsAppGlyph className="size-4 shrink-0" />{whatsappLabel}</>,
       disabled: !availability.whatsapp.available,
       title: availability.whatsapp.reason,
-    },
-  ];
-  if (allowBoth) {
+    });
+  }
+  if (allowBoth && whatsappOn) {
     options.push({
       value: "both",
       label: bothLabel,
@@ -53,7 +56,7 @@ export function SendChannelSwitch({
   }
   const reasons = [
     !availability.email.available ? availability.email.reason : undefined,
-    !availability.whatsapp.available ? availability.whatsapp.reason : undefined,
+    whatsappOn && !availability.whatsapp.available ? availability.whatsapp.reason : undefined,
   ].filter((reason): reason is string => Boolean(reason));
 
   return (

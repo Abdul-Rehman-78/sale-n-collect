@@ -192,7 +192,7 @@ function DetailPane({
               <div className="flex min-w-48 flex-col gap-1 self-start rounded-[20px] bg-[var(--color-forest)] px-5 py-4 text-white md:self-center">
                 <span className="flex items-center gap-2 text-xs font-semibold text-white/75">
                   <WhatsAppMark className="size-5 text-white" />
-                  Official WhatsApp
+                  Official phone
                 </span>
                 <span className="text-xl font-bold tabular-nums tracking-wide md:text-[1.375rem]">{formatDisplayPhone(row.whatsappPhone)}</span>
               </div>
@@ -220,7 +220,7 @@ function DetailPane({
             <p className="text-sm leading-relaxed text-muted-foreground">
               {row.centralizedDelivery
                 ? "All invoices arrive in one chat from this number. Each member is still billed on their own invoice."
-                : "Centralized delivery is off. Invoices go to each member’s own WhatsApp number."}
+                : "Centralized delivery is off. Invoices go to each member’s own phone number."}
             </p>
           </>
         ) : (
@@ -522,7 +522,7 @@ export function CollectionParentsWorkspace({
       ) : null}
 
       <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))]">
-        <Kpi tone="hero" label="Parent groups" value={stats.groups.toLocaleString("en-PK")} caption="One WhatsApp number each" />
+        <Kpi tone="hero" label="Parent groups" value={stats.groups.toLocaleString("en-PK")} caption="One phone number each" />
         <Kpi label="Members covered" value={stats.members.toLocaleString("en-PK")} caption="Each keeps a separate invoice" />
         <Kpi label="Centralized delivery" value={stats.central.toLocaleString("en-PK")} suffix={`of ${stats.groups}`} caption="Invoices sent to one chat" visual={{ kind: "progress", value: stats.groups ? stats.central / stats.groups : 0 }} />
         <Kpi tone="warn" litWhen={stats.needsNumber} label="Need a number" value={stats.needsNumber.toLocaleString("en-PK")} caption="Add one to centralize" />
@@ -645,7 +645,7 @@ export function CollectionParentsWorkspace({
                 />
               </div>
               <div>
-                <label htmlFor="parent-whatsapp" className={ERP_ASIDE_LABEL}>Official WhatsApp number</label>
+                <label htmlFor="parent-whatsapp" className={ERP_ASIDE_LABEL}>Official phone number</label>
                 <span className="flex h-12 items-center gap-2.5 rounded-[14px] border border-white/25 bg-white/10 px-3.5 focus-within:border-[var(--color-lime)] focus-within:bg-white/15 focus-within:ring-4 focus-within:ring-[color-mix(in_oklab,var(--color-lime)_28%,transparent)]">
                   <WhatsAppMark className="size-5 shrink-0 text-[var(--color-lime)]" />
                   <input
@@ -671,7 +671,7 @@ export function CollectionParentsWorkspace({
                 <p className="mt-2.5 text-[13px] leading-relaxed text-white/80">
                   {draft.centralizedDelivery
                     ? "Every member’s invoice goes to the number above, including Monthly Run now and automations."
-                    : "Off. Each member’s invoice goes to their own WhatsApp number."}
+                    : "Off. Each member’s invoice goes to their own phone number."}
                 </p>
               </div>
             </>

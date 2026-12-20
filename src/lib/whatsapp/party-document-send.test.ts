@@ -24,7 +24,7 @@ vi.mock("@/lib/db", () => ({
 }));
 
 vi.mock("@/lib/company-context", () => ({
-  resolveCompanyForTenant: async () => ({ name: "JadeedX" }),
+  resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }),
 }));
 
 vi.mock("@/lib/superadmin/message-template-grants", () => ({

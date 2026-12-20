@@ -1,5 +1,5 @@
 /**
- * Pure builders for the Meta WhatsApp Cloud API template payloads used by JadeedX.
+ * Pure builders for the Meta WhatsApp Cloud API template payloads used by Amekit Sales and Collect.
  * No network access and no logging here.
  */
 
@@ -54,7 +54,7 @@ const TEMPLATE_ENV_NAMES: Record<WhatsAppTemplateKind, string> = {
 
 /** Utility template body used when the team recipient's customer-care window is closed. */
 export const WHATSAPP_AI_HANDOFF_BODY =
-  "Client: {{customer_name}}\nAsked: {{handoff_reason}}\nOpen inbox: https://erp.jadeedx.com/whatsapp/inbox";
+  "Client: {{customer_name}}\nAsked: {{handoff_reason}}\nOpen inbox: https://erp.salesandcollect.com/whatsapp/inbox";
 
 export function aiHandoffTemplatePreviewBody(args: {
   contactName?: string;
@@ -76,7 +76,7 @@ export function aiHandoffTemplatePreviewBody(args: {
 export const WHATSAPP_DOCUMENT_PDF_BODY =
   "Please see the attached *{{document_label}}* *{{document_number}}* \n\nFrom *{{company_name}}*. \n\nTotal: *{{total_amount}}*. \n\nThank you for your business.";
 
-export const WHATSAPP_DOCUMENT_PDF_FOOTER = "JadeedX Document Delivery";
+export const WHATSAPP_DOCUMENT_PDF_FOOTER = "Amekit Sales and Collect Document Delivery";
 
 /** Body plus footer, the same join Meta uses when the template is rendered. */
 export function documentPdfTemplatePreviewBody(): string {
@@ -301,7 +301,7 @@ export function partyDocumentParameterText(values: PartyDocumentMessageValues): 
 
 export const MAX_TEMPLATE_TEXT_LENGTH = 80;
 
-/** Resolve a template name from env, falling back to the JadeedX default. */
+/** Resolve a template name from env, falling back to the Amekit Sales and Collect default. */
 export function getWhatsAppTemplateName(
   kind: WhatsAppTemplateKind,
   env: Record<string, string | undefined> = process.env,
@@ -463,8 +463,8 @@ export function buildWelcomePayload(args: {
   templateName: string;
 }): WhatsAppTemplatePayload {
   const nextStep = args.pendingApproval
-    ? "A JadeedX administrator will activate your account before you can sign in."
-    : "You can sign in to JadeedX ERP now.";
+    ? "A Amekit Sales and Collect administrator will activate your account before you can sign in."
+    : "You can sign in to Amekit Sales and Collect now.";
   return buildPayload(args.to, args.templateName, [
     {
       type: "body",
@@ -602,7 +602,7 @@ export function buildPartyDocumentPayloadFromBody(args: {
 }
 
 /** ERP WhatsApp inbox. The handoff button appends the conversation id to this URL. */
-export const WHATSAPP_INBOX_URL = "https://erp.jadeedx.com/whatsapp/inbox";
+export const WHATSAPP_INBOX_URL = "https://erp.salesandcollect.com/whatsapp/inbox";
 
 /** Full inbox link that opens one conversation. Used in free-text handoff messages. */
 export function whatsappInboxConversationLink(conversationId: string): string {
@@ -648,7 +648,7 @@ export function buildAiHandoffPayload(args: {
 }
 
 /** ERP fiscalize-approval page. The review buttons append the approval id to this URL. */
-export const WHATSAPP_FISCALIZE_APPROVAL_URL = "https://erp.jadeedx.com/approvals/fiscalize";
+export const WHATSAPP_FISCALIZE_APPROVAL_URL = "https://erp.salesandcollect.com/approvals/fiscalize";
 
 /**
  * Button parameter for a URL button whose address is `.../approvals/fiscalize/{{1}}`.

@@ -88,7 +88,7 @@ export type SendGatewayDeps = {
   /** Company display name, used when company senderName is blank. */
   resolveCompanyName?: (tenantId: string) => Promise<string | null>;
   /**
-   * Display name for platform-only mail. Defaults to "JadeedX ERP". A platform route's
+   * Display name for platform-only mail. Defaults to "Amekit Sales and Collect". A platform route's
    * stored From name takes precedence over it when one is saved.
    */
   platformDisplayName?: string;
@@ -103,7 +103,7 @@ type TransportPayload = Omit<Parameters<GatewayTransports["resend"]["send"]>[0],
 
 type Recipients = { to: string[]; cc: string[]; bcc: string[] };
 
-const PLATFORM_DISPLAY_NAME_DEFAULT = "JadeedX ERP";
+const PLATFORM_DISPLAY_NAME_DEFAULT = "Amekit Sales and Collect";
 
 function cleanList(values: readonly string[] | undefined): string[] {
   return (values ?? []).map((value) => value.trim()).filter(Boolean);

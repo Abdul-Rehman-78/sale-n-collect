@@ -11,7 +11,7 @@ export function buildSignupOtpEmailContent(
   code: string,
   override?: PlatformEmailCopyOverride,
 ): EmailContent {
-  const subject = override?.subject?.trim() || "Your JadeedX ERP verification code";
+  const subject = override?.subject?.trim() || "Your Amekit Sales and Collect verification code";
   const headline = override?.headline?.trim() || "Your verification code";
   const text =
     `Your verification code is: ${code}\n\n` +
@@ -24,7 +24,7 @@ export function buildSignupOtpEmailContent(
     headline,
     preheader: `Verification code ${code}`,
     bodyHtml: `
-      ${renderParagraph("Use this code to verify your email and finish creating your JadeedX ERP account:")}
+      ${renderParagraph("Use this code to verify your email and finish creating your Amekit Sales and Collect account:")}
       ${renderSpacer(16)}
       ${renderOtpDigits(code)}
       ${renderSpacer(16)}

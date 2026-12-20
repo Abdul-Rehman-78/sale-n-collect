@@ -1,6 +1,6 @@
 # Add Inventory — Module-Specific SQA Test Plan
 
-**Product:** JadeedX ERP  
+**Product:** Amekit Sales and Collect  
 **Module:** Add Inventory (Quick entry and CSV import)  
 **Specification source:** `Pasted text(5).txt`, *Add Inventory — use cases, flows, and data* (94 lines).  
 **Prepared:** 2026-10-24  

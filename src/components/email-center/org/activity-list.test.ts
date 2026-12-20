@@ -56,7 +56,7 @@ describe("activityRouteHosts", () => {
 });
 
 describe("activityProviderKey", () => {
-  it("uses the JadeedX logo for platform sends and env routes", () => {
+  it("uses the Amekit Sales and Collect logo for platform sends and env routes", () => {
     expect(activityProviderKey({ connectionKey: "managed_send", usedPlatformFallback: false })).toBe("platform");
     expect(activityProviderKey({ connectionKey: "resend_send", usedPlatformFallback: true })).toBe("platform");
     expect(activityProviderKey({ connectionKey: "platform_resend_send", usedPlatformFallback: false })).toBe("platform");

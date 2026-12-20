@@ -147,15 +147,7 @@ export const UTILITY_BILL_DEFAULT_CONFIG: UtilityBillConfig = {
     rate: 57.97,
     taxRate: 18,
   },
-  bankAccounts: [
-    {
-      bankName: "Bank Al Habib Limited",
-      accountTitle: "CDC - Trustee Lake City Mall Islamic Rental REIT",
-      branchCode: "5001",
-      accountNo: "5001-1865-0308-8401-7",
-      iban: "PK19BAHL5001186503088401",
-    },
-  ],
+  bankAccounts: [],
   customerServicePhones: ["0308-4449696", "0317-4215794", "111-000-096 (Ext-157 & 192)"],
   complaintEmails: ["qazal@thelakecity.com.pk", "faizan@thelakecity.com.pk"],
   card: { ...BACKUP_BILL_CARD_DEFAULTS, ...BACKUP_BILL_PRINT_DEFAULTS },
@@ -235,10 +227,9 @@ function bankList(value: unknown): UtilityBillBankAccount[] | undefined {
 export function billDefaultConfigFor(templateId: string): UtilityBillConfig {
   if (isBackupBillTemplateId(templateId)) {
     // The designed bill prints the bank name as "Bank Al Habib" (the company can change it).
-    const first = UTILITY_BILL_DEFAULT_CONFIG.bankAccounts[0];
     return {
       ...UTILITY_BILL_DEFAULT_CONFIG,
-      bankAccounts: [{ ...first, bankName: "Bank Al Habib" }],
+      bankAccounts: [],
       customerServicePhones: ["0308-4449696 · 0317-4215794"],
     };
   }

@@ -82,7 +82,7 @@ describe("sendPasswordResetOtpEmail", () => {
     expect(sendCompanyEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "user@example.com",
-        subject: "Your JadeedX ERP password reset code",
+        subject: "Your Amekit Sales and Collect password reset code",
         text: expect.stringContaining(`Your reset code is: ${CODE}`),
         html: expect.stringContaining(CODE),
       }),
@@ -189,8 +189,8 @@ describe("sendPasswordChangedNotificationEmail", () => {
     expect(sendCompanyEmail).toHaveBeenCalledWith(
       expect.objectContaining({
         to: "user@example.com",
-        subject: "Your JadeedX ERP password was updated",
-        text: expect.stringContaining("Your company administrator reset your JadeedX ERP password."),
+        subject: "Your Amekit Sales and Collect password was updated",
+        text: expect.stringContaining("Your company administrator reset your Amekit Sales and Collect password."),
       }),
     );
     expect(sendPasswordChangedWhatsApp).toHaveBeenCalledWith({
@@ -211,7 +211,7 @@ describe("sendPasswordChangedNotificationEmail", () => {
   it("uses the self-service copy when not changed by an admin", async () => {
     await sendPasswordChangedNotificationEmail({ to: "user@example.com" });
 
-    expect(sendCompanyEmail.mock.calls[0][0].text).toContain("Your JadeedX ERP password was changed successfully.");
+    expect(sendCompanyEmail.mock.calls[0][0].text).toContain("Your Amekit Sales and Collect password was changed successfully.");
     expect(sendPasswordChangedWhatsApp).toHaveBeenCalledWith({
       phone: undefined,
       name: "",

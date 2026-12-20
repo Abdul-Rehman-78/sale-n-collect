@@ -83,8 +83,8 @@ export const MAILBOX_1 = {
   "mailbox.autoSyncOff": "Auto-sync band hai · naye mail ke liye refresh karein",
   "mailbox.demoHelp":
     "Demo inbox: email bhejna band hai. Parhna, jawab likhna aur draft edit karna test karein.",
-  "mailbox.sendOnlyBadge": "JadeedX Email · Sirf bhejna",
-  "mailbox.sendOnlyEmpty": "JadeedX se customers ko bheji gayi emails yahan nazar aayengi.",
+  "mailbox.sendOnlyBadge": "Amekit Sales and Collect Email · Sirf bhejna",
+  "mailbox.sendOnlyEmpty": "Amekit Sales and Collect se customers ko bheji gayi emails yahan nazar aayengi.",
   "mailbox.sendOnlyEmptyHelp": "Yeh sirf dekhne ke liye hai. Email invoices, documents aur Collections se bheji jati hai.",
   "mailbox.contentNotStored": "Is email ka matn mehfooz nahi kiya gaya. Is view se pehle bheji gayi email mein sirf wasool karne wale aur status nazar aate hain.",
   "mailbox.status.queued": "Bheji ja rahi hai",

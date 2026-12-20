@@ -4,9 +4,9 @@ export const TERMS_EN: LegalDocument = {
   title: "Terms and Conditions",
   updated: "Last updated: 14 December 2026",
   summary:
-    "The rules for using JadeedX ERP. Your company owns its business records. Jadeedx runs the software and is not your tax adviser.",
+    "The rules for using Amekit Sales and Collect. Your company owns its business records. Jadeedx runs the software and is not your tax adviser.",
   highlights: [
-    { label: "Who we are", text: "Jadeedx (PVT) Limited operates JadeedX ERP" },
+    { label: "Who we are", text: "Jadeedx (PVT) Limited operates Amekit Sales and Collect" },
     { label: "Your records", text: "Your company owns what it enters" },
     { label: "Questions", text: "{{email}}" },
   ],
@@ -16,7 +16,7 @@ export const TERMS_EN: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: 'By accessing or using **JadeedX ERP**, operated by **Jadeedx (PVT) Limited** ("Jadeedx"), you agree to these Terms. If you use the service for a company, you confirm that you are at least 18 and are allowed to act for that company. If you do not agree, do not use the service.',
+          text: 'By accessing or using **Amekit Sales and Collect**, operated by **Jadeedx (PVT) Limited** ("Jadeedx"), you agree to these Terms. If you use the service for a company, you confirm that you are at least 18 and are allowed to act for that company. If you do not agree, do not use the service.',
         },
         {
           kind: "p",
@@ -29,7 +29,7 @@ export const TERMS_EN: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "JadeedX ERP is a cloud business application for Pakistani companies. Depending on the modules enabled for your company, it covers sales and purchase documents, inventory, payroll and HR, Collections (receivables, bank statement import, and billing by email and WhatsApp), a WhatsApp inbox, Insights and reports, and optional FBR digital invoicing and AI-assisted features.",
+          text: "Amekit Sales and Collect is a cloud business application for Pakistani companies. Depending on the modules enabled for your company, it covers sales and purchase documents, inventory, payroll and HR, Collections (receivables, bank statement import, and billing by email and WhatsApp), a WhatsApp inbox, Insights and reports, and optional FBR digital invoicing and AI-assisted features.",
         },
         {
           kind: "p",
@@ -134,7 +134,7 @@ export const TERMS_EN: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "The software and JadeedX branding belong to Jadeedx (PVT) Limited. Business records, logos, and other content your company uploads remain your company's. Jadeedx may host and process that content only to operate the service.",
+          text: "The software and Amekit Sales and Collect branding belong to Jadeedx (PVT) Limited. Business records, logos, and other content your company uploads remain your company's. Jadeedx may host and process that content only to operate the service.",
         },
       ],
     },
@@ -152,7 +152,7 @@ export const TERMS_EN: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: 'JadeedX ERP is provided "as is" to the maximum extent permitted by law. Jadeedx is not liable for FBR penalties or other government action caused by data your company entered or submitted, or for indirect, incidental, or consequential loss.',
+          text: 'Amekit Sales and Collect is provided "as is" to the maximum extent permitted by law. Jadeedx is not liable for FBR penalties or other government action caused by data your company entered or submitted, or for indirect, incidental, or consequential loss.',
         },
         {
           kind: "p",
@@ -207,9 +207,9 @@ export const TERMS_UR_AR: LegalDocument = {
   title: "شرائط و ضوابط",
   updated: "آخری ترمیم: 14 دسمبر 2026",
   summary:
-    "JadeedX ERP کے استعمال کے اصول۔ آپ کی کمپنی کے کاروباری ریکارڈ اسی کی ملکیت ہیں۔ Jadeedx سافٹ ویئر چلاتی ہے اور آپ کی ٹیکس مشیر نہیں۔",
+    "Amekit Sales and Collect کے استعمال کے اصول۔ آپ کی کمپنی کے کاروباری ریکارڈ اسی کی ملکیت ہیں۔ Jadeedx سافٹ ویئر چلاتی ہے اور آپ کی ٹیکس مشیر نہیں۔",
   highlights: [
-    { label: "ہم کون ہیں", text: "Jadeedx (PVT) Limited، JadeedX ERP چلاتی ہے" },
+    { label: "ہم کون ہیں", text: "Jadeedx (PVT) Limited، Amekit Sales and Collect چلاتی ہے" },
     { label: "آپ کے ریکارڈ", text: "جو کچھ آپ کی کمپنی درج کرتی ہے وہ اسی کا ہے" },
     { label: "سوالات", text: "{{email}}" },
   ],
@@ -219,7 +219,7 @@ export const TERMS_UR_AR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: '**JadeedX ERP** تک رسائی یا استعمال کرکے، جسے **Jadeedx (PVT) Limited** ("Jadeedx") چلاتی ہے، آپ ان شرائط سے اتفاق کرتے ہیں۔ اگر آپ کسی کمپنی کے لیے سروس استعمال کرتے ہیں تو آپ تصدیق کرتے ہیں کہ آپ کی عمر کم از کم 18 سال ہے اور آپ اس کمپنی کی طرف سے عمل کرنے کے مجاز ہیں۔ اگر آپ متفق نہیں تو سروس استعمال نہ کریں۔',
+          text: '**Amekit Sales and Collect** تک رسائی یا استعمال کرکے، جسے **Jadeedx (PVT) Limited** ("Jadeedx") چلاتی ہے، آپ ان شرائط سے اتفاق کرتے ہیں۔ اگر آپ کسی کمپنی کے لیے سروس استعمال کرتے ہیں تو آپ تصدیق کرتے ہیں کہ آپ کی عمر کم از کم 18 سال ہے اور آپ اس کمپنی کی طرف سے عمل کرنے کے مجاز ہیں۔ اگر آپ متفق نہیں تو سروس استعمال نہ کریں۔',
         },
         {
           kind: "p",
@@ -232,7 +232,7 @@ export const TERMS_UR_AR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "JadeedX ERP پاکستانی کمپنیوں کے لیے ایک کلاؤڈ کاروباری ایپلیکیشن ہے۔ آپ کی کمپنی کے لیے فعال ماڈیولز کے مطابق اس میں سیلز اور خریداری کی دستاویزات، انوینٹری، پے رول اور HR، کلیکشنز (وصولیاں، بینک اسٹیٹمنٹ امپورٹ، اور ای میل اور WhatsApp کے ذریعے بلنگ)، WhatsApp ان باکس، انسائٹس اور رپورٹس، اور اختیاری FBR ڈیجیٹل انوائسنگ اور AI کی مدد سے چلنے والی خصوصیات شامل ہیں۔",
+          text: "Amekit Sales and Collect پاکستانی کمپنیوں کے لیے ایک کلاؤڈ کاروباری ایپلیکیشن ہے۔ آپ کی کمپنی کے لیے فعال ماڈیولز کے مطابق اس میں سیلز اور خریداری کی دستاویزات، انوینٹری، پے رول اور HR، کلیکشنز (وصولیاں، بینک اسٹیٹمنٹ امپورٹ، اور ای میل اور WhatsApp کے ذریعے بلنگ)، WhatsApp ان باکس، انسائٹس اور رپورٹس، اور اختیاری FBR ڈیجیٹل انوائسنگ اور AI کی مدد سے چلنے والی خصوصیات شامل ہیں۔",
         },
         {
           kind: "p",
@@ -337,7 +337,7 @@ export const TERMS_UR_AR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "سافٹ ویئر اور JadeedX کی برانڈنگ Jadeedx (PVT) Limited کی ملکیت ہیں۔ آپ کی کمپنی کے اپ لوڈ کردہ کاروباری ریکارڈ، لوگو اور دیگر مواد اسی کمپنی کے رہتے ہیں۔ Jadeedx یہ مواد صرف سروس چلانے کے لیے ہوسٹ اور پروسیس کر سکتی ہے۔",
+          text: "سافٹ ویئر اور Amekit Sales and Collect کی برانڈنگ Jadeedx (PVT) Limited کی ملکیت ہیں۔ آپ کی کمپنی کے اپ لوڈ کردہ کاروباری ریکارڈ، لوگو اور دیگر مواد اسی کمپنی کے رہتے ہیں۔ Jadeedx یہ مواد صرف سروس چلانے کے لیے ہوسٹ اور پروسیس کر سکتی ہے۔",
         },
       ],
     },
@@ -355,7 +355,7 @@ export const TERMS_UR_AR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: 'JadeedX ERP قانون کی اجازت کی حد تک "جیسا ہے" کی بنیاد پر فراہم کیا جاتا ہے۔ آپ کی کمپنی کے درج یا جمع کردہ ڈیٹا سے ہونے والے FBR جرمانوں یا حکومتی کارروائی، یا بالواسطہ، اتفاقی یا نتیجتاً نقصان کے لیے Jadeedx ذمہ دار نہیں۔',
+          text: 'Amekit Sales and Collect قانون کی اجازت کی حد تک "جیسا ہے" کی بنیاد پر فراہم کیا جاتا ہے۔ آپ کی کمپنی کے درج یا جمع کردہ ڈیٹا سے ہونے والے FBR جرمانوں یا حکومتی کارروائی، یا بالواسطہ، اتفاقی یا نتیجتاً نقصان کے لیے Jadeedx ذمہ دار نہیں۔',
         },
         {
           kind: "p",
@@ -410,9 +410,9 @@ export const TERMS_UR: LegalDocument = {
   title: "Shartein aur Zabta",
   updated: "Akhri tabdeeli: 14 December 2026",
   summary:
-    "JadeedX ERP istemal karne ke usool. Aap ki company ke karobari records usi ki milkiyat hain. Jadeedx software chalati hai aur aap ki tax adviser nahi.",
+    "Amekit Sales and Collect istemal karne ke usool. Aap ki company ke karobari records usi ki milkiyat hain. Jadeedx software chalati hai aur aap ki tax adviser nahi.",
   highlights: [
-    { label: "Hum kon hain", text: "Jadeedx (PVT) Limited, JadeedX ERP chalati hai" },
+    { label: "Hum kon hain", text: "Jadeedx (PVT) Limited, Amekit Sales and Collect chalati hai" },
     { label: "Aap ke records", text: "Jo kuch aap ki company darj karti hai woh usi ka hai" },
     { label: "Sawalat", text: "{{email}}" },
   ],
@@ -422,7 +422,7 @@ export const TERMS_UR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: '**JadeedX ERP** ko access ya istemal karke, jise **Jadeedx (PVT) Limited** ("Jadeedx") chalati hai, aap in Terms se itifaq karte hain. Agar aap kisi company ke liye service istemal karte hain to aap tasdeeq karte hain ke aap ki umar kam az kam 18 saal hai aur aap us company ki taraf se amal karne ke mujaz hain. Agar aap itifaq nahi karte to service istemal na karein.',
+          text: '**Amekit Sales and Collect** ko access ya istemal karke, jise **Jadeedx (PVT) Limited** ("Jadeedx") chalati hai, aap in Terms se itifaq karte hain. Agar aap kisi company ke liye service istemal karte hain to aap tasdeeq karte hain ke aap ki umar kam az kam 18 saal hai aur aap us company ki taraf se amal karne ke mujaz hain. Agar aap itifaq nahi karte to service istemal na karein.',
         },
         {
           kind: "p",
@@ -435,7 +435,7 @@ export const TERMS_UR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "JadeedX ERP Pakistani companies ke liye aik cloud business application hai. Aap ki company ke liye enable modules ke mutabiq ismein sales aur purchase documents, inventory, payroll aur HR, Collections (wasooliyan, bank statement import, aur email aur WhatsApp ke zariye billing), WhatsApp inbox, Insights aur reports, aur optional FBR digital invoicing aur AI-assisted features shamil hain.",
+          text: "Amekit Sales and Collect Pakistani companies ke liye aik cloud business application hai. Aap ki company ke liye enable modules ke mutabiq ismein sales aur purchase documents, inventory, payroll aur HR, Collections (wasooliyan, bank statement import, aur email aur WhatsApp ke zariye billing), WhatsApp inbox, Insights aur reports, aur optional FBR digital invoicing aur AI-assisted features shamil hain.",
         },
         {
           kind: "p",
@@ -540,7 +540,7 @@ export const TERMS_UR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: "Software aur JadeedX branding Jadeedx (PVT) Limited ki milkiyat hain. Aap ki company ke upload kiye gaye business records, logos aur dusra content aap ki company ka hi rehta hai. Jadeedx yeh content sirf service chalane ke liye host aur process kar sakti hai.",
+          text: "Software aur Amekit Sales and Collect branding Jadeedx (PVT) Limited ki milkiyat hain. Aap ki company ke upload kiye gaye business records, logos aur dusra content aap ki company ka hi rehta hai. Jadeedx yeh content sirf service chalane ke liye host aur process kar sakti hai.",
         },
       ],
     },
@@ -558,7 +558,7 @@ export const TERMS_UR: LegalDocument = {
       blocks: [
         {
           kind: "p",
-          text: 'JadeedX ERP qanoon ki ijazat ki had tak "jaisa hai" ki bunyad par faraham kiya jata hai. Aap ki company ke darj ya jama karwaye gaye data se hone wale FBR jurmanon ya sarkari karwai, ya bilvasta, ittefaqi ya natiji ke nuqsan ke liye Jadeedx zimedar nahi.',
+          text: 'Amekit Sales and Collect qanoon ki ijazat ki had tak "jaisa hai" ki bunyad par faraham kiya jata hai. Aap ki company ke darj ya jama karwaye gaye data se hone wale FBR jurmanon ya sarkari karwai, ya bilvasta, ittefaqi ya natiji ke nuqsan ke liye Jadeedx zimedar nahi.',
         },
         {
           kind: "p",

@@ -27,7 +27,7 @@ async function handleGET(
 ) {
   const user = await getSessionUser();
   if (!user) {
-    return htmlError(401, "Sign in required", "Open JadeedX ERP and sign in, then refresh this preview.");
+    return htmlError(401, "Sign in required", "Open Amekit Sales and Collect and sign in, then refresh this preview.");
   }
 
   const tenantId = await currentTenantId();

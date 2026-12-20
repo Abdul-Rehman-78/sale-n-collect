@@ -260,7 +260,7 @@ async function runImapRead(ctx: StageContext): Promise<StageOutcome> {
 }
 
 function challengeSubject(token: string | null): string {
-  return `[JadeedX Email Diagnostic] ${token ?? ""}`.trim();
+  return `[Amekit Sales and Collect Email Diagnostic] ${token ?? ""}`.trim();
 }
 
 async function runImapChallenge(ctx: StageContext): Promise<StageOutcome> {
@@ -278,8 +278,8 @@ async function runImapChallenge(ctx: StageContext): Promise<StageOutcome> {
 }
 
 const CHECK_EMAIL_HTML =
-  "<p>This is a JadeedX mailbox check. It has no code and needs no reply.</p>";
-const CHECK_EMAIL_TEXT = "This is a JadeedX mailbox check. It has no code and needs no reply.";
+  "<p>This is a Amekit Sales and Collect mailbox check. It has no code and needs no reply.</p>";
+const CHECK_EMAIL_TEXT = "This is a Amekit Sales and Collect mailbox check. It has no code and needs no reply.";
 
 /**
  * IMAP check: the platform mails one check to the mailbox itself, from the platform sender.

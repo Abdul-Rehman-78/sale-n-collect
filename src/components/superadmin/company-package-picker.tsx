@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { useState } from "react";
 import { Check, Layers3, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,7 @@ export function CompanyPackagePicker({ policies, pending, onApply }: {
           <span className="mt-2 block text-sm text-muted-foreground">{description}</span>
         </button>)}
     </div>
-    {selected === "premium" && <fieldset disabled={pending} className="rounded-2xl border border-[var(--color-border-subtle)] px-4 py-2">
+    {WHATSAPP_CHANNEL_ENABLED && selected === "premium" && <fieldset disabled={pending} className="rounded-2xl border border-[var(--color-border-subtle)] px-4 py-2">
       <legend className="px-1 text-xs font-medium text-muted-foreground">Optional WhatsApp tools</legend>
       {([{ label: "WhatsApp Inbox", detail: "Receive and reply to customer messages", checked: inbox, set: setInbox },
         { label: "WhatsApp & Email Billing", detail: "Send Collections billing reminders", checked: billing, set: setBilling }]).map((option) =>

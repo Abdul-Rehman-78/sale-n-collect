@@ -147,8 +147,8 @@ export function normalizeUtilityBillSettings(
   if (!accountTitle || accountTitle.length > 120) errors.push("A/C title is required (up to 120 characters).");
 
   const banks = Array.isArray(input.bankAccounts) ? input.bankAccounts : [];
-  if (banks.length < 1 || banks.length > UTILITY_BILL_LIMITS.maxBanks) {
-    errors.push(`Add between 1 and ${UTILITY_BILL_LIMITS.maxBanks} bank accounts.`);
+  if (banks.length > UTILITY_BILL_LIMITS.maxBanks) {
+    errors.push(`Add up to ${UTILITY_BILL_LIMITS.maxBanks} bank accounts.`);
   }
   const bankAccounts: UtilityBillBankAccount[] = [];
   banks.forEach((bank, index) => {

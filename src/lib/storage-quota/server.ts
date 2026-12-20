@@ -236,7 +236,7 @@ export async function assertStorageAllowance(
     return {
       ok: false,
       summary,
-      message: `Your company has reached its storage limit (${formatStorageBytes(summary.totalBytes)} of ${formatStorageBytes(summary.effectiveLimitBytes)}). Contact your JadeedX administrator to upgrade your plan or free up space.`,
+      message: `Your company has reached its storage limit (${formatStorageBytes(summary.totalBytes)} of ${formatStorageBytes(summary.effectiveLimitBytes)}). Contact your Amekit Sales and Collect administrator to upgrade your plan or free up space.`,
     };
   }
   return { ok: true };

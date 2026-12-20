@@ -1,4 +1,4 @@
-import { renderBackupBillSampleHtml, renderRentalBillSampleHtml } from "@/lib/invoice-templates/utility-bill/sample";
+import { renderRentalBillSampleHtml } from "@/lib/invoice-templates/utility-bill/sample";
 import { validateTemplateDraft, type TemplateDraftDefinition } from "./template-draft";
 import { resolveAppUrl } from "@/lib/app-url";
 import {
@@ -106,11 +106,11 @@ const PREVIEW_PHONE_E164 = "923001234567";
 const WHATSAPP_BODY: Record<string, string> = {
   salesflow_auth: "{{1}} is your verification code. For your security, do not share this code with anyone.",
   jadeedx_invite:
-    "You have been invited to join {{company_name}} as {{role}} on JadeedX ERP. Tap the button below to accept and set up your account.",
+    "You have been invited to join {{company_name}} as {{role}} on Amekit Sales and Collect. Tap the button below to accept and set up your account.",
   erp_password_changed:
-    "Hello {{user_name}}, the password for your {{company_name}} JadeedX ERP account was updated. If this was not you, contact your administrator.",
+    "Hello {{user_name}}, the password for your {{company_name}} Amekit Sales and Collect account was updated. If this was not you, contact your administrator.",
   erp_welcome:
-    "Hi {{user_name}}, welcome to {{company_name}} on JadeedX ERP. Next step: {{next_step}} We are glad to have you.",
+    "Hi {{user_name}}, welcome to {{company_name}} on Amekit Sales and Collect. Next step: {{next_step}} We are glad to have you.",
   erp_document_pdf: documentPdfTemplatePreviewBody(),
   erp_party_document: WHATSAPP_PARTY_DOCUMENT_BODY,
   erp_party_document_first_notice: WHATSAPP_PARTY_DOCUMENT_FIRST_NOTICE_BODY,
@@ -447,7 +447,7 @@ export async function buildTemplatePreview(
             documentLabel: "Tax invoice",
             documentNumber: sample.documentNumber?.trim() || "SI-0024",
             documentDate: "22 Oct 2026",
-            companyName: tenantCompany?.name?.trim() || "JadeedX",
+            companyName: tenantCompany?.name?.trim() || "Amekit Sales and Collect",
             totalAmount: sample.totalFormatted?.trim() || "PKR 125,000",
             dueDate: "31 Oct 2026",
             balanceAmount: "PKR 80,000",
@@ -472,7 +472,7 @@ export async function buildTemplatePreview(
             documentLabel: "Tax invoice",
             documentNumber: sample.documentNumber?.trim() || "SI-0024",
             documentDate: "22 Oct 2026",
-            companyName: tenantCompany?.name?.trim() || "JadeedX",
+            companyName: tenantCompany?.name?.trim() || "Amekit Sales and Collect",
             totalAmount: sample.totalFormatted?.trim() || "PKR 125,000",
             dueDate: "22 Nov 2026",
             balanceAmount: sample.totalFormatted?.trim() || "PKR 125,000",
@@ -602,14 +602,6 @@ export async function buildTemplatePreview(
         moduleLabel: "Sales Invoices",
         html: renderRentalBillSampleHtml(),
       };
-    case "inv_fbr_backup_generation_bill":
-      return {
-        channel: "invoice",
-        title: "Backup Generation Bill",
-        description: "Backup generation bill for tenants, printed as three copies (customer, bank and office) from the designed template bundle.",
-        moduleLabel: "Sales Invoices",
-        html: renderBackupBillSampleHtml(),
-      };
     case "inv_fbr_tax_standard":
     case "inv_col_standard":
     case "inv_col_payment_request":
@@ -676,7 +668,7 @@ async function buildCentralEmailPreview(
   draft?: TemplateDraftDefinition,
 ): Promise<TemplatePreview> {
   const doc = resolveDocumentTemplateSample(sample);
-  const companyName = tenantCompanyName?.trim() || sample.companyName.trim() || "JadeedX Traders";
+  const companyName = tenantCompanyName?.trim() || sample.companyName.trim() || "Amekit Sales and Collect Traders";
   const resolved = tenantId
     ? await resolveEffectiveTemplate(tenantId, id).catch(() => null)
     : null;
@@ -886,7 +878,7 @@ async function buildCentralInvoicePreview(
               address: "Plot 14, S.I.T.E., Karachi",
               province: "Sindh",
               phone: "021-111-667-667",
-              email: "accounts@jadeedx.com",
+              email: "accounts@salesandcollect.com",
               posId: "",
               active: true,
             }
@@ -923,7 +915,7 @@ async function buildCentralInvoicePreview(
   };
 
   const companyBlock: CollectionInvoicePrintData["company"] = {
-    name: tenantCompany?.name?.trim() || sample.companyName.trim() || "JadeedX Advisory (Pvt.) Ltd.",
+    name: tenantCompany?.name?.trim() || sample.companyName.trim() || "Amekit Sales and Collect Advisory (Pvt.) Ltd.",
     address: tenantCompany?.address?.trim() || "Suite 402, Emerald Tower, Clifton, Karachi",
     phone: tenantCompany?.phone?.trim() || "021-35880011",
     secondaryPhone: "",

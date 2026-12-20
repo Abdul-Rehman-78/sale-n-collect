@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { updateCollectionsSettings } from "@/actions/collections";
@@ -88,6 +89,7 @@ export function CollectionsSettingsWorkspace({
             onChange={(e) => setSettings((s) => ({ ...s, emailBodyTemplate: e.target.value }))}
           />
         </label>
+        {WHATSAPP_CHANNEL_ENABLED && (
         <label className="block text-xs font-medium text-muted-foreground">
           WhatsApp body
           <Textarea
@@ -98,6 +100,7 @@ export function CollectionsSettingsWorkspace({
             onChange={(e) => setSettings((s) => ({ ...s, whatsappBodyTemplate: e.target.value }))}
           />
         </label>
+        )}
       </section>
 
       <section className="space-y-2 rounded-[var(--radius-card)] border border-[var(--color-border-subtle)] bg-card p-5">

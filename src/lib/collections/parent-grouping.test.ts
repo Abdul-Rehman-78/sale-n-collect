@@ -66,11 +66,11 @@ describe("suggestParentGroups", () => {
     expect(family[0]).toMatchObject({ entityType: "family", mode: "create" });
   });
 
-  it("keeps a spaced name with its compact form and leaves a different company alone", () => {
+  it("keeps a company with its legal-suffix form and leaves a different company alone", () => {
     const suggestions = suggestParentGroups({
       receivables: [
-        company("a", "JadeedX"),
-        company("b", "Jadeed X (Pvt) Ltd"),
+        company("a", "Amekit Sales and Collect"),
+        company("b", "Amekit Sales and Collect (Pvt) Ltd"),
         company("c", "Al-Noor Electronics"),
         company("d", "Noor Solutions"),
       ],

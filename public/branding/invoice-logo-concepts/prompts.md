@@ -1,4 +1,4 @@
-# JadeedX ERP digital invoice logo concepts
+# Amekit Sales and Collect digital invoice logo concepts
 
 Generated using the built-in image_gen tool. Palette: forest #274B3F, lime #8BD450, white #FFFFFF. No letter monograms.
 These are concept PNGs; the active application favicon has not been changed.
@@ -6,7 +6,7 @@ These are concept PNGs; the active application favicon has not been changed.
 ## Version 1
 
 Use case: logo-brand.
-Asset type: logo symbol, app icon, favicon for JadeedX ERP, a digital invoicing application.
+Asset type: logo symbol, app icon, favicon for Amekit Sales and Collect, a digital invoicing application.
 Primary request: one original professional logo mark clearly related to DIGITAL INVOICES. NO letters, NO J, NO X, NO monograms, NO words.
 Composition: square canvas, a uniform completely opaque solid forest green #274B3F background filling the entire square canvas edge to edge. No transparency anywhere, no rounded outer tile. Centered large balanced symbol with generous inside padding. Flat vector-like logo with crisp precise edges. PERFECTLY UNIFORM SOLID COLOR FILLS, absolutely no grain, shading, mottling, dark patches, glows, or texture. Minimal strong silhouette that stays readable at 16–32px.
 Color palette strictly forest #274B3F, vivid lime #8BD450, white #FFFFFF.
@@ -16,7 +16,7 @@ Version 1 — Verified invoice: a bold white upright invoice sheet with a small 
 ## Version 2
 
 Use case: logo-brand.
-Asset type: logo symbol, app icon, favicon for JadeedX ERP, a digital invoicing application.
+Asset type: logo symbol, app icon, favicon for Amekit Sales and Collect, a digital invoicing application.
 Primary request: one original professional logo mark clearly related to DIGITAL INVOICES. NO letters, NO J, NO X, NO monograms, NO words.
 Composition: square canvas, a uniform completely opaque solid forest green #274B3F background filling the entire square canvas edge to edge. No transparency anywhere, no rounded outer tile. Centered large balanced symbol with generous inside padding. Flat vector-like logo with crisp precise edges. PERFECTLY UNIFORM SOLID COLOR FILLS, absolutely no grain, shading, mottling, dark patches, glows, or texture. Minimal strong silhouette that stays readable at 16–32px.
 Color palette strictly forest #274B3F, vivid lime #8BD450, white #FFFFFF.
@@ -26,7 +26,7 @@ Version 2 — Scan invoice: one white invoice sheet with two thick forest horizo
 ## Version 3
 
 Use case: logo-brand.
-Asset type: logo symbol, app icon, favicon for JadeedX ERP, a digital invoicing application.
+Asset type: logo symbol, app icon, favicon for Amekit Sales and Collect, a digital invoicing application.
 Primary request: one original professional logo mark clearly related to DIGITAL INVOICES. NO letters, NO J, NO X, NO monograms, NO words.
 Composition: square canvas, a uniform completely opaque solid forest green #274B3F background filling the entire square canvas edge to edge. No transparency anywhere, no rounded outer tile. Centered large balanced symbol with generous inside padding. Flat vector-like logo with crisp precise edges. PERFECTLY UNIFORM SOLID COLOR FILLS, absolutely no grain, shading, mottling, dark patches, glows, or texture. Minimal strong silhouette that stays readable at 16–32px.
 Color palette strictly forest #274B3F, vivid lime #8BD450, white #FFFFFF.

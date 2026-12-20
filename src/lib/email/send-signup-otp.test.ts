@@ -57,7 +57,7 @@ describe("sendSignupOtpEmail", () => {
         lane: "system",
         tenantId: undefined,
         to: EMAIL,
-        subject: "Your JadeedX ERP verification code",
+        subject: "Your Amekit Sales and Collect verification code",
       }),
     );
     expect(sendSignupOtpWhatsApp).toHaveBeenCalledWith(PHONE, CODE);

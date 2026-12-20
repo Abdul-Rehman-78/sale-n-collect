@@ -21,13 +21,13 @@ import {
 } from "./resend-receiving-model";
 import type { OrgDiagnosticStage } from "./view-model";
 
-const ORIGIN = "https://erp.jadeedx.com/";
+const ORIGIN = "https://erp.salesandcollect.com/";
 const TENANT = "tenant-acme";
 
 describe("Resend Receiving webhook URL", () => {
   it("shows the shared endpoint for the shared channel", () => {
     expect(resendReceivingWebhookUrl("resend_shared", ORIGIN, TENANT)).toBe(
-      "https://erp.jadeedx.com/api/webhooks/resend-inbound",
+      "https://erp.salesandcollect.com/api/webhooks/resend-inbound",
     );
   });
 
@@ -37,7 +37,7 @@ describe("Resend Receiving webhook URL", () => {
 
   it("shows the company endpoint for the organization channel", () => {
     expect(resendReceivingWebhookUrl("resend_org", ORIGIN, TENANT)).toBe(
-      `https://erp.jadeedx.com/api/webhooks/resend-inbound/${TENANT}`,
+      `https://erp.salesandcollect.com/api/webhooks/resend-inbound/${TENANT}`,
     );
   });
 
@@ -106,7 +106,7 @@ function stage(id: OrgDiagnosticStage["id"], status: OrgDiagnosticStage["status"
 }
 
 describe("webhook step", () => {
-  const instruction = 'Send an email to the receiving address with the subject "[JadeedX Email Diagnostic] tok". The check finishes when the webhook arrives.';
+  const instruction = 'Send an email to the receiving address with the subject "[Amekit Sales and Collect Email Diagnostic] tok". The check finishes when the webhook arrives.';
 
   it("reports a timeout when the waiting stage failed and the connection needs verification", () => {
     const failed = stage("webhook_observation", "failed");

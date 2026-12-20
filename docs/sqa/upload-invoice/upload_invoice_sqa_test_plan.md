@@ -1,5 +1,5 @@
 # Upload Invoice — Implementation-Targeted SQA Test Plan
-**System:** JadeedX ERP · standalone Upload Invoice module  
+**System:** Amekit Sales and Collect · standalone Upload Invoice module  
 **Prepared:** 23 October 2026 · **Evidence basis:** `Pasted text(3).txt` (469-line functional/technical specification)  
 **Execution state:** NOT RUN — no project repository, database credentials, running site, API endpoint or provider environment was supplied. This is a test specification, not a claim of completed testing.
 

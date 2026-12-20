@@ -149,7 +149,7 @@ test.describe("01 Print Formats — Standard FBR Tax Invoice (All Features & Edg
 
     // Restore valid email
     await page.getByRole("button", { name: /^footer$/i }).first().click();
-    await page.locator("#footer-email").fill(origEmail || "billing@jadeedx.example");
+    await page.locator("#footer-email").fill(origEmail || "billing@salesandcollect.com");
     await page.keyboard.press("Escape");
 
     // 7. Blocks popover: Add Bank / Terms / Signature / Text blocks, edit, move Up/Down, remove

@@ -1,4 +1,4 @@
-# JadeedX ERP landing page — UI, UX, and motion
+# Amekit Sales and Collect landing page — UI, UX, and motion
 
 Public marketing page at `/` (logged-out visitors are rewritten to the welcome page; the URL stays `/`). Signed-in users see the ERP home dashboard instead.
 
@@ -80,7 +80,7 @@ Sticky pill, `top: 16px` plus the safe-area inset, `z-index: 50`. Width is the c
 
 Three columns: brand | links | actions.
 
-- **Brand** links to `/`. Documents icon (34px) plus **JadeedX ERP** in forest, weight 800, 21px, tracking `-0.035em`.
+- **Brand** links to `/`. Documents icon (34px) plus **Amekit Sales and Collect** in forest, weight 800, 21px, tracking `-0.035em`.
 - **Links** (center, desktop): Product `#product`, FBR workflow `#fbr`, AI assistant `#assistant`, Pricing `#pricing`. Muted 14px / 500. Hover and current: forest text on soft wash, `10px` radius, `200ms`.
 - **Language** sits in the leading slot. Desktop: borderless dropdown, native labels **English**, **Roman Urdu**, **اردو**. Menu min-width `200px`. Arabic option uses Noto Naskh Arabic.
 - **Actions:** Sign in → `/login` (quiet). **Book a demo** → `https://wa.me/923392003691` in a new tab (forest primary).
@@ -215,7 +215,7 @@ Row pattern alternates visual then copy, then copy then visual.
   - WhatsApp when templates are on
   - Send from invoice review or document list
   - Per-invoice send log and status badge
-- Right: **Invoice email**. To field cycles two recipients. Subject: `SI-0042 · Tax invoice from JadeedX ERP`. Attachment: `SI-0042_Acme_Traders.pdf`.
+- Right: **Invoice email**. To field cycles two recipients. Subject: `SI-0042 · Tax invoice from Amekit Sales and Collect`. Attachment: `SI-0042_Acme_Traders.pdf`.
   1. Compose, button “Send email”.
   2. `800ms` — sending. Button shows “Sending…”. A packet flies `0.85s` (`cubic-bezier(0.4, 0, 0.2, 1)`).
   3. `1650ms` — delivered. First recipient checks off; the next follows every `450ms`.
@@ -239,7 +239,7 @@ Centered title, then a gap equal to the section padding (`48px` / `64px`) before
 
 Two columns from `md`, stacked on small screens. Gap `16px` / `24px`.
 
-**Left — lavender card, full height.** Title **Business nature**. Intro: “Whether you make, import, distribute, or sell — JadeedX fits how Pakistani SMEs actually operate.”
+**Left — lavender card, full height.** Title **Business nature**. Intro: “Whether you make, import, distribute, or sell — Amekit Sales and Collect fits how Pakistani SMEs actually operate.”
 
 Seven rows, one active at a time, advancing every **2.6s**:
 
@@ -326,16 +326,16 @@ Offer:
 
 Contact block:
 
-- Talk to the JadeedX team
+- Talk to the Amekit Sales and Collect team
 - See the product, discuss your requirements and plan your onboarding.
-- `support@erp.jadeedx.com`
+- `support@erp.salesandcollect.com`
 - `+92 339 200 3691`
 
 Nav repeats Product, FBR workflow, AI assistant, Pricing.
 
-Four circular icon buttons: WhatsApp (`wa.me/923392003691`), phone (`tel:+923392003691`), email (`mailto:support@erp.jadeedx.com`), website (`https://jadeedx.com`). WhatsApp uses the forest bubble mark. External links open in a new tab. Icon names are screen-reader only.
+Four circular icon buttons: WhatsApp (`wa.me/923392003691`), phone (`tel:+923392003691`), email (`mailto:support@erp.salesandcollect.com`), website (`https://salesandcollect.com`). WhatsApp uses the forest bubble mark. External links open in a new tab. Icon names are screen-reader only.
 
-Bar: `© {year} Jadeedx (PVT) Limited` · jadeedx.com · Privacy (`/privacy`) · Terms (`/terms`).
+Bar: `© {year} Jadeedx (PVT) Limited` · salesandcollect.com · Privacy (`/privacy`) · Terms (`/terms`).
 
 ---
 
@@ -343,7 +343,7 @@ Bar: `© {year} Jadeedx (PVT) Limited` · jadeedx.com · Privacy (`/privacy`) ·
 
 Language switch reloads marketing copy and the dashboard / phone screenshots for that locale. Persist the choice the same way as the ERP (`jadeedx-locale`). Header, hero, marquee, sections, bentos, and footer all read from the landing dictionary so Roman Urdu and اردو stay in sync with English.
 
-Demo links never change: WhatsApp `923392003691`, email `support@erp.jadeedx.com`, site `https://jadeedx.com`. Price value is `49999`, formatted `en-US`.
+Demo links never change: WhatsApp `923392003691`, email `support@erp.salesandcollect.com`, site `https://salesandcollect.com`. Price value is `49999`, formatted `en-US`.
 
 Cookie note used by the public chrome (not a landing section): “Essential cookies only” — sign-in, language, and preference storage; no analytics cookies. Action: “Got it”.
 

@@ -11,7 +11,7 @@ import type { InboundRouteStore } from "@/lib/email-center/contracts";
 
 const TENANT = "acme-tenant";
 const ACTOR = { userId: "u1", email: "admin@acme.com" };
-const DIAGNOSTIC_SUBJECT = "[JadeedX Email Diagnostic] tok-1";
+const DIAGNOSTIC_SUBJECT = "[Amekit Sales and Collect Email Diagnostic] tok-1";
 
 let world: FakeWorld;
 

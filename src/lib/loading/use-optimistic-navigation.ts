@@ -8,7 +8,7 @@ import { withLoadingFeedback } from "@/lib/loading/loading-store";
 export function parseInternalHref(href: string): { pathname: string; key: string } | null {
   if (!href || !href.startsWith("/") || href.startsWith("//")) return null;
   try {
-    const url = new URL(href, "https://jadeedx.invalid");
+    const url = new URL(href, "https://salesandcollect.com");
     return { pathname: url.pathname, key: `${url.pathname}${url.search}` };
   } catch {
     return null;

@@ -102,7 +102,7 @@ it("refuses a sender changed during credential resolution", async () => {
   await expect(access(true)).rejects.toThrow("connection changed");
 });
 
-it("gives a company on the shared JadeedX number a send-only context", async () => {
+it("gives a company on the shared Amekit Sales and Collect number a send-only context", async () => {
   process.env.WHATSAPP_PHONE_NUMBER_ID = "platform-phone";
   process.env.WHATSAPP_ACCESS_TOKEN = "platform-token";
   state.source = "platform";

@@ -93,7 +93,7 @@ function invalidateActiveHandoffBrief(
   return query;
 }
 
-/** True for a send of one of the shared JadeedX apology templates, the only send a send-only company may make. */
+/** True for a send of one of the shared Amekit Sales and Collect apology templates, the only send a send-only company may make. */
 async function isPlatformApologyMessage(request: Request): Promise<boolean> {
   const body = (await request.clone().json().catch(() => null)) as
     | { payload?: { type?: unknown; template?: { name?: unknown } } }
@@ -128,7 +128,7 @@ async function handleRequest(
       path[0] === "conversations" &&
       path[2] === "messages" &&
       (path[4] === "transcribe" || path[4] === "extract-payment");
-    // A company on the shared JadeedX number gets a read-only view of what it sent: the list, one thread, its
+    // A company on the shared Amekit Sales and Collect number gets a read-only view of what it sent: the list, one thread, its
     // attachments and the unread summary. Everything else still needs a company-owned account (`access`).
     // The one send a send-only company may make: a platform apology template.
     const sendOnlyApology = write && path[0] === "messages" && (await isPlatformApologyMessage(request));

@@ -160,7 +160,7 @@ function installDeps(setup: Setup = {}) {
     })(),
     env: {},
     resolveCompanyName: vi.fn(async () => "Acme Traders"),
-    platformDisplayName: "JadeedX ERP",
+    platformDisplayName: "Amekit Sales and Collect",
   };
 
   return { quota, resendSend };

@@ -42,8 +42,8 @@ export const DOCUMENT_EMAIL_BRANDS: Record<DocumentEmailBrandId, DocumentEmailBr
   jadeedx: {
     id: "jadeedx",
     grantId: "document-followup",
-    label: "JadeedX follow-up",
-    headerAlt: "JadeedX",
+    label: "Amekit Sales and Collect follow-up",
+    headerAlt: "Amekit Sales and Collect",
     headerLogoCid: DOCUMENT_FOLLOWUP_HEADER_LOGO_CID,
     headerLogoFilename: DOCUMENT_FOLLOWUP_HEADER_LOGO_FILENAME,
     headerLogoWidth: 180,
@@ -76,7 +76,7 @@ export function documentEmailBrand(id?: string | null): DocumentEmailBrand {
   return DOCUMENT_EMAIL_BRANDS.jadeedx;
 }
 
-/** Granted email shells in catalog order (JadeedX, then ISP). */
+/** Granted email shells in catalog order (Amekit Sales and Collect, then ISP). */
 export function grantedEmailBrandIds(grants: readonly string[]): DocumentEmailBrandId[] {
   return DOCUMENT_EMAIL_BRAND_IDS.filter((id) => grants.includes(DOCUMENT_EMAIL_BRANDS[id].grantId));
 }

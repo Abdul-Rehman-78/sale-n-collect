@@ -46,7 +46,7 @@ describe("sendInvitationEmail", () => {
     expect(sendCompanyEmail).toHaveBeenCalledTimes(1);
     const mail = vi.mocked(sendCompanyEmail).mock.calls[0][0];
     expect(mail.to).toBe("invitee@example.com");
-    expect(mail.subject).toBe("JadeedX ERP: Set up your account for Acme Traders");
+    expect(mail.subject).toBe("Amekit Sales and Collect: Set up your account for Acme Traders");
     expect(mail.text).toContain("expires 2026-10-16 12:30");
     expect(mail.text).toContain("/accept-invitation/tok_abc123");
     expect(mail.html).toContain("Set up account");

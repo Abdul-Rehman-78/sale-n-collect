@@ -7,7 +7,7 @@ import {
   platformSentSnapshot,
 } from "@/lib/mailbox/platform-sent";
 
-/** Read-only actions for the send-only Email Inbox (company on JadeedX-managed email). */
+/** Read-only actions for the send-only Email Inbox (company on Amekit-managed email). */
 
 export async function refreshPlatformSent(q?: string, selectedThread?: string) {
   const actor = await platformSentActor();

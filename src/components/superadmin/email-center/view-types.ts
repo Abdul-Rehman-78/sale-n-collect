@@ -178,7 +178,7 @@ export type CompanyEmailView = {
   requests: RequestQueueRow[];
   platformQuotaDefaults: EmailQuotaDefaults;
   /**
-   * JadeedX-managed sending. A company with no active send route of its own sends through it
+   * Amekit-managed sending. A company with no active send route of its own sends through it
    * (platform Resend keys, from the platform address, with the company name).
    */
   managedSend: { available: boolean; fromEmail: string };

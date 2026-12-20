@@ -78,7 +78,7 @@ export function parseTemplatePreviewId(value: string | null | undefined): Templa
 
 /**
  * Preview shown when the URL names no template: the first template the organization is granted,
- * so the live preview opens on something it can render. Falls back to the JadeedX follow-up email.
+ * so the live preview opens on something it can render. Falls back to the Amekit Sales and Collect follow-up email.
  */
 export function defaultTemplatePreviewId(grants: readonly string[]): TemplatePreviewId {
   return TEMPLATE_PREVIEW_IDS.find((id) => grants.includes(id)) ?? "document-followup";

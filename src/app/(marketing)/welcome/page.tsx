@@ -3,10 +3,10 @@ import { LandingPage } from "@/components/landing/landing-page";
 import { getSiteUrl } from "@/lib/site";
 
 const LANDING_DESCRIPTION =
-  "JadeedX ERP runs sales, purchases, stock and payroll for Pakistani businesses, with FBR Digital Invoicing, WhatsApp and email automation, and an AI assistant built in.";
+  "Amekit Sales and Collect runs sales, purchases, stock and payroll for Pakistani businesses, with FBR Digital Invoicing and email automation, and an AI assistant built in.";
 
 export const metadata: Metadata = {
-  title: { absolute: "JadeedX ERP" },
+  title: { absolute: "Amekit Sales and Collect" },
   description: LANDING_DESCRIPTION,
   alternates: {
     canonical: `${getSiteUrl()}/`,
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "JadeedX ERP",
+    title: "Amekit Sales and Collect",
     description: LANDING_DESCRIPTION,
   },
 };

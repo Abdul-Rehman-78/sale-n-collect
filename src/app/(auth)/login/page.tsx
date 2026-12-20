@@ -7,7 +7,7 @@ import { redirectIfAuthenticated } from "@/lib/auth/redirect-if-authenticated";
 
 export const metadata: Metadata = {
   title: "Sign in",
-  description: "Sign in to JadeedX ERP for FBR-compliant digital invoicing.",
+  description: "Sign in to Amekit Sales and Collect for FBR-compliant digital invoicing.",
 };
 
 export default async function LoginPage({

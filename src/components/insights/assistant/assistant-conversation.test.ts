@@ -87,7 +87,7 @@ it("copies the full answer and result table, preserving zero and empty cells", (
     table: {
       title: "Customers",
       columns: [{ key: "name", label: "Name" }, { key: "amount", label: "Amount" }],
-      rows: [{ name: "Amal", amount: 0 }, { name: "JadeedX", amount: null }],
+      rows: [{ name: "Amal", amount: 0 }, { name: "Amekit Sales and Collect", amount: null }],
     },
   })).toBe("Sales are PKR 10,000.\n\nCustomers\nName\tAmount\nAmal\t0\nJadeedX\t—");
 });

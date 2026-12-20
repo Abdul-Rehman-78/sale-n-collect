@@ -10,7 +10,7 @@ describe("EmailPageSkeleton", () => {
       expect(html).toContain('role="status"');
       expect(html).toContain('aria-busy="true"');
       expect(html).not.toContain("data-loading-fallback");
-      expect(html).not.toContain("JadeedX");
+      expect(html).not.toContain("Amekit Sales and Collect");
     }
   });
 

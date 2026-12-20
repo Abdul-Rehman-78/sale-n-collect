@@ -9,7 +9,7 @@ import "./auth-page.css";
 
 /**
  * Two-column sign-in layout. Copy follows the language toggle in the brand panel.
- * `switchTo` adds the "Not on JadeedX yet? Get access" / "Already have an account? Sign in" link.
+ * `switchTo` adds the "Not on Amekit Sales and Collect yet? Get access" / "Already have an account? Sign in" link.
  */
 export function AuthSplitPage({
   children,

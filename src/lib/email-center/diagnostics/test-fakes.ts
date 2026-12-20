@@ -239,7 +239,7 @@ export function createFakeWorld(): FakeWorld {
     now: () => clock.ms,
     newToken: () => `tok-${++tokenSeq}`,
     randomCode: () => codes.shift() ?? "000000",
-    env: { EMAIL_DIAGNOSTIC_HMAC_SECRET: TEST_SECRET, EMAIL_FROM: "JadeedX <hi@platform.test>" },
+    env: { EMAIL_DIAGNOSTIC_HMAC_SECRET: TEST_SECRET, EMAIL_FROM: "Amekit Sales and Collect <hi@platform.test>" },
   };
 
   return {

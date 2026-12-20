@@ -71,7 +71,7 @@ function Brand({ size = "nav" }: { size?: "nav" | "foot" }) {
     <>
       <Image src={A.logo} alt="" width={px} height={px} className="jx-brand-mark" priority={size === "nav"} />
       <span className="jx-brand-name">
-        JadeedX <span>ERP</span>
+        Amekit <span>Sales and Collect</span>
       </span>
     </>
   );
@@ -261,7 +261,7 @@ function Header() {
           onFocusCapture={reveal}
         >
           <nav className="jx-nav jx-wrap" aria-label="Main">
-            <Link href="/" className="jx-brand" aria-label="JadeedX ERP home">
+            <Link href="/" className="jx-brand" aria-label="Amekit Sales and Collect home">
               <Brand />
             </Link>
             <div className="jx-nav-links">
@@ -350,7 +350,7 @@ function Hero() {
             </div>
             <Image
               src="/marketing/hero-collections-dashboard.jpg"
-              alt="JadeedX ERP Collections dashboard with cash collected, outstanding and overdue, collection trend, receivables ageing and WhatsApp delivery"
+              alt="Amekit Sales and Collect Collections dashboard with cash collected, outstanding and overdue, collection trend, receivables ageing and WhatsApp delivery"
               width={2400}
               height={1340}
               priority
@@ -656,7 +656,7 @@ function WhatsAppSection() {
             <div className="jx-acct">
               <WhatsAppLogo />
               <div>
-                <b>Our number or yours.</b> Start on the JadeedX{" "}
+                <b>Our number or yours.</b> Start on the Amekit Sales and Collect{" "}
                 <span className="jx-acct-long">WhatsApp </span>line, or connect your own Meta Business account
                 <span className="jx-acct-long"> so messages come from your brand</span>.
               </div>
@@ -834,7 +834,6 @@ function ModulesSection() {
 const HR_PILLS: { icon?: LucideIcon; logo?: string; label: string; body: string }[] = [
   { icon: Banknote, label: "Auto payroll", body: "Monthly salary runs, advances and overtime in one place" },
   { icon: CircleCheck, label: "One-tap approvals", body: "Approve leave, advances and petty cash from any phone" },
-  { logo: "/branding/whatsapp-mono.svg", label: "Letters on WhatsApp", body: "Send salary slips and HR letters straight to staff" },
 ];
 
 const HR_TINTS = ["#d0dfd5", "#e6e0f8", "#e9f0c4"];
@@ -926,7 +925,7 @@ function HrSection() {
 }
 
 const MOBILE_FEATURES: { icon: LucideIcon; title: string; body: string }[] = [
-  { icon: Smartphone, title: "Install it like an app", body: "Add JadeedX to your home screen. No app store needed." },
+  { icon: Smartphone, title: "Install it like an app", body: "Add Amekit Sales and Collect to your home screen. No app store needed." },
   { icon: Grip, title: "Number keypad where it matters", body: "Amounts, quantities and OTPs open the right keyboard." },
   { icon: Send, title: "Post to FBR on the go", body: "Review, post and share in under a minute." },
   { icon: MessageSquareText, title: "Assistant one tap away", body: "Ask about sales or dues from any screen." },
@@ -937,13 +936,13 @@ const MOBILE_SCREENS = [
     id: "dashboard",
     label: "Dashboard",
     src: A.mobileDashboard,
-    alt: "JadeedX ERP dashboard on a phone: monthly sales, FBR queue and a sales overview chart",
+    alt: "Amekit Sales and Collect dashboard on a phone: monthly sales, FBR queue and a sales overview chart",
   },
   {
     id: "sales",
     label: "Sale invoice",
     src: A.mobileSales,
-    alt: "JadeedX ERP sale invoice list on a phone: totals, filters and posted invoices",
+    alt: "Amekit Sales and Collect sale invoice list on a phone: totals, filters and posted invoices",
   },
 ] as const;
 
@@ -1068,7 +1067,7 @@ function Footer() {
           </svg>
           <div className="jx-foot-cta-copy">
             <h2>One workspace for FBR invoicing, billing and payroll.</h2>
-            <p>See fiscalization, WhatsApp reminders and the AI assistant working on your own invoices.</p>
+            <p>See fiscalization, payment reminders and the AI assistant working on your own invoices.</p>
           </div>
           <div className="jx-foot-cta-btns">
             <a className="jx-foot-btn jx-foot-btn--dark" href={LANDING_DEMO_HREF} target="_blank" rel="noopener noreferrer">
@@ -1088,7 +1087,7 @@ function Footer() {
         <div className="jx-foot-inner">
           <div className="jx-foot-top">
             <div className="jx-foot-brand">
-              <Link href="/" className="jx-brand" aria-label="JadeedX ERP home">
+              <Link href="/" className="jx-brand" aria-label="Amekit Sales and Collect home">
                 <Brand size="foot" />
               </Link>
               <div className="jx-foot-contact">
@@ -1107,7 +1106,6 @@ function Footer() {
                 <h2 id="jx-f-product">Product</h2>
                 <ul>
                   <li><FootNavLink href="#fbr">FBR invoicing</FootNavLink></li>
-                  <li><FootNavLink href="#whatsapp">WhatsApp billing</FootNavLink></li>
                   <li><FootNavLink href="#ai">AI assistant</FootNavLink></li>
                   <li><FootNavLink href="#email">Email sending</FootNavLink></li>
                   <li><FootNavLink href="#hr">HR &amp; payroll</FootNavLink></li>
@@ -1117,7 +1115,6 @@ function Footer() {
                 <h2 id="jx-f-int">Integrations</h2>
                 <ul>
                   <li><FootNavLink href="#fbr">FBR · PRAL</FootNavLink></li>
-                  <li><FootNavLink href="#whatsapp">WhatsApp Business</FootNavLink></li>
                   <li><FootNavLink href="#email">Gmail &amp; Outlook</FootNavLink></li>
                   <li><FootNavLink href="#email">GoDaddy &amp; Hostinger</FootNavLink></li>
                   <li><FootNavLink href="#ai">OpenAI &amp; Gemini</FootNavLink></li>
@@ -1137,7 +1134,7 @@ function Footer() {
 
           <div className="jx-wordmark-box" aria-hidden>
             <p className="jx-wordmark">
-              JadeedX <span>ERP</span>
+              Amekit <span>Sales and Collect</span>
             </p>
           </div>
 
@@ -1208,7 +1205,7 @@ export function LandingPage() {
       <main id="jx-main">
         <FlowSection />
         <FbrSection />
-        <WhatsAppSection />
+        {/* WhatsApp section removed for now */}
         <AiSection />
         <EmailSection />
         <ModulesSection />

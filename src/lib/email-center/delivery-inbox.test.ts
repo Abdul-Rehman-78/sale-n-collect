@@ -6,12 +6,12 @@ const base = { deliveryInboxEmail: "", outboundIdentityEmail: "" };
 describe("codeInboxFor", () => {
   it("mails a platform route to its From address, not a typed inbox", () => {
     expect(
-      codeInboxFor({ ...base, connectionKey: "platform_resend_send", outboundIdentityEmail: "support@erp.jadeedx.com", deliveryInboxEmail: "old@example.com" }),
-    ).toBe("support@erp.jadeedx.com");
+      codeInboxFor({ ...base, connectionKey: "platform_resend_send", outboundIdentityEmail: "support@erp.salesandcollect.com", deliveryInboxEmail: "old@example.com" }),
+    ).toBe("support@erp.salesandcollect.com");
   });
 
   it("falls back to the saved inbox when a platform route has no From address", () => {
-    expect(codeInboxFor({ ...base, connectionKey: "platform_smtp_send", deliveryInboxEmail: " ops@erp.jadeedx.com " })).toBe("ops@erp.jadeedx.com");
+    expect(codeInboxFor({ ...base, connectionKey: "platform_smtp_send", deliveryInboxEmail: " ops@erp.salesandcollect.com " })).toBe("ops@erp.salesandcollect.com");
   });
 
   it("keeps the saved inbox for company routes", () => {

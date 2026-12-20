@@ -173,7 +173,7 @@ function addSummarySheet(workbook: ExcelJS.Workbook, meta: ReceivablesExportMeta
 export async function buildReceivablesExcel(rows: ReceivableListRow[], meta: ReceivablesExportMeta): Promise<Buffer> {
   const imported = (await import("exceljs")) as typeof import("exceljs") & { default: typeof import("exceljs") };
   const workbook = new imported.default.Workbook();
-  workbook.creator = "JadeedX ERP";
+  workbook.creator = "Amekit Sales and Collect";
   workbook.created = new Date();
 
   const columns: Column[] = meta.stageOf

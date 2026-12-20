@@ -54,7 +54,7 @@ test.describe("Vendors, Financial Insights, AI Assistant, Dark Mode & i18n (09)"
 
     const panel = page.locator(".jadeedx-assistant-panel").first();
     await expect(panel).toBeVisible({ timeout: 10_000 });
-    await expect(page.locator('textarea[aria-label="Ask JadeedX Assistant"]')).toBeVisible();
+    await expect(page.locator('textarea[aria-label="Ask Amekit Sales and Collect Assistant"]')).toBeVisible();
 
     const newConvoBtn = panel.getByRole("button", { name: /New conversation/i });
     if (await newConvoBtn.isEnabled().catch(() => false)) {

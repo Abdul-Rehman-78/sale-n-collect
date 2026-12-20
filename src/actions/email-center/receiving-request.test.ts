@@ -33,7 +33,7 @@ vi.mock("@/lib/email-center/store", () => ({
 import { cancelInboundRouteRequestAction } from "./receiving-request";
 
 const ADMIN = { id: "u-admin", email: "admin@acme.com", name: "Admin", role: "admin", tenantId: "acme-tenant" };
-const SUPERADMIN = { id: "u-root", email: "root@jadeedx.test", name: "Root", role: "superadmin", tenantId: "platform" };
+const SUPERADMIN = { id: "u-root", email: "root@salesandcollect.com", name: "Root", role: "superadmin", tenantId: "platform" };
 
 function asUser(user: typeof ADMIN, keys: string[]) {
   mocks.permissions.mockResolvedValue({

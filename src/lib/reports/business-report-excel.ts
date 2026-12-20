@@ -18,7 +18,7 @@ export async function buildBusinessReportExcel(model: BusinessReportModel): Prom
     default: typeof import("exceljs");
   };
   const workbook = new imported.default.Workbook();
-  workbook.creator = "JadeedX ERP";
+  workbook.creator = "Amekit Sales and Collect";
   workbook.created = new Date();
 
   const summary = workbook.addWorksheet("Summary");

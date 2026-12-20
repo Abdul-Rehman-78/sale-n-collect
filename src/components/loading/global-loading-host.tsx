@@ -9,7 +9,7 @@ import { InvoiceLoadingMark } from "./invoice-loading-mark";
 export function LoadingVisual({ message, dir = "ltr" }: { message: string; dir?: "ltr" | "rtl" }) {
   return <div className="jx-loader-composition" dir="ltr">
     <InvoiceLoadingMark className="h-16 w-14" />
-    <div className="jx-loader-wordmark">JadeedX <span>ERP</span></div>
+    <div className="jx-loader-wordmark">Amekit <span>Sales and Collect</span></div>
     <p className="jx-loader-message" dir={dir}>{message}</p>
   </div>;
 }
@@ -39,7 +39,7 @@ export function GlobalLoadingHost() {
       <Dialog.Backdrop className="jx-loader-backdrop print:hidden" data-exiting={state.phase === "exiting" || undefined} />
       <Dialog.Popup className="jx-loader-popup print:hidden" data-global-loader="" data-exiting={state.phase === "exiting" || undefined}
         finalFocus={() => returnFocus.current?.isConnected ? returnFocus.current : document.querySelector<HTMLElement>("#main-content") ?? false}>
-        <Dialog.Title className="sr-only">JadeedX ERP</Dialog.Title>
+        <Dialog.Title className="sr-only">Amekit Sales and Collect</Dialog.Title>
         <Dialog.Description render={<div role="status" aria-live="polite" aria-atomic="true" />}>
           <LoadingVisual message={message} dir={dir} />
         </Dialog.Description>

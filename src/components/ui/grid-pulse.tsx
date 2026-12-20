@@ -26,7 +26,7 @@ export type GridPulseProps = Omit<
 };
 
 /**
- * Exact light-mode JadeedX ERP accent token families (from src/app/globals.css).
+ * Exact light-mode Amekit Sales and Collect accent token families (from src/app/globals.css).
  * Cells pick directly from these token swatches rather than interpolating around
  * the HSL hue wheel (which would invent non-brand rainbow hues like red/yellow/cyan).
  *
@@ -92,7 +92,7 @@ function pickErpTokenColor(t: number): string {
 
 /**
  * A fine light-mode grid that takes colour where the pointer passes and lets it
- * go a moment later, with a few cells lighting on their own. Uses JadeedX ERP
+ * go a moment later, with a few cells lighting on their own. Uses Amekit Sales and Collect
  * accent colours (green, orange, purple) down the field so a sweep reveals a
  * coherent band of colour rather than confetti.
  *

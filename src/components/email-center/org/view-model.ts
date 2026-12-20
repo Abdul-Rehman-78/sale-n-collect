@@ -146,7 +146,7 @@ export type OrgEmailView = {
   autoReplyEnabled: boolean;
   allowGmailOAuth: boolean;
   managedAvailable: boolean;
-  /** The platform address JadeedX-managed mail goes out from now, and whether a backup account carries it. Null when unknown. */
+  /** The platform address Amekit-managed mail goes out from now, and whether a backup account carries it. Null when unknown. */
   managedSending: { fromEmail: string; usingBackup: boolean } | null;
   /** Effective active send route key (managed when no company route is active). */
   activeSendKey: string;
@@ -877,7 +877,7 @@ export function activityDirectionKey(direction: string): string {
 
 /**
  * Provider whose logo marks an activity row: the route the message went out on (outbound) or
- * came in on (inbound). Platform sends and env routes use the JadeedX logo. An IMAP mailbox has
+ * came in on (inbound). Platform sends and env routes use the Amekit Sales and Collect logo. An IMAP mailbox has
  * no host on the row, so it shows the IMAP monogram. An unknown route falls back to "@".
  */
 export function activityProviderKey(row: Pick<ActivityRow, "connectionKey" | "usedPlatformFallback">): EmailProviderKey {

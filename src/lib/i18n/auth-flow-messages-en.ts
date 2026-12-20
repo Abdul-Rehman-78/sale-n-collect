@@ -5,7 +5,7 @@
  */
 export const AUTH_FLOW_MESSAGES_EN = {
   brand: {
-    homeLabel: "JadeedX ERP home",
+    homeLabel: "Amekit Sales and Collect home",
     back: "Back",
     languagesLabel: "Available languages",
     languageRomanUrdu: "Roman Urdu",
@@ -22,7 +22,7 @@ export const AUTH_FLOW_MESSAGES_EN = {
   },
 
   switchLinks: {
-    notOnJadeedx: "Not on JadeedX yet?",
+    notOnJadeedx: "Not on Amekit Sales and Collect yet?",
     getAccess: "Get access",
     alreadyHaveAccount: "Already have an account?",
     signIn: "Sign in",
@@ -48,11 +48,11 @@ export const AUTH_FLOW_MESSAGES_EN = {
     invite: {
       title: "Join your company",
       accent: "",
-      description: "You were invited to JadeedX ERP. Confirm your details and choose a password to sign in.",
+      description: "You were invited to Amekit Sales and Collect. Confirm your details and choose a password to sign in.",
       highlights: [
         "Set your name and password to finish joining",
         "Your company workspace is already configured",
-        "Start using JadeedX ERP after you sign in",
+        "Start using Amekit Sales and Collect after you sign in",
       ],
     },
     retired: {
@@ -122,13 +122,13 @@ export const AUTH_FLOW_MESSAGES_EN = {
     resendIn: "Resend code in {time}",
     sendNewCode: "Send a new code",
     differentIdentifier: "Use a different email or number",
-    neverShareCode: "Never share this code. JadeedX staff will never ask for it on a call or message.",
+    neverShareCode: "Never share this code. Amekit Sales and Collect staff will never ask for it on a call or message.",
     protectedSignIn: "Protected by Cloudflare Turnstile",
     errorPasswordRequired: "Password is required",
     errorCodeDigits: "Enter the 6-digit code.",
     errorUnableSignIn: "Unable to sign in. Check your details and try again.",
     errorUnableSendCode: "Unable to send the code. Try again in a moment.",
-    minimalHeading: "Continue to JadeedX",
+    minimalHeading: "Continue to Amekit Sales and Collect",
     minimalSignInRequired: "You need to be signed in to continue.",
     minimalLoginCta: "Login",
     minimalSignupCta: "Sign up",
@@ -139,7 +139,7 @@ export const AUTH_FLOW_MESSAGES_EN = {
   },
 
   forgot: {
-    eyebrow: "JadeedX ERP",
+    eyebrow: "Amekit Sales and Collect",
     title: "Reset password",
     descriptionEmail: "Enter your work email and we'll send you a 6-digit code.",
     descriptionCode: "Enter the code we sent to {email} and choose a new password.",
@@ -165,18 +165,18 @@ export const AUTH_FLOW_MESSAGES_EN = {
   access: {
     title: "Get access",
     subtitle: "Pick the one that fits you.",
-    existingTitle: "My company already uses JadeedX",
+    existingTitle: "My company already uses Amekit Sales and Collect",
     existingDescription: "Paste the invitation link your admin sent you.",
     linkLabel: "Invitation link",
-    linkPlaceholder: "https://erp.jadeedx.com/accept-invitation/…",
-    linkInvalid: "That doesn't look like a JadeedX invitation link. Copy the whole link from the message.",
+    linkPlaceholder: "https://erp.salesandcollect.com/accept-invitation/…",
+    linkInvalid: "That doesn't look like a Amekit Sales and Collect invitation link. Copy the whole link from the message.",
     continue: "Continue",
     noInvitePrefix: "No invitation? Ask your company admin to add you under",
     settingsUsers: "Settings → Users",
-    newTitle: "My company is new to JadeedX",
+    newTitle: "My company is new to Amekit Sales and Collect",
     newDescription: "We set up your company, connect it to FBR and post your first invoice with you.",
     whatsappCta: "Chat with us on WhatsApp",
-    minimalHeading: "Get access to JadeedX",
+    minimalHeading: "Get access to Amekit Sales and Collect",
     minimalOrNewCompany: "Or continue with",
     minimalWhatsappOnboarding: "WhatsApp onboarding",
   },
@@ -199,13 +199,13 @@ export const AUTH_FLOW_MESSAGES_EN = {
   retired: {
     title: "This link has been retired",
     body:
-      "Company registration links that created a new tenant from this page have been retired. They cannot be converted into user invitations. Ask the JadeedX platform team to create your company and invite you by email, or sign in if you already have an account.",
+      "Company registration links that created a new tenant from this page have been retired. They cannot be converted into user invitations. Ask the Amekit Sales and Collect platform team to create your company and invite you by email, or sign in if you already have an account.",
   },
 
   cookies: {
     title: "Cookie notice",
     bodyBefore:
-      "JadeedX ERP uses an essential session cookie to keep you signed in and a language preference cookie ({cookie}). Theme and other UI preferences may be stored locally in your browser. We do not use analytics cookies at this time. See our",
+      "Amekit Sales and Collect uses an essential session cookie to keep you signed in and a language preference cookie ({cookie}). Theme and other UI preferences may be stored locally in your browser. We do not use analytics cookies at this time. See our",
     privacyLink: "Privacy Policy",
     accept: "Accept",
   },

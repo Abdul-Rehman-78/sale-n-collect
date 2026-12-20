@@ -3,8 +3,8 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "JadeedX ERP",
-    short_name: "JadeedX ERP",
+    name: "Amekit Sales and Collect",
+    short_name: "Amekit Sales and Collect",
     description: "FBR-compliant digital invoicing ERP for Pakistani SMEs.",
     start_url: "/",
     scope: "/",

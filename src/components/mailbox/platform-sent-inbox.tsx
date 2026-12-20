@@ -19,7 +19,7 @@ import {
 import "./workspace.css";
 
 /**
- * Read-only Email Inbox for a company that sends through JadeedX-managed email and has no mailbox of its
+ * Read-only Email Inbox for a company that sends through Amekit-managed email and has no mailbox of its
  * own: what it sent to customers, newest first. The email counterpart of the WhatsApp send-only inbox.
  * It reuses the mailbox workspace styles; there is no compose, reply, sync or message management.
  */

@@ -78,7 +78,7 @@ export const SAMPLE_BILLING_VARS: BillingTemplateVars = {
   balance: "PKR 150,000",
   due_date: "22/10/2026",
   days_overdue: "5",
-  company_name: "JadeedX Traders",
+  company_name: "Amekit Sales and Collect Traders",
   payment_instructions: "Please pay and share the receipt.",
 };
 

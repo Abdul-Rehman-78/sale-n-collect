@@ -9,7 +9,7 @@ export function MarketingMobileOverview() {
   return (
     <figure className="marketing-mobile-overview" aria-label={t("landing.refresh.overview")}>
       <div className="marketing-overview-bar">
-        <span><FileCheck2 size={17} aria-hidden />JadeedX ERP</span>
+        <span><FileCheck2 size={17} aria-hidden />Amekit Sales and Collect</span>
         <span>{t("landing.refresh.month")}</span>
       </div>
       <div className="marketing-overview-sales">

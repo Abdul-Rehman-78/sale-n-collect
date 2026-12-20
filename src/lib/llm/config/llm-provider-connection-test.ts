@@ -187,7 +187,7 @@ async function testCloudflareWorkersAiModel(params: {
   const isEmbedding = params.capability === "knowledge_embedding";
   const isAudio = params.capability === "whatsapp_voice_transcription";
   const body = isEmbedding
-    ? { text: ["JadeedX WhatsApp knowledge embedding connection test"] }
+    ? { text: ["Amekit Sales and Collect WhatsApp knowledge embedding connection test"] }
     : isAudio
     ? { audio: TINY_SILENT_WAV_BASE64 }
     : isVision

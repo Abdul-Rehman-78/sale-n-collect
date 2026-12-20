@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_CHANNEL_ENABLED } from "@/components/document-send/send-channel";
 import { useState } from "react";
 import { Download, Eye, Loader2, Mail, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -165,6 +166,7 @@ export function InvoiceActionCluster({
       >
         <Mail className="size-4" aria-hidden />
       </Button>
+      {WHATSAPP_CHANNEL_ENABLED && (
       <Button
         type="button"
         variant="outline"
@@ -177,6 +179,7 @@ export function InvoiceActionCluster({
       >
         <WhatsAppGlyph className="size-4" />
       </Button>
+      )}
     </div>
   );
 }

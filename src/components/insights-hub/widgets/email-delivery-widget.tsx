@@ -35,7 +35,7 @@ const ROUTE_HEALTH_LABEL: Record<string, string> = {
 
 function formatSendRouteName(key: string): string {
   if (!key) return "No send route";
-  if (key === "managed_send") return "JadeedX Managed";
+  if (key === "managed_send") return "Amekit Sales and Collect Managed";
   if (key === "resend_send") return "Resend";
   if (key === "gmail_send") return "Gmail";
   if (key === "outlook_send") return "Outlook";

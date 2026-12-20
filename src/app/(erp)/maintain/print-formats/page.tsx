@@ -6,7 +6,7 @@ import { listPrintFormatTemplates } from "@/actions/print-formats";
 import { getDefaultPrintTemplateId } from "@/lib/invoice-print-template-store";
 import { PrintFormatsSettings } from "@/components/print-formats-settings";
 import { UtilityBillSettingsForm } from "@/components/print-formats/utility-bill-settings-form";
-import { BACKUP_BILL_TEMPLATE_ID, RENTAL_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
+import { RENTAL_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
 import { loadUtilityBillConfig } from "@/lib/invoice-templates/utility-bill/server";
 import { utilityBillSettingsInputFrom } from "@/lib/invoice-templates/utility-bill/settings";
 import { PLATFORM_TENANT, currentTenantId } from "@/lib/tenant-scope";
@@ -28,14 +28,13 @@ export default async function PrintFormatsPage() {
   const hasCompanyTenant = Boolean(tenantId && tenantId !== PLATFORM_TENANT);
   const [grants, preview, footer, invoiceTypes] = await Promise.all([
     hasCompanyTenant
-      ? resolveTemplateGrants(tenantId!, [RENTAL_BILL_TEMPLATE_ID, BACKUP_BILL_TEMPLATE_ID])
+      ? resolveTemplateGrants(tenantId!, [RENTAL_BILL_TEMPLATE_ID])
       : Promise.resolve({} as Record<string, boolean>),
     buildDemoInvoicePreview(company),
     resolveInvoiceFooter(company),
     hasCompanyTenant ? loadSaleInvoiceTemplateOptions() : Promise.resolve([]),
   ]);
   const rentalGranted = Boolean(grants[RENTAL_BILL_TEMPLATE_ID]);
-  const backupGranted = Boolean(grants[BACKUP_BILL_TEMPLATE_ID]);
   async function loadBill(templateId: string) {
     if (!tenantId) return null;
     const [config, resolved] = await Promise.all([
@@ -45,10 +44,8 @@ export default async function PrintFormatsPage() {
     return { config, hasOverride: Boolean(resolved?.hasOverride) };
   }
   const rental = rentalGranted ? await loadBill(RENTAL_BILL_TEMPLATE_ID) : null;
-  const backup = backupGranted ? await loadBill(BACKUP_BILL_TEMPLATE_ID) : null;
   const standardLabel = invoiceTypes.find((type) => type.id === STANDARD_INVOICE_TEMPLATE_ID)?.label ?? "Standard FBR Tax Invoice";
   const rentalLabel = invoiceTypes.find((type) => type.id === RENTAL_BILL_TEMPLATE_ID)?.label ?? "Monthly Rental Bill";
-  const backupLabel = invoiceTypes.find((type) => type.id === BACKUP_BILL_TEMPLATE_ID)?.label ?? "Backup Generation Bill";
   const companyForBill = {
     name: company?.name ?? "",
     ntn: company?.ntn ?? "",
@@ -112,19 +109,8 @@ export default async function PrintFormatsPage() {
     />
   ) : null;
 
-  const backupEditor = backup ? (
-    <UtilityBillSettingsForm
-      templateId={BACKUP_BILL_TEMPLATE_ID}
-      initial={utilityBillSettingsInputFrom(backup.config)}
-      hasOverride={backup.hasOverride}
-      savedConfig={backup.config}
-      company={companyForBill}
-    />
-  ) : null;
-
   const tabs = [{ id: STANDARD_INVOICE_TEMPLATE_ID, label: standardLabel }];
   if (rentalEditor) tabs.push({ id: RENTAL_BILL_TEMPLATE_ID, label: rentalLabel });
-  if (backupEditor) tabs.push({ id: BACKUP_BILL_TEMPLATE_ID, label: backupLabel });
 
   return (
     <div>
@@ -133,7 +119,6 @@ export default async function PrintFormatsPage() {
         panels={{
           [STANDARD_INVOICE_TEMPLATE_ID]: standardEditor,
           [RENTAL_BILL_TEMPLATE_ID]: rentalEditor,
-          [BACKUP_BILL_TEMPLATE_ID]: backupEditor,
         }}
       />
     </div>

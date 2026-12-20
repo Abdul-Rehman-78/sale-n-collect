@@ -50,7 +50,7 @@ vi.mock("@/lib/db", () => {
     },
   };
 });
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/tenant-scope", () => ({
   requireTenantId: async () => ctx.actor.tenantId,
   runUnscoped: async <T>(fn: () => Promise<T>) => fn(),

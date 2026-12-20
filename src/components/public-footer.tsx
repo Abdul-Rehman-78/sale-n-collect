@@ -72,7 +72,7 @@ export function PublicFooter({
           </>
         ) : null}
       </div>
-      <p className={cn("mt-3", styles.copyright)}>© {new Date().getFullYear()} JadeedX ERP</p>
+      <p className={cn("mt-3", styles.copyright)}>© {new Date().getFullYear()} Amekit Sales and Collect</p>
     </footer>
   );
 }

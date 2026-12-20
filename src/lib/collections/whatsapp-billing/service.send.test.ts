@@ -103,7 +103,7 @@ beforeEach(() => {
     mergedIntoId: null,
   }]);
   mocks.auditCreate.mockResolvedValue({});
-  mocks.company.mockResolvedValue({ name: "JadeedX" });
+  mocks.company.mockResolvedValue({ name: "Amekit Sales and Collect" });
   mocks.loadPdf.mockResolvedValue({
     ok: true,
     filename: "RCV-2026-000339.pdf",

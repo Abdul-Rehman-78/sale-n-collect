@@ -957,7 +957,7 @@ function CompanyUsersWorkspaceInner({
         </KpiRow>
         {seatFull ? (
           <p className="text-pretty text-sm text-muted-foreground">
-            Your team allowance is full. Remove or deactivate a teammate, or ask JadeedX to raise the limit.
+            Your team allowance is full. Remove or deactivate a teammate, or ask Amekit Sales and Collect to raise the limit.
           </p>
         ) : null}
       </div>

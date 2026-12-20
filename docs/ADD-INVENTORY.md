@@ -9,7 +9,7 @@ This document describes the two pages under the **Add Inventory** sidebar group:
 
 Both pages create catalog items for the signed-in company. They do not post stock movements, purchase invoices, or sale invoices. A saved item is available immediately in sale and purchase line-item dropdowns.
 
-The screenshots these notes follow are the desktop Quick entry grid (`JadeedX / Add Inventory / Quick entry`) and the CSV import upload step (`JadeedX / Add Inventory / CSV import`).
+The screenshots these notes follow are the desktop Quick entry grid (`Amekit Sales and Collect / Add Inventory / Quick entry`) and the CSV import upload step (`Amekit Sales and Collect / Add Inventory / CSV import`).
 
 ## What the user is trying to do
 
@@ -384,7 +384,7 @@ The body is:
 
 ```text
 Confirm → Import
-  → full-screen JadeedX loader
+  → full-screen Amekit Sales and Collect loader
       “Importing {n} records. Keep this page open until it finishes.”
   → commitItemCsv
       verify HMAC signature, payload hash, tenant, user, and 15-minute expiry

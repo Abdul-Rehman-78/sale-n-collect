@@ -45,7 +45,7 @@ Logged in on `http://localhost:3000` as **Abdullah Admin**. No reminder was sent
 
 - `/collections/whatsapp` opens on Pending cash. The queue lists open invoices with selection checkboxes.
 - Search `Noor Solutions` leaves one row, `RCV-2026-000339`, outstanding Rs 5,000, 30 days overdue, and the filter chip “Search: Noor Solutions”.
-- Message templates lists Final notice, Friendly reminder (selected), and Overdue notice. The preview is the `erp_party_document` sample, with company name JadeedX.
+- Message templates lists Final notice, Friendly reminder (selected), and Overdue notice. The preview is the `erp_party_document` sample, with company name Amekit Sales and Collect.
 - Delivery history shows the Today strip for Asia/Karachi and the 5,000-row CSV note.
 - The page is `html lang=en` and `dir=ltr`.
 

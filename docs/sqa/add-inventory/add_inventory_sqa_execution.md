@@ -53,7 +53,7 @@ Logged in on `http://localhost:3000` as the company admin **Abdullah Admin** (te
 
 **Quick entry**
 
-- Breadcrumb `JadeedX / Add Inventory / Quick entry`. Heading `Add inventory`. Quick entry is the current nav item. CSV import is not.
+- Breadcrumb `Amekit Sales and Collect / Add Inventory / Quick entry`. Heading `Add inventory`. Quick entry is the current nav item. CSV import is not.
 - The grid opens with 5 rows. Empty rows show `0 items ready · paste from Excel`. A named row becomes `1 item ready`. Remove is disabled on an empty row and enabled once the row has a name. Save to catalog is disabled while no row is ready.
 - On a desktop width the header Save control is shown (`hidden md:flex`, display flex) and the control under the grid is hidden (`mt-4 md:hidden`, display none). At 390px the header control is hidden and the control under the grid is shown, 324px wide.
 - Sale rate uses the decimal keypad. With stock off, the stock quantity field is not in the form. Turning stock on with a blank quantity and saving shows `Enter a stock quantity.` on a red row, and the row stays editable. Filling quantity `10` clears that message. The next save locks the row in green with `Saved as ITM-0024`.

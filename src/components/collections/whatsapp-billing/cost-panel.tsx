@@ -456,7 +456,7 @@ export function WhatsAppCostPanel({
         ]
           .filter(Boolean)
           .join(" · ")
-      : "Shared JadeedX WhatsApp · Organization usage";
+      : "Shared Amekit Sales and Collect WhatsApp · Organization usage";
 
   const activeMonthValue = month || report.selectableMonths[0]?.value || report.month;
 
@@ -1497,7 +1497,7 @@ export function WhatsAppCostPanel({
             </p>
             <p>
               <strong className="text-foreground">Organization estimate:</strong> Organizations using the shared
-              JadeedX WhatsApp number (or partner credit lines) estimate cost from their own deduplicated outbound
+              Amekit Sales and Collect WhatsApp number (or partner credit lines) estimate cost from their own deduplicated outbound
               messages (billing reminders, inbox/AI replies, document sends, and alerts) multiplied by Meta&apos;s
               published per-message rates.
             </p>

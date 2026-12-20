@@ -8,7 +8,7 @@ export function CompanyLogoRequestBanner() {
       <div className="flex items-center gap-3">
         <ImagePlus className="size-5 shrink-0 text-muted-foreground" aria-hidden />
         <p className="text-sm text-foreground">
-          JadeedX has asked you to upload your company logo. It appears on your invoices and in the sidebar.
+          Amekit Sales and Collect has asked you to upload your company logo. It appears on your invoices and in the sidebar.
         </p>
       </div>
       <Link

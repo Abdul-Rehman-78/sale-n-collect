@@ -117,11 +117,11 @@ function refused(code: VerificationMessageCode, retryAfterSeconds?: number): {
 }
 
 function codeEmailHtml(code: string): string {
-  return `<p>Your JadeedX ERP verification code is <strong>${code}</strong>.</p><p>It expires in 15 minutes. If you did not start this check, ignore this email.</p>`;
+  return `<p>Your Amekit Sales and Collect verification code is <strong>${code}</strong>.</p><p>It expires in 15 minutes. If you did not start this check, ignore this email.</p>`;
 }
 
 function codeEmailText(code: string): string {
-  return `Your JadeedX ERP verification code is ${code}. It expires in 15 minutes. If you did not start this check, ignore this email.`;
+  return `Your Amekit Sales and Collect verification code is ${code}. It expires in 15 minutes. If you did not start this check, ignore this email.`;
 }
 
 /**

@@ -205,7 +205,7 @@ describe("processInboundMessage: challenges", () => {
   it("consumes a mailbox sync challenge and imports nothing", async () => {
     const d = deps();
     const outcome = await processInboundMessage(
-      input(buyerMail({ Subject: "[JadeedX] Mailbox sync check" }), { deps: d }),
+      input(buyerMail({ Subject: "[Amekit Sales and Collect] Mailbox sync check" }), { deps: d }),
     );
     expect(outcome).toEqual({ outcome: "challenge", kind: "mailbox_sync_check", token: undefined });
     expect((d.challenges as ReturnType<typeof fakeChallenges>).consumed).toEqual([
@@ -232,7 +232,7 @@ describe("processInboundMessage: challenges", () => {
   it("returns a retryable error when consuming the challenge fails", async () => {
     const d = deps({ challenges: fakeChallenges({ fail: new Error("state write failed") }) });
     const outcome = await processInboundMessage(
-      input(buyerMail({ Subject: "[JadeedX] Mailbox sync check" }), { deps: d }),
+      input(buyerMail({ Subject: "[Amekit Sales and Collect] Mailbox sync check" }), { deps: d }),
     );
     expect(outcome).toEqual({ outcome: "error", retryable: true, message: "state write failed" });
   });

@@ -1,11 +1,11 @@
-# JadeedX ERP invoice identity — second exploration
+# Amekit Sales and Collect invoice identity — second exploration
 
 Generated using the built-in image_gen tool. Forest, lime, white, and the app's orange accent #FE8C4E. Three dimensional digital-invoice concepts; no letters or monograms. Original high-resolution PNGs. Active application assets have not been replaced.
 
 ## Version 1
 
 Use case: logo-brand.
-Asset type: distinctive premium app icon / brand symbol for JadeedX ERP digital invoicing.
+Asset type: distinctive premium app icon / brand symbol for Amekit Sales and Collect digital invoicing.
 Create a single beautifully art-directed square icon. This is a new identity exploration and must look designed, memorable, attractive, and sophisticated rather than a generic document pictogram. NO letters, NO monograms, NO words, NO J, NO X.
 Palette: deep forest green #274B3F, vivid lime #8BD450, warm orange #FE8C4E, porcelain white #FFFFFF. Forest is the dominant background; lime and orange are controlled accents.
 Composition: ONE generously scaled central sculptural brand symbol on a full-bleed opaque square forest background, balanced negative space. Present the actual usable icon, not a mockup or brand board. Rich forest surface has an extremely subtle radial light falloff, without grain. The central mark occupies about 70% of canvas.
@@ -16,7 +16,7 @@ Direction 1 — Sculpted fold. Design a white invoice sheet as an architectural 
 ## Version 2
 
 Use case: logo-brand.
-Asset type: distinctive premium app icon / brand symbol for JadeedX ERP digital invoicing.
+Asset type: distinctive premium app icon / brand symbol for Amekit Sales and Collect digital invoicing.
 Create a single beautifully art-directed square icon. This is a new identity exploration and must look designed, memorable, attractive, and sophisticated rather than a generic document pictogram. NO letters, NO monograms, NO words, NO J, NO X.
 Palette: deep forest green #274B3F, vivid lime #8BD450, warm orange #FE8C4E, porcelain white #FFFFFF. Forest is the dominant background; lime and orange are controlled accents.
 Composition: ONE generously scaled central sculptural brand symbol on a full-bleed opaque square forest background, balanced negative space. Present the actual usable icon, not a mockup or brand board. Rich forest surface has an extremely subtle radial light falloff, without grain. The central mark occupies about 70% of canvas.
@@ -27,7 +27,7 @@ Direction 2 — Invoice flow. Create a custom white digital invoice slab with tw
 ## Version 3
 
 Use case: logo-brand.
-Asset type: distinctive premium app icon / brand symbol for JadeedX ERP digital invoicing.
+Asset type: distinctive premium app icon / brand symbol for Amekit Sales and Collect digital invoicing.
 Create a single beautifully art-directed square icon. This is a new identity exploration and must look designed, memorable, attractive, and sophisticated rather than a generic document pictogram. NO letters, NO monograms, NO words, NO J, NO X.
 Palette: deep forest green #274B3F, vivid lime #8BD450, warm orange #FE8C4E, porcelain white #FFFFFF. Forest is the dominant background; lime and orange are controlled accents.
 Composition: ONE generously scaled central sculptural brand symbol on a full-bleed opaque square forest background, balanced negative space. Present the actual usable icon, not a mockup or brand board. Rich forest surface has an extremely subtle radial light falloff, without grain. The central mark occupies about 70% of canvas.

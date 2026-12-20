@@ -2,7 +2,7 @@ import { CollectionsTemplatesWorkspace } from "@/components/collections/collecti
 import { loadReceivableSettings } from "@/actions/collection-receivable-settings";
 import { listCollectionTemplates, loadBillTypeTemplateDefaults, loadCollectionTemplateCustomizations } from "@/actions/collections-invoices";
 import { isTemplateGrantedForTenant } from "@/lib/templates/service";
-import { BACKUP_BILL_TEMPLATE_ID, RENTAL_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
+import { RENTAL_BILL_TEMPLATE_ID } from "@/lib/invoice-templates/utility-bill/config";
 import { STANDARD_INVOICE_TEMPLATE_ID } from "@/lib/invoice-templates/registry";
 import { receivableBillColumns } from "@/lib/collections/receivable-party-groups";
 import { getAppSetting } from "@/lib/app-settings";
@@ -28,7 +28,8 @@ export default async function CollectionsTemplatesPage() {
     // The retired electricity bill has no column here.
     Promise.resolve(false),
     hasCompanyTenant ? isTemplateGrantedForTenant(tenantId!, RENTAL_BILL_TEMPLATE_ID) : Promise.resolve(false),
-    hasCompanyTenant ? isTemplateGrantedForTenant(tenantId!, BACKUP_BILL_TEMPLATE_ID) : Promise.resolve(false),
+    // The backup generation bill is no longer an invoice template, so it gets no column.
+    Promise.resolve(false),
   ]);
   const billTypes = receivableBillColumns({ standardGranted, billGranted, rentalGranted, backupGranted });
   const [templates, savedCustomizations, company, flyerId, savedBankDetails, receivableSettings, billTypeDefaults, removedRaw] = await Promise.all([

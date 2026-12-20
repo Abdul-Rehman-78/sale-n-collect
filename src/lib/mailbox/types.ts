@@ -92,7 +92,7 @@ export type MailboxSnapshot = {
     notBefore: string;
   }[];
   needsMigration?: boolean;
-  /** Read-only view of mail sent through JadeedX-managed email (no connected mailbox). */
+  /** Read-only view of mail sent through Amekit-managed email (no connected mailbox). */
   sendOnly?: boolean;
   /** Send-only view: cursor for the next page of older sent mail, or null at the end. */
   nextCursor?: string | null;

@@ -430,7 +430,7 @@ Review contents:
 | Summary | Eligible count and their outstanding total |
 | Recipient numbers | One phone field per invoice, scrolling after a few rows. A saved valid number shows **Saved**. An edit shows **Save number**. Send stays disabled until every number is saved and valid (`contactsReady`). Saving calls the same contact update as Edit contact, with opt-out forced off. Helper: “Changes are saved to the invoice contact before sending.” Unsaved state adds “Save recipient numbers to enable sending.” |
 | Notice | Dropdown of the three notice names. Changing it reloads the preview. |
-| Message preview | WhatsApp chat bubble for the **first** recipient only: company name as the business (or “JadeedX” when the company name is blank), filled body, and that invoice’s PDF filename. Caption: “For {party} · {invoice}”. |
+| Message preview | WhatsApp chat bubble for the **first** recipient only: company name as the business (or “Amekit Sales and Collect” when the company name is blank), filled body, and that invoice’s PDF filename. Caption: “For {party} · {invoice}”. |
 | Send test | Icon button **Send test to my number**. Opens the test drawer on top of the composer. |
 | Note | “Each recipient receives their own invoice PDF and outstanding balance. Already-reminded invoices are skipped for this cycle.” |
 
@@ -541,7 +541,7 @@ Named parameters on `erp_party_document`:
 | `document_label` | “Collection invoice” or “Payment request” | 60 |
 | `document_number` | Collection invoice number, else receivable reference | 40 |
 | `document_date` | Invoice date, or **Not available** | 40 |
-| `company_name` | Logged-in company name. A blank company name becomes “us” in the sent body. The on-screen bubble uses “JadeedX” when the page was given a blank name. | 100 |
+| `company_name` | Logged-in company name. A blank company name becomes “us” in the sent body. The on-screen bubble uses “Amekit Sales and Collect” when the page was given a blank name. | 100 |
 | `total_amount` | Invoice total, formatted money | 40 |
 | `due_date` | Due date, or **Not available** | 40 |
 | `balance_amount` | Current outstanding balance | 40 |
@@ -552,8 +552,8 @@ PDF filename: `{documentNumber}_{party}.pdf`. The party segment keeps letters, d
 
 WhatsApp account (`resolveCompanyWhatsAppSendingAccount`):
 
-- **JadeedX WhatsApp** (`accountSource: platform`) uses platform env credentials.
-- **This company’s Meta account** (`own`) is used only when connection health is **ready**. If it is not ready, the send fails with “This company's WhatsApp account is not ready.” Billing does not fall back to the JadeedX number.
+- **Amekit Sales and Collect WhatsApp** (`accountSource: platform`) uses platform env credentials.
+- **This company’s Meta account** (`own`) is used only when connection health is **ready**. If it is not ready, the send fails with “This company's WhatsApp account is not ready.” Billing does not fall back to the Amekit Sales and Collect number.
 - The template must be approved on that account. An unpublished Meta app can return a message id and still deliver only to numbers added as test recipients.
 - `WHATSAPP_BILLING_DRY_RUN=true` marks the message sent and stores a local `dryrun_…` id without calling Meta. Dry run still requires the earlier eligibility checks and still writes the message row.
 
@@ -617,7 +617,7 @@ Right card:
   - Date: 22 Oct 2026
   - Due: 29 Oct 2026
   - Total and balance: 150,000
-  - Company: the logged-in company name, or “JadeedX”
+  - Company: the logged-in company name, or “Amekit Sales and Collect”
   - PDF filename: `COL-0011_Al-Noor_Traders.pdf`
 - Caption: `{template name} · Read-only message preview` (`erp_party_document` unless the live Meta name differs).
 - **Send test** when the user can send.
@@ -661,7 +661,7 @@ Requires `collections.whatsapp.send`. The drawer is narrow. Title **Send a test 
 
 1. Validates the phone and that a notice is selected (“Choose a notice first.”).
 2. Inserts a `WhatsAppBillingMessage` with `receivableId` null, party name **Test**, invoice **TEST**, balance 0, trigger `test`, and a unique cycle key `test:{uuid}`.
-3. Builds a small sample PDF (“JadeedX ERP sample collection invoice”), not a customer invoice.
+3. Builds a small sample PDF (“Amekit Sales and Collect sample collection invoice”), not a customer invoice.
 4. Sends `erp_party_document` with notice type set to the chosen notice, through the same account and backoff path as a real reminder.
 5. Updates the log row to sent or failed.
 6. Writes audit `test_send`.
@@ -1084,7 +1084,7 @@ If the same invoice is selected again today, the composer still lists it, and th
 
 1. Company settings set the sending account to **this company’s Meta account**, and the connection health is ready, with `erp_party_document` approved on that WABA.
 2. Send now, Send test, retry, and the hourly job all use that token and phone number id.
-3. If the connection is not ready, each of those sends fails with “This company's WhatsApp account is not ready.” The JadeedX platform number is not used as a fallback.
+3. If the connection is not ready, each of those sends fails with “This company's WhatsApp account is not ready.” The Amekit Sales and Collect platform number is not used as a fallback.
 4. Signup OTP, login OTP, and password notices stay on the platform number. They are not part of this page.
 
 ---

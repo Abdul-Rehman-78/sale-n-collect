@@ -90,8 +90,7 @@ export const DASHBOARD_PRESETS: Record<DashboardPresetId, DashboardPresetMeta> =
       { widgetId: "collections-priority-followups", x: 7, y: 2, w: 5, h: 4 },
       { widgetId: "collections-ageing", x: 0, y: 6, w: 6, h: 3 },
       {
-        widgetId: "comms-whatsapp-delivery",
-        fallbackWidgetId: "ops-action-queue",
+        widgetId: "ops-action-queue",
         x: 6,
         y: 6,
         w: 6,

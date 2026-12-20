@@ -119,7 +119,7 @@ export type ProcessInboundInput = {
   deps: InboundProcessDeps;
 };
 
-/** Body text kept on processing (matches the JadeedX sync limit). */
+/** Body text kept on processing (matches the Amekit Sales and Collect sync limit). */
 export const INBOUND_MAX_BODY_CHARS = 8000;
 
 const MAILPARSER_OPTIONS = {

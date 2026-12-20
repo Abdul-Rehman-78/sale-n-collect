@@ -124,7 +124,7 @@ export function createLoadingStore() {
 }
 
 export function routeKey(href: string) {
-  const url = new URL(href, "https://jadeedx.invalid");
+  const url = new URL(href, "https://salesandcollect.com");
   const search = url.searchParams.toString();
   return search ? `${url.pathname}?${search}` : url.pathname;
 }

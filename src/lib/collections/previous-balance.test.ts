@@ -31,7 +31,7 @@ function sampleInvoice(overrides: Partial<CollectionInvoicePrintData> = {}): Col
     version: 1,
     status: "final",
     lines: [{ description: "Monthly Retainer (Service period: January 2027)", qty: 1, rate: 5000, amount: 5000 }],
-    company: { name: "JadeedX", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
+    company: { name: "Amekit Sales and Collect", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
     layout: { ...DEFAULT_TEMPLATE_LAYOUT },
     flyer: null,
     ...overrides,

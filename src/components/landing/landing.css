@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
 /*
- * JadeedX ERP public landing page.
+ * Amekit Sales and Collect public landing page.
  * Every selector is scoped under `.jx` and prefixed `jx-` so nothing leaks
  * into (or is overridden by) the ERP's Tailwind / shadcn styles.
  */

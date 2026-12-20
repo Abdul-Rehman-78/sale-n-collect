@@ -200,7 +200,7 @@
     animation: auth-minimal-enter 280ms cubic-bezier(0.2, 0, 0, 1) both;
   }
 
-  /* Sculpted all-around JadeedX lime-green glow anchored closely behind the login card. */
+  /* Sculpted all-around Amekit Sales and Collect lime-green glow anchored closely behind the login card. */
   .auth-page.auth-minimal-desktop .auth-scroll-column::before,
   .auth-page.auth-minimal-desktop[data-login-page-skeleton] .auth-minimal-skeleton-stage::before {
     content: "";

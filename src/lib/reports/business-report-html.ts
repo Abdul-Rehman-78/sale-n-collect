@@ -193,7 +193,7 @@ const REPORT_STYLES = `
 export function buildBusinessReportHtml(model: BusinessReportModel, logoUrl?: string | null) {
   const logo = logoUrl
     ? `<img src="${esc(logoUrl)}" alt="" style="max-height:52px;max-width:180px;object-fit:contain;" />`
-    : `<div style="font-weight:700;font-size:17px;color:#274b3f;">JadeedX ERP</div>`;
+    : `<div style="font-weight:700;font-size:17px;color:#274b3f;">Amekit Sales and Collect</div>`;
 
   const highlightsBullets = model.executive.highlights.bullets
     .map((b) => `<li>${esc(b.text)}</li>`)

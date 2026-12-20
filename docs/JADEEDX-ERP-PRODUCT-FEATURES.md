@@ -1,12 +1,12 @@
-# JadeedX ERP — product feature inventory
+# Amekit Sales and Collect — product feature inventory
 
 **Audience:** market research, positioning, and competitive comparison.  
-**Product:** JadeedX ERP, a multi-tenant web ERP for Pakistani SMEs.  
-**Operator:** Jadeedx (PVT) Limited. Support: support@erp.jadeedx.com.  
+**Product:** Amekit Sales and Collect, a multi-tenant web ERP for Pakistani SMEs.  
+**Operator:** Jadeedx (PVT) Limited. Support: support@erp.salesandcollect.com.  
 **As of:** 21 October 2026.  
 **Scope:** features that exist in the current product. Older draft specs (including subscription tiers and a separate “AI Studio”) are not the source of truth.
 
-Use the maturity labels below when comparing JadeedX with other ERPs. A screen in the sidebar is not the same as a finished module.
+Use the maturity labels below when comparing Amekit Sales and Collect with other ERPs. A screen in the sidebar is not the same as a finished module.
 
 | Label | Meaning |
 | --- | --- |
@@ -24,7 +24,7 @@ Public marketing price on the website is **Rs 49,999 per user, billed annually**
 
 ## 1. What the product is
 
-JadeedX ERP is a browser ERP whose core job is **FBR-compliant sales tax invoicing**, wrapped in day-to-day commercial operations: sales documents, purchases, catalog and stock movement, collections follow-up, payroll, and analytics.
+Amekit Sales and Collect is a browser ERP whose core job is **FBR-compliant sales tax invoicing**, wrapped in day-to-day commercial operations: sales documents, purchases, catalog and stock movement, collections follow-up, payroll, and analytics.
 
 A sale invoice is drafted, reviewed, posted, then **validated and submitted to PRAL** (the FBR Digital Invoicing gateway). A successful submission stores the FBR invoice number and QR, and the printed tax invoice can show them. Failure is visible on the invoice, on the home dashboard, and in Insights, with the PRAL response kept as an audit trail.
 
@@ -528,4 +528,4 @@ These are the flows a buyer actually completes today.
 
 ## 17. How to describe it in one paragraph
 
-JadeedX ERP is a Pakistani, PKR, multi-tenant web ERP whose main job is FBR Digital Invoicing: draft, print, and submit sales tax invoices to PRAL, with HS-code help, audit trail, and PDF delivery by email and WhatsApp. Around that it runs quotations, orders, delivery challans, the purchase cycle (including PDF bill capture), a product catalog with stock movements, a separate collections desk, payroll, and an Insights workspace with an optional read-only AI assistant and a business-analysis export. General ledger UI, cash and bank vouchers, fixed assets, and the classic report pack are still marked launching soon. Provincial sales-tax portals, POS, native apps, and in-app subscription billing are not part of the product.
+Amekit Sales and Collect is a Pakistani, PKR, multi-tenant web ERP whose main job is FBR Digital Invoicing: draft, print, and submit sales tax invoices to PRAL, with HS-code help, audit trail, and PDF delivery by email and WhatsApp. Around that it runs quotations, orders, delivery challans, the purchase cycle (including PDF bill capture), a product catalog with stock movements, a separate collections desk, payroll, and an Insights workspace with an optional read-only AI assistant and a business-analysis export. General ledger UI, cash and bank vouchers, fixed assets, and the classic report pack are still marked launching soon. Provincial sales-tax portals, POS, native apps, and in-app subscription billing are not part of the product.

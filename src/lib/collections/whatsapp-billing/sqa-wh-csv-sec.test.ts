@@ -11,7 +11,7 @@ const memory = getBillingTestHarness().memory;
 const ctx = { actor: ACTORS["U-FULL"] };
 
 vi.mock("@/lib/db", () => billingDbMockExports());
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/tenant-scope", () => ({
   requireTenantId: async () => ctx.actor.tenantId,
   runUnscoped: (fn: () => unknown) => fn(),

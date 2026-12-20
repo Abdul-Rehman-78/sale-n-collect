@@ -157,7 +157,7 @@ vi.mock("@/lib/db", () => ({
 }));
 
 vi.mock("@/lib/company-context", () => ({
-  resolveCompanyForTenant: async () => ({ name: "JadeedX Firm" }),
+  resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect Firm" }),
 }));
 
 vi.mock("@/lib/whatsapp/company-connection", () => ({
@@ -518,7 +518,7 @@ describe("collection module QA", () => {
       invoiceNo, templateId: "standard", type: "standard", issueDate: "2026-10-01", dueDate: "2026-10-31",
       partyName: name, contactName: name, subtotal: total, tax: 0, total, version: 1, status: "final",
       lines: [{ description: `${name} service`, qty: 1, rate: total, amount: total }],
-      company: { name: "JadeedX Firm", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
+      company: { name: "Amekit Sales and Collect Firm", address: "Lahore", phone: "", secondaryPhone: "", logoUrl: "" },
       layout, flyer: null,
     });
     const bilalHtml = renderCollectionInvoiceHtml(print("Bilal", "INV-001", 15000));
@@ -591,7 +591,7 @@ describe("collection module QA", () => {
     expect(documentParam(body, "document_label")).toBe("Invoice for علی / Ali — Khan");
     expect(documentParam(body, "document_number")).toBe("INV-002");
     expect(documentParam(body, "total_amount")).toBe("Rs 20,000");
-    expect(documentParam(body, "company_name")).toBe("JadeedX Firm");
+    expect(documentParam(body, "company_name")).toBe("Amekit Sales and Collect Firm");
     expect(JSON.stringify(body)).not.toContain("INV-001");
     expect(JSON.stringify(body)).not.toContain("company-token");
     const log = messagesFor("m-002")[0];

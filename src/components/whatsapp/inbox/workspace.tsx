@@ -291,7 +291,7 @@ export function WhatsAppInbox({
 }: {
   /** Delivery history lives in WhatsApp Billing, a separate permission; hide the link when it is not granted. */
   canViewHistory?: boolean;
-  /** Company sends through the shared JadeedX number: read-only list of what it sent, no replies received. */
+  /** Company sends through the shared Amekit Sales and Collect number: read-only list of what it sent, no replies received. */
   sendOnly?: boolean;
   previewMode?: boolean;
   draftScope?: string;
@@ -815,7 +815,7 @@ export function WhatsAppInbox({
     document.addEventListener("visibilitychange", onFocusOrVisible);
     // Fallback only while a live socket is expected but down. Focus and visibility already reconcile, so no
     // timer runs when live updates are paused, switched off, or unavailable for this company (e.g. the shared
-    // JadeedX number in send-only mode, where nothing ever pushes new messages to this tab).
+    // Amekit Sales and Collect number in send-only mode, where nothing ever pushes new messages to this tab).
     const timer = realtimeState === "paused" || realtimeState === "off" || realtimeState === "unavailable" ? undefined : setInterval(() => {
       if (!realtimeConnected && document.visibilityState === "visible") reconcile();
     }, 30_000);

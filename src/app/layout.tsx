@@ -12,14 +12,14 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "JadeedX ERP",
-    template: "%s | JadeedX ERP",
+    default: "Amekit Sales and Collect",
+    template: "%s | Amekit Sales and Collect",
   },
   description: "FBR-compliant digital invoicing ERP for Pakistani SMEs.",
-  applicationName: "JadeedX ERP",
+  applicationName: "Amekit Sales and Collect",
   appleWebApp: {
     capable: true,
-    title: "JadeedX ERP",
+    title: "Amekit Sales and Collect",
     statusBarStyle: "default",
   },
   icons: {
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_PK",
     url: siteUrl,
-    siteName: "JadeedX ERP",
-    title: "JadeedX ERP",
+    siteName: "Amekit Sales and Collect",
+    title: "Amekit Sales and Collect",
     description: "FBR-compliant digital invoicing ERP for Pakistani SMEs.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "JadeedX ERP",
+    title: "Amekit Sales and Collect",
     description: "FBR-compliant digital invoicing ERP for Pakistani SMEs.",
   },
 };

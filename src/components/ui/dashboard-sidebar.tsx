@@ -75,7 +75,7 @@ function WorkspaceSwitcher({
 }) {
   const { t } = useI18n();
   const subtitle = workspaceSubtitle ?? t("sidebar.digitalInvoicing");
-  // Fall back to the JadeedX ERP logo (same mark the superadmin sidebar shows)
+  // Fall back to the Amekit Sales and Collect logo (same mark the superadmin sidebar shows)
   // when the company has not uploaded its own logo.
   const logoUrl = companyLogoUrl?.trim() || JADEEDX_ERP_LOGO_SRC;
   return (

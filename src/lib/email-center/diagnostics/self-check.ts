@@ -41,7 +41,7 @@ export type MailboxSelfCheckSender = (
 /** Message from the connected account to itself. Headers carry the token; the body has no code. */
 export function buildMailboxSelfCheckMessage(input: { address: string; token: string }): SmtpMessage {
   const address = input.address.trim().toLowerCase();
-  const body = "This is a JadeedX mailbox sync check. It has no code and needs no reply.";
+  const body = "This is a Amekit Sales and Collect mailbox sync check. It has no code and needs no reply.";
   return {
     from: address,
     replyTo: "",

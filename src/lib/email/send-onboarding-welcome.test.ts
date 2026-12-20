@@ -64,7 +64,7 @@ describe("sendOnboardingWelcomeEmail", () => {
       expect.objectContaining({
         lane: "system",
         to: "owner@example.com",
-        subject: "You're all set on JadeedX ERP",
+        subject: "You're all set on Amekit Sales and Collect",
       }),
     );
   });
@@ -81,7 +81,7 @@ describe("sendOnboardingWelcomeEmail", () => {
     await sendOnboardingWelcomeEmail({ ...baseInput, pendingApproval: true });
 
     expect(sendCompanyEmail).toHaveBeenCalledWith(
-      expect.objectContaining({ subject: "Welcome to JadeedX ERP — Acme Traders" }),
+      expect.objectContaining({ subject: "Welcome to Amekit Sales and Collect — Acme Traders" }),
     );
   });
 

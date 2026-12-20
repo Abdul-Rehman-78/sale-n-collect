@@ -1,6 +1,6 @@
 # Sales and purchase document upload
 
-Use cases, user flow, screen interactions, and data flow for the document upload in JadeedX ERP.
+Use cases, user flow, screen interactions, and data flow for the document upload in Amekit Sales and Collect.
 
 This is **Import document** in the sidebar:
 
@@ -19,7 +19,7 @@ Non-Tax Sale Invoice (`/docs/sale_invoice_nontax/new`) and Sale Return (`/docs/s
 
 ## What the user is trying to do
 
-A company user has a customer or vendor document already written down: a PDF, a photo of a bill, or a spreadsheet of sale invoices. They want those lines in JadeedX without retyping every row.
+A company user has a customer or vendor document already written down: a PDF, a photo of a bill, or a spreadsheet of sale invoices. They want those lines in Amekit Sales and Collect without retyping every row.
 
 There are two jobs.
 
@@ -494,7 +494,7 @@ Purchase insights count purchase-side import rows only. A quotation, sale order,
 
 ### Happy path, spreadsheet
 
-1. User presses **Download template** and edits it outside JadeedX.
+1. User presses **Download template** and edits it outside Amekit Sales and Collect.
 2. User drops the file. The footer explains that one NTN and date share an invoice. The button reads **Import**.
 3. User presses **Import** and can open another ERP page. The corner card counts “Invoice 2 of 10”.
 4. User returns to **Import document**, or presses **View** on the card. The table is green for created invoices and red for skipped rows.

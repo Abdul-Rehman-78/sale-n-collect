@@ -17,7 +17,7 @@ const vars = {
   balance: "PKR 4,000",
   due_date: "01/10/2026",
   days_overdue: "3",
-  company_name: "JadeedX",
+  company_name: "Amekit Sales and Collect",
   payment_instructions: "Pay by transfer.",
 };
 

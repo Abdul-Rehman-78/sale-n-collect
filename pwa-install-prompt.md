@@ -413,7 +413,7 @@ If you only need the **mobile popup** and already have a manifest + service work
 5. Mount the provider at the root.
 6. Optional `PwaInstallButton` on login.
 
-JadeedX ERP also ships a **shell cache** (`jadeedx-pwa-shell-v1`): `/login`, `/offline`, static assets, network-first navigations with offline fallback. Full ERP data sync offline is **not** required — mutations and FBR fiscalization need the network; sale invoice UI blocks FBR actions client-side when `navigator.onLine` is false.
+Amekit Sales and Collect also ships a **shell cache** (`jadeedx-pwa-shell-v1`): `/login`, `/offline`, static assets, network-first navigations with offline fallback. Full ERP data sync offline is **not** required — mutations and FBR fiscalization need the network; sale invoice UI blocks FBR actions client-side when `navigator.onLine` is false.
 
 You can add rollback and deeper caching later. The popup only needs “a worker exists” for Chromium installability.
 

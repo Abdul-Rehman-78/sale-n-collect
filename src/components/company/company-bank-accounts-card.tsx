@@ -542,7 +542,7 @@ export function CompanyBankAccountsCard({
           </fieldset>
 
           <p className="text-xs text-muted-foreground">
-            Priority #1 is pre-selected in Record payment and used on collection invoices &amp; WhatsApp payment messages.
+            Priority #1 is pre-selected in Record payment and used on collection invoices.
           </p>
 
           {error ? (

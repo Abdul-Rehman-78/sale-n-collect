@@ -39,7 +39,7 @@ function AssistantAnswer({ response }: { response: InsightsAssistantResponse }) 
 
   return (
     <article className="jadeedx-assistant-answer">
-      <div className="jadeedx-response-label"><AssistantMark animated={false} /><span>JadeedX</span><span className="jadeedx-response-label-line" /></div>
+      <div className="jadeedx-response-label"><AssistantMark animated={false} /><span>Amekit Sales and Collect</span><span className="jadeedx-response-label-line" /></div>
       <p className="jadeedx-answer-text">{response.answer}</p>
       {response.table && <InsightsAssistantResultTable table={response.table} />}
       <div className="jadeedx-answer-actions">

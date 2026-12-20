@@ -87,7 +87,7 @@ export function deriveActiveSendRoute(states: readonly SendCandidate[]): string 
 
 /**
  * True when the company has turned on a send route of its own (ready or not). Without one,
- * manual and automation mail goes out through JadeedX-managed sending (resolve-route
+ * manual and automation mail goes out through Amekit-managed sending (resolve-route
  * managedFallbackRoute uses the same rule).
  */
 export function hasActiveCompanySendRoute(

@@ -187,7 +187,7 @@ export function OrganizationEmailDetail({
   const sendRoute = view.connections.find((row) => isSendConnection(row) && row.active) ?? null;
   const receiveRoute = view.connections.find((row) => !isSendConnection(row) && row.active) ?? null;
   const approvedInbound = view.requests.filter((row) => row.requestStatus === "approved").length;
-  // No active route of its own: the company sends through JadeedX-managed sending when it is available.
+  // No active route of its own: the company sends through Amekit-managed sending when it is available.
   const managedInUse = managedSendInUse(view.connections, view.managedSend.available);
   const sendDetail = sendRoute ? (
     routeDetail(t, sendRoute)

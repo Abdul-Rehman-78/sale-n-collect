@@ -28,7 +28,7 @@ Redirects are temporary (`permanent: false` in `next.config.ts`).
 
 ## 1. What the user is trying to do
 
-A company user has a tax invoice as a PDF or a photo. They want it in JadeedX without typing every line.
+A company user has a tax invoice as a PDF or a photo. They want it in Amekit Sales and Collect without typing every line.
 
 1. Drop the file in.
 2. Let the app decide whether this company sold the goods or bought them.

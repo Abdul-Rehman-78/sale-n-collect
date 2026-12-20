@@ -3,7 +3,7 @@ import type { AuthFlowMessages } from "@/lib/i18n/auth-flow-messages-en";
 /** Roman Urdu (Latin script, LTR) copy for the public sign-in flow. */
 export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
   brand: {
-    homeLabel: "JadeedX ERP ka home",
+    homeLabel: "Amekit Sales and Collect ka home",
     back: "Wapas",
     languagesLabel: "Dastyab zabanein",
     languageRomanUrdu: "Roman Urdu",
@@ -20,7 +20,7 @@ export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
   },
 
   switchLinks: {
-    notOnJadeedx: "Abhi JadeedX par nahi?",
+    notOnJadeedx: "Abhi Amekit Sales and Collect par nahi?",
     getAccess: "Rasai hasil karein",
     alreadyHaveAccount: "Pehle se account hai?",
     signIn: "Sign in",
@@ -48,11 +48,11 @@ export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
       title: "Apni company join karein",
       accent: "",
       description:
-        "Aap ko JadeedX ERP par invite kiya gaya hai. Apni details confirm karein aur sign in ke liye password chunein.",
+        "Aap ko Amekit Sales and Collect par invite kiya gaya hai. Apni details confirm karein aur sign in ke liye password chunein.",
       highlights: [
         "Join mukammal karne ke liye apna naam aur password set karein",
         "Aap ki company workspace pehle se tayar hai",
-        "Sign in ke baad JadeedX ERP istemal karna shuru karein",
+        "Sign in ke baad Amekit Sales and Collect istemal karna shuru karein",
       ],
     },
     retired: {
@@ -122,13 +122,13 @@ export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
     resendIn: "{time} mein dobara code bhejein",
     sendNewCode: "Naya code bhejein",
     differentIdentifier: "Dusri email ya number istemal karein",
-    neverShareCode: "Yeh code kisi se share na karein. JadeedX ka staff call ya message par kabhi code nahi mangega.",
+    neverShareCode: "Yeh code kisi se share na karein. Amekit Sales and Collect ka staff call ya message par kabhi code nahi mangega.",
     protectedSignIn: "Cloudflare Turnstile se mehfooz",
     errorPasswordRequired: "Password zaroori hai",
     errorCodeDigits: "6 digit ka code darj karein.",
     errorUnableSignIn: "Sign in nahi ho saka.",
     errorUnableSendCode: "Code nahi bheja ja saka.",
-    minimalHeading: "JadeedX par jaari rakhein",
+    minimalHeading: "Amekit Sales and Collect par jaari rakhein",
     minimalSignInRequired: "Jaari rakhne ke liye sign in zaroori hai.",
     minimalLoginCta: "Login",
     minimalSignupCta: "Sign up",
@@ -139,7 +139,7 @@ export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
   },
 
   forgot: {
-    eyebrow: "JadeedX ERP",
+    eyebrow: "Amekit Sales and Collect",
     title: "Password reset karein",
     descriptionEmail: "Apni work email darj karein, hum aap ko 6 digit ka code bhejenge.",
     descriptionCode: "{email} par bheja gaya code darj karein aur naya password chunein.",
@@ -165,19 +165,19 @@ export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
   access: {
     title: "Rasai hasil karein",
     subtitle: "Jo aap par lagta hai wo chunein.",
-    existingTitle: "Meri company pehle se JadeedX istemal karti hai",
+    existingTitle: "Meri company pehle se Amekit Sales and Collect istemal karti hai",
     existingDescription: "Admin ka bheja hua invitation link paste karein.",
     linkLabel: "Invitation link",
-    linkPlaceholder: "https://erp.jadeedx.com/accept-invitation/…",
-    linkInvalid: "Yeh JadeedX invitation link nahi lagta. Message se pura link copy karein.",
+    linkPlaceholder: "https://erp.salesandcollect.com/accept-invitation/…",
+    linkInvalid: "Yeh Amekit Sales and Collect invitation link nahi lagta. Message se pura link copy karein.",
     continue: "Aage barhein",
     noInvitePrefix: "Invitation nahi? Apni company admin se kahein ke aap ko",
     settingsUsers: "Settings → Users",
-    newTitle: "Meri company JadeedX par nayi hai",
+    newTitle: "Meri company Amekit Sales and Collect par nayi hai",
     newDescription:
       "Hum aap ki company set up karenge, FBR se connect karenge aur aap ke saath pehla invoice post karenge.",
     whatsappCta: "WhatsApp par hum se baat karein",
-    minimalHeading: "JadeedX tak rasai hasil karein",
+    minimalHeading: "Amekit Sales and Collect tak rasai hasil karein",
     minimalOrNewCompany: "Ya is se jaari rakhein",
     minimalWhatsappOnboarding: "WhatsApp par baat karein",
   },
@@ -200,13 +200,13 @@ export const AUTH_FLOW_MESSAGES_UR: AuthFlowMessages = {
   retired: {
     title: "Yeh link ab istemal nahi hota",
     body:
-      "Is page se naya tenant banane wale company registration links ab band kar diye gaye hain. Inhe user invitations mein tabdeel nahi kiya ja sakta. JadeedX platform team se kahein ke aap ki company banaye aur aap ko email par invite kare, ya agar account pehle se hai to sign in karein.",
+      "Is page se naya tenant banane wale company registration links ab band kar diye gaye hain. Inhe user invitations mein tabdeel nahi kiya ja sakta. Amekit Sales and Collect platform team se kahein ke aap ki company banaye aur aap ko email par invite kare, ya agar account pehle se hai to sign in karein.",
   },
 
   cookies: {
     title: "Cookie ki itela",
     bodyBefore:
-      "JadeedX ERP aap ko signed in rakhne ke liye aik zaroori session cookie aur zaban ki pasand ke liye aik cookie ({cookie}) istemal karta hai. Theme aur dusri UI pasand aap ke browser mein locally save ho sakti hai. Hum is waqt analytics cookies istemal nahi karte. Dekhein",
+      "Amekit Sales and Collect aap ko signed in rakhne ke liye aik zaroori session cookie aur zaban ki pasand ke liye aik cookie ({cookie}) istemal karta hai. Theme aur dusri UI pasand aap ke browser mein locally save ho sakti hai. Hum is waqt analytics cookies istemal nahi karte. Dekhein",
     privacyLink: "Privacy Policy",
     accept: "Qabool karein",
   },

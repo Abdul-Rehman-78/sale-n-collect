@@ -91,7 +91,7 @@ describe("Dashboard initial loading", () => {
             },
             capabilities: caps,
             slices: {},
-            companyName: "JadeedX Demo",
+            companyName: "Amekit Sales and Collect Demo",
           },
         })
       )

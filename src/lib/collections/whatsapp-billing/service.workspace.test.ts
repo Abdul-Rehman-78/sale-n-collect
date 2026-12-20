@@ -87,7 +87,7 @@ const memory = vi.hoisted(() => {
 vi.mock("@/lib/db", () => ({ db: Object.fromEntries([
   "receivable", "receivableStatusHistory", "whatsAppBillingTemplate", "whatsAppBillingMessage", "whatsAppBillingAutomation", "collectionInvoice", "auditEvent",
 ].map((name) => [name, memory.table(name)])) }));
-vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "JadeedX" }) }));
+vi.mock("@/lib/company-context", () => ({ resolveCompanyForTenant: async () => ({ name: "Amekit Sales and Collect" }) }));
 vi.mock("@/lib/collections/whatsapp-billing/document-pdf", () => ({ loadBillingDocumentPdf: async () => ({ ok: true, filename: "RCV_Noor.pdf", documentLabel: "Payment request", content: Buffer.from("pdf") }) }));
 vi.mock("@/lib/collections/whatsapp-billing/party-send", () => ({ sendBillingPartyDocument: async ({ values }: { values: { documentNumber: string } }) =>
   Number(values.documentNumber.replace("RCV-", "")) < 5

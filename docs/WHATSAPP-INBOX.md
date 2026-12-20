@@ -4,7 +4,7 @@ The ERP inbox is `/whatsapp/inbox`. It is independent of Collections WhatsApp Bi
 
 ## Development preview
 
-On the configured JadeedX ERP dev Supabase project, the allowlisted company admin can open a client-only preview without creating a webhook or inbox records. It shows nine fictional conversations and a populated sample thread, labels the page **Preview mode**, and disables sends. The fixture does not call inbox APIs or Meta. Remove the targeted preview branch in the inbox page and `preview-data.ts` after the review.
+On the configured Amekit Sales and Collect dev Supabase project, the allowlisted company admin can open a client-only preview without creating a webhook or inbox records. It shows nine fictional conversations and a populated sample thread, labels the page **Preview mode**, and disables sends. The fixture does not call inbox APIs or Meta. Remove the targeted preview branch in the inbox page and `preview-data.ts` after the review.
 
 ## Deploy
 

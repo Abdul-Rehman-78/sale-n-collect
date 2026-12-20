@@ -1,5 +1,5 @@
 /**
- * Shared HTML building blocks for JadeedX ERP transactional email.
+ * Shared HTML building blocks for Amekit Sales and Collect transactional email.
  * Structure follows the PharmAssist email layout; colors come from the ERP tokens in globals.css.
  */
 
@@ -157,7 +157,7 @@ export function renderTransactionalEmailDocument(args: {
         <table class="erp-card erp-border" role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:520px;background-color:${EMAIL_COLORS.card};border:1px solid ${EMAIL_COLORS.border};border-radius:16px;overflow:hidden;">
           <tr>
             <td class="erp-card" bgcolor="${EMAIL_COLORS.card}" style="background-color:${EMAIL_COLORS.card};padding:28px 28px 8px 28px;">
-              <p class="erp-muted" style="margin:0 0 16px 0;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${EMAIL_COLORS.muted};">JadeedX ERP</p>
+              <p class="erp-muted" style="margin:0 0 16px 0;font-family:${FONT};font-size:12px;line-height:16px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${EMAIL_COLORS.muted};">Amekit Sales and Collect</p>
               <h1 class="erp-ink" style="margin:0 0 20px 0;font-family:${FONT};font-size:22px;line-height:28px;font-weight:700;letter-spacing:-0.4px;color:${EMAIL_COLORS.ink};">${escapeHtml(args.headline)}</h1>
               ${args.bodyHtml}
             </td>
@@ -209,7 +209,7 @@ export function renderEmailDocument(args: {
         <table class="erp-card erp-border" role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:520px;background-color:${EMAIL_COLORS.card};border:1px solid ${EMAIL_COLORS.border};border-radius:24px;overflow:hidden;">
           <tr>
             <td class="erp-forest" bgcolor="${EMAIL_COLORS.forest}" style="background-color:${EMAIL_COLORS.forest};padding:22px 28px 24px 28px;">
-              <p class="erp-on-forest" style="margin:0 0 14px 0;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.24em;color:${EMAIL_COLORS.onForest};">JADEEDX</p>
+              <p class="erp-on-forest" style="margin:0 0 14px 0;font-family:${FONT};font-size:12px;line-height:16px;font-weight:700;letter-spacing:0.24em;color:${EMAIL_COLORS.onForest};">AMEKIT SALES AND COLLECT</p>
               ${renderCategoryPill(args.eyebrow)}
               ${headline}
             </td>
