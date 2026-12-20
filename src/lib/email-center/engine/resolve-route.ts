@@ -246,11 +246,11 @@ function resolveSmtpCredentials(
   if (company && !company.enabled) return null;
   if (company && !company.usePlatformDefaults) {
     const creds = readSmtpCredentials(company.credentials);
-    if (creds) return { transport: "smtp", ...creds, secure: creds.port === 465, source: "company" };
+    if (creds) return { transport: "smtp", ...creds, secure: creds.secure === true || creds.port === 465, source: "company" };
   }
   if ((!company || company.usePlatformDefaults) && platform && platform.enabled) {
     const creds = readSmtpCredentials(platform.credentials);
-    if (creds) return { transport: "smtp", ...creds, secure: creds.port === 465, source: "platform" };
+    if (creds) return { transport: "smtp", ...creds, secure: creds.secure === true || creds.port === 465, source: "platform" };
   }
   const envCreds = readEnvSmtpCredentials(env);
   if (envCreds) return { transport: "smtp", ...envCreds, secure: envCreds.port === 465, source: "env" };
@@ -292,7 +292,7 @@ function credentialsForRow(
       const stored = ctx.smtpMailboxes?.[connectionKey];
       const creds = stored ? readSmtpCredentials(stored) : null;
       if (!creds) return null;
-      return { transport: "smtp", ...creds, secure: creds.port === 465, source: "company" };
+      return { transport: "smtp", ...creds, secure: creds.secure === true || creds.port === 465, source: "company" };
     }
   }
 }

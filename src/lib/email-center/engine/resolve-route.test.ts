@@ -254,6 +254,38 @@ describe("resolveRoute: company routes", () => {
     });
   });
 
+  it("keeps a stored implicit-TLS flag on a non-465 port", () => {
+    const route = resolveRoute(
+      input({
+        companyProviders: {
+          smtp: {
+            usePlatformDefaults: false,
+            enabled: true,
+            credentials: { smtp: { host: "smtp.acme.test", port: 587, username: "u", password: "p", secure: true } },
+          },
+        },
+        connectionStates: [state(TENANT, "smtp_send")],
+      }),
+    );
+    expect(route?.credentials).toMatchObject({ transport: "smtp", port: 587, secure: true });
+  });
+
+  it("uses STARTTLS on port 587 when no TLS flag is stored", () => {
+    const route = resolveRoute(
+      input({
+        companyProviders: {
+          smtp: {
+            usePlatformDefaults: false,
+            enabled: true,
+            credentials: { smtp: { host: "smtp.acme.test", port: 587, username: "u", password: "p" } },
+          },
+        },
+        connectionStates: [state(TENANT, "smtp_send")],
+      }),
+    );
+    expect(route?.credentials).toMatchObject({ transport: "smtp", port: 587, secure: false });
+  });
+
   it("resolves a gmail route only when OAuth access is supplied", () => {
     const states = [state(TENANT, "gmail_send")];
     expect(resolveRoute(input({ connectionStates: states }))).toBeNull();
