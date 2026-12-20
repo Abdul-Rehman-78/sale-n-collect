@@ -31,6 +31,32 @@ export async function saveCatalogItem(input: ItemInput, id?: string): Promise<Wo
   catch (error) { return { ok: false, message: errorMessage(error) }; }
 }
 
+const stockAdjustSchema = z.object({
+  id: z.string().min(1),
+  mode: z.enum(["add", "remove", "set"]),
+  quantity: z.number().finite().min(0).max(1_000_000_000),
+});
+
+/** Adds, removes, or sets the stock on hand for one item. Turns stock tracking on for that item. */
+export async function adjustCatalogItemStock(input: { id: string; mode: "add" | "remove" | "set"; quantity: number }): Promise<WorkspaceResult<{ qty: number }>> {
+  await requireKeys("maintain.items.view", "maintain.items.update");
+  const parsed = stockAdjustSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, message: "Enter a quantity of 0 or more." };
+  try {
+    const { id, mode, quantity } = parsed.data;
+    const item = await db.item.findUnique({ where: { id } });
+    if (!item) return { ok: false, message: "Item not found in this company." };
+    const current = Number(item.qtyPricingQty ?? 0);
+    const next = mode === "add" ? current + quantity : mode === "remove" ? current - quantity : quantity;
+    if (next < 0) return { ok: false, message: `Only ${current} in stock. Cannot remove ${quantity}.` };
+    await db.item.update({ where: { id }, data: { qtyPricingEnabled: true, qtyPricingQty: next } });
+    refresh();
+    return { ok: true, data: { qty: next } };
+  } catch (error) {
+    return { ok: false, message: errorMessage(error) };
+  }
+}
+
 export async function savePendingCatalogItem(id: string, revision: string, input: ItemInput): Promise<WorkspaceResult<PendingCatalogItem>> {
   await requireKeys("maintain.items.view", "maintain.items.bulk_update");
   const parsed = validateItemInput(input);

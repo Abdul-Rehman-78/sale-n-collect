@@ -55,7 +55,8 @@ export function InvoiceEditor({ props, mode, onModeChange, onResult, onDiscard, 
   onAutoReviewConsumed?: () => void;
 }) {
   const { t, dir, locale } = useI18n();
-  const lookupsLoading = props.lookupsReady === false;
+  // Stop showing "Loading…" once the lookup has failed, so the editor can fall back to its error state.
+  const lookupsLoading = props.lookupsReady === false && !props.lookupsError;
   const rtl = dir === "rtl";
   const textInputDir = locale === "ur-ar" ? "auto" : undefined;
   const form = useSaleInvoiceForm(props);

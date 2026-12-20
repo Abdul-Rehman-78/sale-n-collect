@@ -21,10 +21,12 @@ function stockCell(row: CatalogListRow) {
   return <span className="inline-flex items-center justify-end gap-1.5">{number(row.qtyPricingQty)}{low ? <span className="rounded-md bg-[var(--color-warning-ink)]/10 px-1.5 py-0.5 text-[10px] font-bold text-[var(--color-warning-ink)]">LOW</span> : null}</span>;
 }
 
-export function CatalogList({ rows, units, selected, selectable, onSelect, onSelectPage, onOpen, sort, onSort, selectionBar, embedded = false }: {
+export function CatalogList({ rows, units, selected, selectable, onSelect, onSelectPage, onOpen, onStock, sort, onSort, selectionBar, embedded = false }: {
   embedded?: boolean;
   rows: CatalogListRow[]; units: Uom[]; selected: Set<string>; selectable: boolean;
   onSelect: (id: string, checked: boolean) => void; onSelectPage: (checked: boolean) => void; onOpen: (id: string) => void;
+  /** Opens the add / remove / set stock dialog for one item. */
+  onStock?: (id: string) => void;
   sort: CatalogSort; onSort: (key: CatalogSort["key"]) => void;
   /** Replaces the column header while rows are selected, so there is one bulk bar and it never covers rows. */
   selectionBar?: ReactNode;
@@ -64,13 +66,13 @@ export function CatalogList({ rows, units, selected, selectable, onSelect, onSel
         <td className={`${PLATFORM_TABLE_CELL} text-right tabular-nums`}>{number(row.taxRate)}%</td>
         <td className={`${PLATFORM_TABLE_CELL} whitespace-nowrap text-right font-semibold tabular-nums`}>{saleCell(row)}</td>
         <td className={`${PLATFORM_TABLE_CELL} whitespace-nowrap text-right tabular-nums`}>{purchaseCell(row)}</td>
-        <td className={`${PLATFORM_TABLE_CELL} whitespace-nowrap text-right tabular-nums`}>{stockCell(row)}</td>
+        <td className={`${PLATFORM_TABLE_CELL} whitespace-nowrap text-right tabular-nums`}><span className="inline-flex items-center justify-end gap-2">{stockCell(row)}{onStock ? <Button size="sm" variant="outline" className="min-h-9 rounded-xl px-3 text-xs" aria-label={`Adjust stock for ${row.name}`} onClick={() => onStock(row.id)}>Stock</Button> : null}</span></td>
         <td className={PLATFORM_TABLE_CELL}><Button size="icon" variant="ghost" className="size-11 rounded-xl text-muted-foreground" aria-label={`Edit ${row.name}`} onClick={() => onOpen(row.id)}><Pencil className="size-4" /></Button></td>
       </tr>)}</tbody>
     </PlatformTableShell></div>
     <PlatformMobileCardList className={embedded ? "rounded-none border-0 bg-transparent" : undefined}>
       {selectionBar ? <div className="p-0">{selectionBar}</div> : null}
-      {rows.map(row => <Fragment key={row.id}><div className={`p-4 ${selected.has(row.id) ? "bg-[var(--color-violet-soft)]/20" : ""}`}><div className="flex items-start gap-3">{selectable ? <label className="flex size-11 shrink-0 cursor-pointer items-center justify-center"><Checkbox aria-label={`Select ${row.name}`} checked={selected.has(row.id)} onCheckedChange={checked => onSelect(row.id, Boolean(checked))} /></label> : null}<div className="min-w-0 flex-1"><div className="flex items-start justify-between gap-3">{identity(row)}<div className="shrink-0 text-right"><p className="text-sm font-bold tabular-nums">{row.saleRate > 0 ? `Rs ${number(row.saleRate)}` : <span className="text-[var(--color-warning-ink)]">Set price</span>}</p>{row.qtyPricingEnabled ? <p className="text-xs text-muted-foreground tabular-nums">{number(row.qtyPricingQty)} in stock</p> : null}</div></div><div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">{row.hsCode ? <span className="tabular-nums">HS {row.hsCode}</span> : hsCell(row)}<span>{unitNames.get(row.uomId) ?? "Unit not set"}</span><span>{number(row.taxRate)}% tax</span></div></div></div></div></Fragment>)}
+      {rows.map(row => <Fragment key={row.id}><div className={`p-4 ${selected.has(row.id) ? "bg-[var(--color-violet-soft)]/20" : ""}`}><div className="flex items-start gap-3">{selectable ? <label className="flex size-11 shrink-0 cursor-pointer items-center justify-center"><Checkbox aria-label={`Select ${row.name}`} checked={selected.has(row.id)} onCheckedChange={checked => onSelect(row.id, Boolean(checked))} /></label> : null}<div className="min-w-0 flex-1"><div className="flex items-start justify-between gap-3">{identity(row)}<div className="shrink-0 text-right"><p className="text-sm font-bold tabular-nums">{row.saleRate > 0 ? `Rs ${number(row.saleRate)}` : <span className="text-[var(--color-warning-ink)]">Set price</span>}</p>{row.qtyPricingEnabled ? <p className="text-xs text-muted-foreground tabular-nums">{number(row.qtyPricingQty)} in stock</p> : null}</div></div><div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-muted-foreground">{row.hsCode ? <span className="tabular-nums">HS {row.hsCode}</span> : hsCell(row)}<span>{unitNames.get(row.uomId) ?? "Unit not set"}</span><span>{number(row.taxRate)}% tax</span>{onStock ? <Button size="sm" variant="outline" className="min-h-9 rounded-xl px-3 text-xs" aria-label={`Adjust stock for ${row.name}`} onClick={() => onStock(row.id)}>Stock</Button> : null}</div></div></div></div></Fragment>)}
     </PlatformMobileCardList>
   </>;
 }

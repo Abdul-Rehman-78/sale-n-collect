@@ -395,22 +395,38 @@ function envRoute(env: EnvBag): ResolvedRouteCore | null {
       platformFromName: null,
     };
   }
+  return envSmtpRoute(env);
+}
+
+/** SMTP_HOST / SMTP_USER / SMTP_PASSWORD route from the server environment, or null when unset. */
+function envSmtpRoute(env: EnvBag): ResolvedRouteCore | null {
   const smtp = readEnvSmtpCredentials(env);
-  if (smtp) {
-    return {
-      connectionKey: "env_smtp",
+  if (!smtp) return null;
+  return {
+    connectionKey: "env_smtp",
+    transport: "smtp",
+    credentials: {
       transport: "smtp",
-      credentials: {
-        transport: "smtp",
-        ...smtp,
-        secure: smtp.port === 465,
-        source: "env",
-      },
-      usedPlatformFallback: true,
-      platformFromName: null,
-    };
-  }
-  return null;
+      ...smtp,
+      secure: smtp.port === 465,
+      source: "env",
+    },
+    usedPlatformFallback: true,
+    platformFromName: null,
+  };
+}
+
+/**
+ * Companies listed in EMAIL_ENV_SMTP_TENANT_IDS (comma-separated) may send manual and automation
+ * mail through the server's SMTP_* settings when they have no active send route of their own.
+ * Any other company keeps the default behaviour.
+ */
+function envSmtpAllowedFor(tenantId: string, env: EnvBag): boolean {
+  return nonEmpty(env.EMAIL_ENV_SMTP_TENANT_IDS)
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean)
+    .includes(tenantId);
 }
 
 /**
@@ -433,7 +449,13 @@ export function resolveRoute(input: ResolveRouteInput): ResolvedRouteCore | null
 
   if (input.lane !== "system") {
     const tenantId = input.companySettings?.tenantId ?? input.companyTenantId ?? null;
-    return tenantId && !input.platformOnly ? managedFallbackRoute(input.connectionStates, tenantId, ctx) : null;
+    if (!tenantId || input.platformOnly) return null;
+    const managed = managedFallbackRoute(input.connectionStates, tenantId, ctx);
+    if (managed) return managed;
+    if (!hasActiveCompanySendRoute(input.connectionStates, tenantId) && envSmtpAllowedFor(tenantId, input.env)) {
+      return envSmtpRoute(input.env);
+    }
+    return null;
   }
 
   const platformRow = pickReadyRouteRow(input.connectionStates, PLATFORM_TENANT_ID);
