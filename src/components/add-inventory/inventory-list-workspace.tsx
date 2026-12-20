@@ -4,16 +4,21 @@ import { Kpi, KpiRow } from "@/components/ui/kpi";
 import { useCallback, useDeferredValue, useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
+import { toast } from "sonner";
 import {
   Boxes,
+  Check,
   ChevronDown,
   Pencil,
   Plus,
   RefreshCw,
   SearchX,
   TriangleAlert,
+  X,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { saveCatalogItemStockBulk } from "@/actions/items-workspace";
 import { AppHeaderSlot } from "@/components/app-header-slot";
 import { useSetMobileHeaderActions } from "@/components/mobile-header-actions";
 import { PlatformListToolbar, PLATFORM_DEFAULT_PAGE_SIZE } from "@/components/platform/platform-list-toolbar";
@@ -111,6 +116,26 @@ function ItemActions({
   );
 }
 
+/** Inline stock input for the table. Blank means stock is not tracked for the item. */
+function StockInput({ value, label, onChange, disabled }: { value: string; label: string; onChange: (value: string) => void; disabled?: boolean }) {
+  return (
+    <Input
+      data-ltr
+      type="number"
+      inputMode="decimal"
+      min={0}
+      step="any"
+      value={value}
+      disabled={disabled}
+      placeholder="Not tracked"
+      aria-label={`Stock on hand for ${label}`}
+      onChange={(event) => onChange(event.target.value)}
+      className="ml-auto h-9 w-28 rounded-lg bg-card text-right text-sm tabular-nums"
+      autoComplete="off"
+    />
+  );
+}
+
 type HealthFilter = "all" | "price" | "hs";
 
 function marginLabel(row: InventoryListRow) {
@@ -168,6 +193,10 @@ export function InventoryListWorkspace({
   const [refreshing, startRefresh] = useTransition();
   const [editingRow, setEditingRow] = useState<InventoryListRow | null>(null);
   const [returnFocus, setReturnFocus] = useState<HTMLElement | null>(null);
+  const [stockEditing, setStockEditing] = useState(false);
+  /** Typed stock text per item id. Only items the user touched are present. */
+  const [stockDrafts, setStockDrafts] = useState<Record<string, string>>({});
+  const [savingStock, startStockSave] = useTransition();
   const setMobileHeaderActions = useSetMobileHeaderActions();
   const deferredQuery = useDeferredValue(query.trim().toLowerCase());
   const rows = useMemo(() => {
@@ -203,6 +232,57 @@ export function InventoryListWorkspace({
     setEditingRow(row);
   }, []);
 
+  const stockText = (row: InventoryListRow) => (row.availableStock == null ? "" : String(row.availableStock));
+  const stockValueFor = (row: InventoryListRow) => stockDrafts[row.id] ?? stockText(row);
+  /** Only the drafts that differ from the saved stock, with the quantity to save (null = not tracked). */
+  const stockChanges = useMemo(() => {
+    const byId = new Map((initialRows ?? []).map((row) => [row.id, row]));
+    const changes: { id: string; qty: number | null }[] = [];
+    let invalid = false;
+    for (const [id, text] of Object.entries(stockDrafts)) {
+      const row = byId.get(id);
+      if (!row) continue;
+      const trimmed = text.trim();
+      if (trimmed === stockText(row)) continue;
+      if (trimmed === "") {
+        changes.push({ id, qty: null });
+        continue;
+      }
+      const qty = Number(trimmed);
+      if (!Number.isFinite(qty) || qty < 0 || qty > 1_000_000_000) {
+        invalid = true;
+        continue;
+      }
+      changes.push({ id, qty });
+    }
+    return { changes, invalid, changedIds: new Set(changes.map((change) => change.id)) };
+  }, [stockDrafts, initialRows]);
+
+  function cancelStockEdit() {
+    setStockDrafts({});
+    setStockEditing(false);
+  }
+
+  function saveStockChanges() {
+    if (stockChanges.invalid || stockChanges.changes.length === 0) return;
+    const count = stockChanges.changes.length;
+    startStockSave(async () => {
+      const result = await saveCatalogItemStockBulk({ changes: stockChanges.changes });
+      if (!result.ok) {
+        toast.error(result.message);
+        return;
+      }
+      toast.success(`Stock saved for ${count} ${count === 1 ? "item" : "items"}.`);
+      setStockDrafts({});
+      setStockEditing(false);
+      retry();
+    });
+  }
+
+  const showStockEditor = canEdit && Boolean(initialRows && initialRows.length > 0);
+  const saveLabel = `Save ${stockChanges.changes.length} ${stockChanges.changes.length === 1 ? "change" : "changes"}`;
+  const stockSaveDisabled = savingStock || stockChanges.invalid || stockChanges.changes.length === 0;
+
   useEffect(() => {
     if (!setMobileHeaderActions) return;
     if (!active) {
@@ -210,19 +290,54 @@ export function InventoryListWorkspace({
       return;
     }
     setMobileHeaderActions(
-      <Button type="button" variant="outline" size="icon" className="size-10 shrink-0 rounded-xl" onClick={retry} disabled={refreshing} aria-label="Refresh inventory" title="Refresh inventory">
-        <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden />
-      </Button>
+      <div className="flex items-center gap-2">
+        {showStockEditor && !stockEditing ? (
+          <Button type="button" variant="outline" size="icon" className="size-10 shrink-0 rounded-xl" onClick={() => setStockEditing(true)} aria-label="Edit stock" title="Edit stock">
+            <Pencil className="size-4" aria-hidden />
+          </Button>
+        ) : null}
+        {showStockEditor && stockEditing ? (
+          <>
+            <Button type="button" variant="outline" size="icon" className="size-10 shrink-0 rounded-xl" onClick={cancelStockEdit} disabled={savingStock} aria-label="Cancel stock edit" title="Cancel">
+              <X className="size-4" aria-hidden />
+            </Button>
+            <Button type="button" size="icon" className="size-10 shrink-0 rounded-xl" onClick={saveStockChanges} disabled={stockSaveDisabled} aria-label={saveLabel} title={saveLabel}>
+              <Check className="size-4" aria-hidden />
+            </Button>
+          </>
+        ) : null}
+        <Button type="button" variant="outline" size="icon" className="size-10 shrink-0 rounded-xl" onClick={retry} disabled={refreshing} aria-label="Refresh inventory" title="Refresh inventory">
+          <RefreshCw className={`size-4 ${refreshing ? "animate-spin" : ""}`} aria-hidden />
+        </Button>
+      </div>
     );
     return () => setMobileHeaderActions(null);
-  }, [setMobileHeaderActions, refreshing, retry, active]);
+  }, [setMobileHeaderActions, refreshing, retry, active, showStockEditor, stockEditing, savingStock, stockSaveDisabled, saveLabel]);
 
   return (
     <EnglishOnlyContent>
       <div className="erp-english-only-pane space-y-5 md:space-y-6" dir="ltr" lang="en">
         {active ? (
           <AppHeaderSlot>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              {showStockEditor && !stockEditing ? (
+                <Button type="button" variant="outline" className="min-h-10 shrink-0 gap-2 rounded-xl px-3 text-xs" onClick={() => setStockEditing(true)}>
+                  <Pencil className="size-3.5" aria-hidden />
+                  Edit stock
+                </Button>
+              ) : null}
+              {showStockEditor && stockEditing ? (
+                <>
+                  <Button type="button" variant="outline" className="min-h-10 shrink-0 gap-2 rounded-xl px-3 text-xs" onClick={cancelStockEdit} disabled={savingStock}>
+                    <X className="size-3.5" aria-hidden />
+                    Cancel
+                  </Button>
+                  <Button type="button" className="min-h-10 shrink-0 gap-2 rounded-xl px-3 text-xs" onClick={saveStockChanges} disabled={stockSaveDisabled}>
+                    <Check className="size-3.5" aria-hidden />
+                    {savingStock ? "Saving…" : saveLabel}
+                  </Button>
+                </>
+              ) : null}
               <Button type="button" variant="outline" className="min-h-10 shrink-0 gap-2 rounded-xl px-3 text-xs" onClick={retry} disabled={refreshing} aria-label="Refresh inventory">
                 <RefreshCw className={`size-3.5 ${refreshing ? "animate-spin" : ""}`} aria-hidden />
                 {refreshing ? "Refreshing…" : "Refresh"}
@@ -280,6 +395,10 @@ export function InventoryListWorkspace({
                   ) : null}
                 </PlatformListToolbar>
 
+                {stockEditing && stockChanges.invalid ? (
+                  <p role="alert" className="text-sm font-medium text-destructive">Some stock quantities are not valid. Use 0 or more.</p>
+                ) : null}
+
                 {initialRows?.length === 0 ? (
                   <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--color-border-subtle)] bg-[var(--color-field)]/45 px-5 py-12 text-center">
                     <span className="flex size-12 items-center justify-center rounded-2xl bg-card text-muted-foreground shadow-sm">
@@ -331,7 +450,7 @@ export function InventoryListWorkspace({
                         </thead>
                         <tbody>
                           {pageRows.map((row) => (
-                            <tr key={row.id} className={PLATFORM_TABLE_ROW}>
+                            <tr key={row.id} className={`${PLATFORM_TABLE_ROW} ${stockChanges.changedIds.has(row.id) ? "bg-[var(--color-warning-tint)]/40" : ""}`}>
                               <td className={`${PLATFORM_TABLE_CELL} min-w-0 px-3 py-3.5`}>
                                 <Identity row={row} canEdit={canEdit} onEdit={() => openEditor(row)} showActions={false} />
                               </td>
@@ -351,7 +470,13 @@ export function InventoryListWorkspace({
                                 ) : formatPrice(row.purchaseRate)}
                               </td>
                               <td className={`${PLATFORM_TABLE_CELL} whitespace-nowrap px-2 py-3 text-right text-xs tabular-nums text-muted-foreground`}>{marginLabel(row)}</td>
-                              <td className="px-3 py-3 text-right align-middle"><StockValue value={row.availableStock} /></td>
+                              <td className="px-3 py-3 text-right align-middle">
+                                {stockEditing ? (
+                                  <StockInput value={stockValueFor(row)} label={row.name} onChange={(value) => setStockDrafts((drafts) => ({ ...drafts, [row.id]: value }))} disabled={savingStock} />
+                                ) : (
+                                  <StockValue value={row.availableStock} />
+                                )}
+                              </td>
                               <td className="px-3 py-3 align-middle">
                                 <ItemActions
                                   row={row}
@@ -371,7 +496,11 @@ export function InventoryListWorkspace({
                         <article key={row.id} className="px-3 py-3">
                           <div className="flex min-w-0 items-start justify-between gap-2">
                             <div className="min-w-0 flex-1"><Identity row={row} canEdit={canEdit} onEdit={() => openEditor(row)} showActions={false} /></div>
-                            <StockValue value={row.availableStock} />
+                            {stockEditing ? (
+                              <div className="w-32 shrink-0"><StockInput value={stockValueFor(row)} label={row.name} onChange={(value) => setStockDrafts((drafts) => ({ ...drafts, [row.id]: value }))} disabled={savingStock} /></div>
+                            ) : (
+                              <StockValue value={row.availableStock} />
+                            )}
                           </div>
                           <ItemActions row={row} canEdit={canEdit} onEdit={() => openEditor(row)} className="mt-1 flex-nowrap" />
                           <div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-[var(--color-border-subtle)] pt-2.5 text-xs">

@@ -57,6 +57,87 @@ export async function adjustCatalogItemStock(input: { id: string; mode: "add" | 
   }
 }
 
+const stockBulkSchema = z.object({
+  changes: z
+    .array(z.object({
+      id: z.string().min(1),
+      qty: z.number().finite().min(0).max(1_000_000_000).nullable(),
+    }))
+    .min(1)
+    .max(500),
+});
+
+/**
+ * Sets the stock on hand for several items in one save, from the inline stock editor on the inventory page.
+ * A null quantity turns stock tracking off for that item and keeps its last quantity.
+ */
+export async function saveCatalogItemStockBulk(input: {
+  changes: { id: string; qty: number | null }[];
+}): Promise<WorkspaceResult<{ updated: number }>> {
+  await requireKeys("maintain.items.view", "maintain.items.update");
+  const parsed = stockBulkSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, message: "Check the stock quantities. Use numbers of 0 or more." };
+  try {
+    let updated = 0;
+    for (const change of parsed.data.changes) {
+      const item = await db.item.findUnique({ where: { id: change.id } });
+      if (!item) return { ok: false, message: "An item was not found in this company. Nothing else was saved." };
+      if (change.qty === null) {
+        await db.item.update({ where: { id: change.id }, data: { qtyPricingEnabled: false } });
+      } else {
+        await db.item.update({ where: { id: change.id }, data: { qtyPricingEnabled: true, qtyPricingQty: change.qty } });
+      }
+      updated += 1;
+    }
+    refresh();
+    return { ok: true, data: { updated } };
+  } catch (error) {
+    refresh();
+    return { ok: false, message: errorMessage(error) };
+  }
+}
+
+const priceStockSchema = z.object({
+  id: z.string().min(1),
+  saleRate: z.number().finite().min(0).max(1_000_000_000_000),
+  purchaseRate: z.number().finite().min(0).max(1_000_000_000_000),
+  stockTracked: z.boolean(),
+  stockQty: z.number().finite().min(0).max(1_000_000_000),
+});
+
+/** Updates only the sale rate, purchase rate, and stock for one item. Other item fields are left as they are. */
+export async function updateItemPricesAndStock(input: {
+  id: string;
+  saleRate: number;
+  purchaseRate: number;
+  stockTracked: boolean;
+  stockQty: number;
+}): Promise<WorkspaceResult<{ saleRate: number; purchaseRate: number; stockQty: number | null }>> {
+  await requireKeys("maintain.items.view", "maintain.items.update");
+  const parsed = priceStockSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, message: "Check the prices and stock. Use numbers of 0 or more." };
+  try {
+    const { id, saleRate, purchaseRate, stockTracked, stockQty } = parsed.data;
+    const item = await db.item.findUnique({ where: { id } });
+    if (!item) return { ok: false, message: "Item not found in this company." };
+    const updated = await db.item.update({
+      where: { id },
+      data: { saleRate, purchaseRate, qtyPricingEnabled: stockTracked, qtyPricingQty: stockQty },
+    });
+    refresh();
+    return {
+      ok: true,
+      data: {
+        saleRate: Number(updated.saleRate),
+        purchaseRate: Number(updated.purchaseRate),
+        stockQty: updated.qtyPricingEnabled ? Number(updated.qtyPricingQty ?? 0) : null,
+      },
+    };
+  } catch (error) {
+    return { ok: false, message: errorMessage(error) };
+  }
+}
+
 export async function savePendingCatalogItem(id: string, revision: string, input: ItemInput): Promise<WorkspaceResult<PendingCatalogItem>> {
   await requireKeys("maintain.items.view", "maintain.items.bulk_update");
   const parsed = validateItemInput(input);
