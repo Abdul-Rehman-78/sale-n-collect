@@ -404,12 +404,6 @@ export function InvoiceEditor({ props, mode, onModeChange, onResult, onDiscard, 
     />
     {["post", "fiscalize", "offline", "update"].includes(pendingAction || "") && <JadeedXLoader variant="overlay" messageKey={pendingAction === "update" ? "loading.updatingInvoice" : pendingAction === "fiscalize" ? "loading.sendingFbr" : "loading.postingInvoice"} />}
     <InvoiceIssuesAlert issues={issues} error={error} mode={mode} partyKind="customer" onLocateIssue={locateIssue} />
-    {props.lookupsError && (
-      <div role="alert" className="mb-5 flex flex-wrap items-center gap-3 rounded-2xl border border-destructive/20 bg-destructive/5 p-4 text-sm">
-        <span>{t("invoice.editorLookupsFailed")}</span>
-        <Button type="button" variant="outline" onClick={props.onRetryLookups}>{t("docWorkspace.retryLookups")}</Button>
-      </div>
-    )}
     {mode === "review" ? <>
       <InvoiceReadView values={values} party={selectedParty} locale={locale} locationName={props.locations.find((location) => location.id === values.locationId)?.name} templateName={props.printTemplates.find((template) => template.id === values.printFormatId)?.name} taxOn={form.taxOn} showAmountInWords={props.showGrandTotalInWords} billResolution={form.isBill ? form.billResolution : null} />
       <div className="invoice-review-footer mt-5">
